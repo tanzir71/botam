@@ -89,9 +89,7 @@ class Page:
         return f'<a href="{esc(self.url(to))}"{attrs}>{esc(label)}</a>'
 
     def actions(self, block):
-        links = "".join(self.link(a) for a in block["actions"]
-                        if a[1].split("#")[0].strip("/") in ("", *self.pages)
-                        or ":" in a[1] or a[1] == "private")
+        links = "".join(self.link(a) for a in block["actions"])
         return f'<div class="actions">{links}</div>' if links else ""
 
     def logo(self, ground):
@@ -219,12 +217,12 @@ class Page:
                     f'<span class="mobile">{esc(block["line_phone"])}</span>')
         return f'<h2>{esc(block["heading"])}</h2>' + (f"<p>{line}</p>" if line else "")
 
-    def section(self, key, content="", raised=False, block=None):
+    def section(self, key, content="", raised=False, block=None, hidden=False):
         block = block or self.data[key]
         body = f'<div class="content">{content}</div>' if content else ""
         if "actions" in block:
             body += self.actions(block)
-        return (f'<section id="{key}" class="{"raised" if raised else ""}">'
+        return (f'<section id="{key}" class="{"raised" if raised else ""}"{" hidden" if hidden else ""}>'
                 f'<div class="wrap">{self.heading(block)}{body}</div></section>')
 
     def table(self, key, rows=None):
@@ -306,7 +304,8 @@ class Page:
                 f'<div class="answer" aria-live="polite"><div><h2></h2><p></p>'
                 f'<div class="actions"><a></a></div></div><div>{pictures}</div>'
                 f'<p>{esc(fit["footnote"])}</p></div>')
-        return self.section("check", body).replace("<section ", "<section hidden ", 1)
+        form = self.section("questions", body, block=self.data["check"], hidden=True)
+        return f'<div id="check">{form}</div>'
 
     def hardware(self):
         big, small = self.data["hero_phones"]

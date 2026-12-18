@@ -110,7 +110,7 @@
    "id": "routines-photo",
    "type": "routines",
    "heading": "It acts, then it tells you why",
-   "line": "Routines are data files. Each one starts off until you turn it on.",
+   "line": "Routines are data files. Each one stays off until you turn it on.",
    "items": [
     {
      "name": "Good morning",

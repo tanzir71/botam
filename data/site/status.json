@@ -91,19 +91,19 @@
  "overview": [
   [
    "Design",
-   "Every screen, at two sizes."
+    "Every screen drawn at two sizes."
   ],
   [
    "Port kit",
-   "Template and tests, working."
+    "67 passed, 8 skipped. All 13 broken ports caught."
   ],
   [
    "In your browser",
-   "Next to be built."
+    "The simulator is next."
   ],
   [
    "On a phone",
-   "After that, a real Nokia."
+    "Untested on hardware."
   ]
  ]
 }

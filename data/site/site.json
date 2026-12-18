@@ -2,7 +2,6 @@
  "name": "Botam",
  "menu": "Menu",
  "close": "Close",
- "preview": "Design preview. Untested on hardware.",
  "source": "Source",
  "missing": {
   "title": "Page not found",
@@ -77,7 +76,7 @@
    "sky": "night",
    "title": "Put Botam on your phone",
    "description": "A template, 44 functions, and tests that say what is wrong. Your modem software and your port stay yours.",
-   "alt": "Botam port template with terminal output from the tests.",
+   "alt": "Port it: a template, 44 functions and tests, beside the Botam start screen.",
    "image": "port.png"
   },
   "road": {
@@ -85,7 +84,7 @@
    "sky": "dusk",
    "title": "From here to a shop shelf. The road for Botam",
    "description": "What is done, what comes next, who has to do it, and how to help.",
-   "alt": "The road from Botam’s design to a phone on sale.",
+   "alt": "From here to a shop shelf, beside a Botam home screen at dusk.",
    "image": "road.png"
   },
   "try": {

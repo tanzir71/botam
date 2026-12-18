@@ -36,7 +36,7 @@ function bt_check(form) {
     const fit = JSON.parse(form.dataset.fit);
     const result = document.querySelector(".answer");
     const section = document.getElementById("check");
-    section.hidden = false;
+    section.querySelector("section").hidden = false;
     function update() {
         const answers = Object.fromEntries(new FormData(form));
         const rule = bt_rule(fit.rules, answers);
@@ -72,8 +72,13 @@ function bt_day(day) {
     const times = [...day.querySelectorAll("button")];
     const screen = document.querySelector(".phone img:last-child");
     const sentence = day.querySelector("p");
+    function position() {
+        const active = day.querySelector("[aria-pressed=true]");
+        day.style.setProperty("--elapsed", `${active.offsetLeft + active.offsetWidth / 2}px`);
+    }
     function show(button) {
         times.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        position();
         const {skyName, text, screen: src} = button.dataset;
         day.closest(".hero").dataset.sky = skyName;
         screen.src = src;
@@ -93,6 +98,7 @@ function bt_day(day) {
     const now = new Date();
     const minute = 60 * now.getHours() + now.getMinutes();
     show(times.filter(t => Number(t.dataset.minute) <= minute).pop() || times[times.length - 1]);
+    new ResizeObserver(position).observe(day);
 }
 
 async function bt_copy(event) {
