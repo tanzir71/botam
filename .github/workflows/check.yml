@@ -17,3 +17,14 @@ jobs:
       - run: python3 tests/site/status.py
       - name: Port template and its tests
         run: cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore/include ports/template/*.c tests/port/*.c -o porttest && ./porttest -v
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: git log -1 --format=%B | grep -q '^Signed-off-by: '
+        if: github.event_name == 'push'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends emscripten ninja-build
+      - run: python3 -m pip install fonttools
+      - run: python3 tools/fonts.py
+      - run: sh tools/build.sh sim
+      - run: sh tools/build.sh wasm

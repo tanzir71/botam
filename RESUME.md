@@ -5,7 +5,7 @@
 | Last worked on | 18 December 2026 |
 | Last finished day | Day 1, W01–W08. Website live. Owner confirmed Botam, Apache-2.0 and the public repository |
 | Next | [Day 2: Home and the menu](days/day-02.md), T001–T006. Start only on the next instruction |
-| Started at | Day 1, 2026-12-18 19:13:20 +06:00 |
+| Started at | Day 2, 2026-12-18 20:18:36 +06:00 |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Hardware](https://tanzir71.github.io/botam/hardware/) · [Port it](https://tanzir71.github.io/botam/port/) · [Road](https://tanzir71.github.io/botam/road/) |
 | Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
 

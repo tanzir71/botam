@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {"name":"sim","generator":"Ninja","binaryDir":"${sourceDir}/build/${presetName}",
+     "cacheVariables":{"CMAKE_BUILD_TYPE":"MinSizeRel"}},
+    {"name":"test","inherits":"sim","cacheVariables":{"BT_SANITIZE":"ON"}},
+    {"name":"wasm","inherits":"sim",
+     "toolchainFile":"$env{EMSCRIPTEN}/cmake/Modules/Platform/Emscripten.cmake"}
+  ],
+  "buildPresets": [
+    {"name":"sim","configurePreset":"sim"},
+    {"name":"test","configurePreset":"test"},
+    {"name":"wasm","configurePreset":"wasm"}
+  ]
+}
