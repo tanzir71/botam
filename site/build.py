@@ -364,9 +364,11 @@ class Page:
             rows.append([stop[k] for k in ("name", "proves", "who", "today")])
         art = f'<div class="track">{track}</div>'
         help_block = self.data["help"]
-        pictures = "".join(
-            f'<img width="1200" height="1200" loading="lazy" alt="{esc(name)}" '
-            f'src="{self.base}share/{name}.png">' for name in help_block["pictures"])
+        pictures = ""
+        for name, alt in zip(help_block["pictures"], help_block["downloads"]):
+            path = f"{self.base}share/{name}.png"
+            pictures += (f'<a download href="{path}"><img width="1200" height="1200" '
+                         f'loading="lazy" alt="{esc(alt)}" src="{path}"></a>')
         help_html = self.row(pictures, help_block["heading"])
         tips = ""
         for item in help_block["items"]:
@@ -399,6 +401,22 @@ class Page:
             self.section("follow", raised=True),
         ])
 
+    def metadata(self):
+        url = self.site["url"] + self.meta["to"]
+        image = self.site["url"] + "img/previews/" + self.meta["image"]
+        properties = {
+            "title": self.meta["title"], "description": self.meta["description"],
+            "url": url, "image": image, "image:alt": self.meta["alt"], "type": "website",
+        }
+        tags = [f'<meta property="og:{k}" content="{esc(v)}">' for k, v in properties.items()]
+        tags.extend([
+            f'<meta name="description" content="{esc(self.meta["description"])}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<link rel="canonical" href="{esc(url)}">',
+            f'<link rel="icon" href="{self.base}img/app-icon.svg" type="image/svg+xml">',
+        ])
+        return "\n".join(tags)
+
     def render(self):
         art, extra, body = getattr(self, self.key)()
         preload = "".join(
@@ -407,7 +425,7 @@ class Page:
         return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(self.meta["title"])}</title>{preload}
+<title>{esc(self.meta["title"])}</title>{self.metadata()}{preload}
 <link rel="stylesheet" href="{self.base}site.css">
 <script defer src="{self.base}site.js"></script></head>
 <body class="{self.key}"><div class="hero" data-sky="{self.meta["sky"]}">
@@ -420,15 +438,39 @@ class Page:
 CHAPTERS = read(DATA / "overview.json")["chapters"]
 
 
+def index_site(site, pages):
+    url = site["url"]
+    entries = "".join(f'<url><loc>{esc(url + site["pages"][k]["to"])}</loc></url>\n'
+                      for k in pages)
+    write("sitemap.xml", '<?xml version="1.0" encoding="utf-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + entries + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\n")
+    missing = site["missing"]
+    write("404.html", f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(missing["title"])} · {esc(site["name"])}</title>
+<link rel="stylesheet" href="{url}site.css"><link rel="icon" href="{url}img/app-icon.svg">
+</head><body><main class="hero" data-sky="night"><section class="wrap">
+<h1>{esc(missing["title"])}</h1><p>{esc(missing["text"])}</p>
+<div class="actions"><a href="{url}">{esc(missing["home"])}</a></div>
+</section></main></body></html>""")
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
     shutil.copytree(ART / "share", OUT / "share")
     pages = ["overview", "hardware", "port", "road"]
+    site = read(DATA / "site.json")
+    (OUT / "img/previews").mkdir()
     for key in pages:
+        shutil.copy(ART / "link-previews" / site["pages"][key]["image"], OUT / "img/previews")
         page = Page(key, pages)
         write(page.meta["to"] + "index.html", page.render())
+    index_site(site, pages)
     print("Built:", ", ".join(pages))
 
 

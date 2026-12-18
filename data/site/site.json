@@ -4,6 +4,11 @@
  "close": "Close",
  "preview": "Design preview. Untested on hardware.",
  "source": "Source",
+ "missing": {
+  "title": "Page not found",
+  "text": "We couldn’t find that page. Check the address or start again from the Botam overview.",
+  "home": "Back to Overview"
+ },
  "repo": "https://github.com/tanzir71/botam",
  "url": "https://tanzir71.github.io/botam/",
  "private_contact": "https://tanziro.com",
@@ -55,7 +60,8 @@
    "to": "",
    "sky": "day",
    "title": "Botam, an open source system for button phones",
-   "description": "Calls, scam warnings, guided mobile money, quiet modes that end by themselves and Bangla typed by sound. Made for any maker’s button phone.",
+   "description": "Explore a button phone design with scam warnings, guided mobile money, quiet modes and Bangla typed by sound. Untested on hardware.",
+   "alt": "Botam design with the sun line, prayer mode and missed calls.",
    "image": "overview.png"
   },
   "hardware": {
@@ -63,6 +69,7 @@
    "sky": "morning",
    "title": "Will it run on your phone? Botam hardware",
    "description": "A colour screen, number keys and 4 MB of memory to spare. Check a phone or a chip in four questions.",
+   "alt": "Botam hardware requirements and two button phone designs.",
    "image": "hardware.png"
   },
   "port": {
@@ -70,6 +77,7 @@
    "sky": "night",
    "title": "Put Botam on your phone",
    "description": "A template, 44 functions, and tests that say what is wrong. Your modem software and your port stay yours.",
+   "alt": "Botam port template with terminal output from the tests.",
    "image": "port.png"
   },
   "road": {
@@ -77,6 +85,7 @@
    "sky": "dusk",
    "title": "From here to a shop shelf. The road for Botam",
    "description": "What is done, what comes next, who has to do it, and how to help.",
+   "alt": "The road from Botam’s design to a phone on sale.",
    "image": "road.png"
   },
   "try": {

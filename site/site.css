@@ -300,10 +300,12 @@ td, tbody th { padding-block: 13px }
     .track .here::before { top: 5px; left: -5px }
     td, tbody th { padding: 0 }
     td span.mobile { display: inline }
-    #help .row img { max-width: 260px; flex-basis: 260px }
+    #help .row a { flex-basis: 260px }
     #goals .wrap { display: block }
     #goals img { margin-top: 28px }
 }
+main.hero p { color: inherit; margin-top: 16px }
+#help .row a:focus-visible { outline-offset: -2px }
 .day { margin-top: 81px; font: 14px/21px Anek }
 .day > div { display: flex; justify-content: space-between; border-bottom: 1px solid #fff6 }
 .day button { position: relative; padding: 0 0 13px; color: inherit; opacity: .8; min-width: 32px }

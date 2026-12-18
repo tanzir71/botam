@@ -33,10 +33,16 @@
    "bangla",
    "makers"
   ],
+  "downloads": [
+   "Download the scam warning design",
+   "Download the quiet mode design",
+   "Download the Bangla typing design",
+   "Download the maker preview"
+  ],
   "items": [
    {
     "name": "Share a picture",
-    "text": "Four are ready to post. Say what you think of them, good or bad.",
+     "text": "Select a picture to download it, or get all four from the repository.",
     "link": [
      "Get the pictures",
      "repo:design/site/share"
