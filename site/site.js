@@ -26,4 +26,52 @@ function bt_menu() {
     });
 }
 
-bt_menu();
+function bt_rule(rules, answers) {
+    return rules.find(rule => Object.entries(rule.when).every(
+        ([name, options]) => options.includes(answers[name])
+    ));
+}
+
+function bt_check(form) {
+    const fit = JSON.parse(form.dataset.fit);
+    const result = document.querySelector(".answer");
+    const section = document.getElementById("check");
+    section.hidden = false;
+    function update() {
+        const answers = Object.fromEntries(new FormData(form));
+        const rule = bt_rule(fit.rules, answers);
+        result.querySelector("h2").textContent = rule.title;
+        const note = fit.screen_note[answers.screen];
+        result.querySelector("p").textContent = rule.text + (note ? " " + note : "");
+        const link = result.querySelector("a");
+        [link.textContent, link.href] = rule.action;
+        result.querySelectorAll("img").forEach(img => {
+            img.hidden = !img.src.endsWith("/" + fit.picture[answers.screen] + ".png");
+            img.alt = rule.title + ". " + rule.text;
+        });
+    }
+    function restore() {
+        const values = location.hash.slice(7).split(",");
+        if (location.hash.startsWith("#check=") && values.length === fit.questions.length &&
+            fit.questions.every((q, i) => q.options.some(([v]) => v === values[i]))) {
+            fit.questions.forEach((q, i) => { form.elements[q.id].value = values[i]; });
+            section.scrollIntoView();
+        }
+        update();
+    }
+    form.onchange = () => {
+        update();
+        const values = Array.from(new FormData(form).values());
+        history.replaceState(null, "", "#check=" + values.join(","));
+    };
+    window.addEventListener("hashchange", restore);
+    restore();
+}
+
+if (typeof document === "undefined") {
+    module.exports = bt_rule;
+} else {
+    bt_menu();
+    const form = document.querySelector("[data-fit]");
+    if (form) bt_check(form);
+}

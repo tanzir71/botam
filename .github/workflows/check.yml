@@ -13,5 +13,6 @@ jobs:
       - run: pip install jsonschema
       - run: python3 tools/check_handover.py
       - run: python3 tools/check_public.py
+      - run: node tests/site/fit.js
       - name: Port template and its tests
         run: cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore/include ports/template/*.c tests/port/*.c -o porttest && ./porttest -v

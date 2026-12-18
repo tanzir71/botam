@@ -129,7 +129,7 @@
     ]
    },
    "title": "Screen and keys only",
-   "text": "It can show every screen and take every key. It cannot call or text. That is a good way to hold Botam before a phone exists.",
+   "text": "A board without a modem could show screens and take key presses. It cannot call or text.",
    "action": [
     "Start a port",
     "port/"
@@ -157,7 +157,7 @@
     ]
    },
    "title": "It should fit, with less to spare",
-   "text": "Botam takes 4 MB of the 16. Measure what your modem software leaves free before you start.",
+   "text": "The budget is 4 MB of the 16. Measure what your modem software leaves free before you start.",
    "action": [
     "Start a port",
     "port/"
@@ -167,7 +167,7 @@
    "id": "fits",
    "when": {},
    "title": "It should fit",
-   "text": "Start with the screen, the clock and the keys. You will then see every Botam screen on your own hardware.",
+   "text": "Start with the screen, the clock and the keys. You can test the port template now. The phone core is still to be built.",
    "action": [
     "Start a port",
     "port/"
@@ -180,7 +180,7 @@
   "other": "s240x240-home"
  },
  "screen_note": {
-  "other": "Any size from 128 × 128 to 320 × 400 works."
+  "other": "The design covers sizes from 128 × 128 to 320 × 400."
  },
  "footnote": "This reads the numbers. It is not a test. Nobody has run Botam on a phone yet."
 }

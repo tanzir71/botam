@@ -148,6 +148,107 @@ class Page:
         moment = self.data["day"]["moments"][3]
         return self.phone(moment["screen"], moment["text"]), "", ""
 
+    def heading(self, block):
+        line = esc(block.get("line", ""))
+        if "line_phone" in block:
+            line = (f'<span class="desktop">{line}</span>'
+                    f'<span class="mobile">{esc(block["line_phone"])}</span>')
+        return f'<h2>{esc(block["heading"])}</h2>' + (f"<p>{line}</p>" if line else "")
+
+    def section(self, key, content="", raised=False, block=None):
+        block = block or self.data[key]
+        body = f'<div class="content">{content}</div>' if content else ""
+        if "actions" in block:
+            body += self.actions(block)
+        return (f'<section id="{key}" class="{"raised" if raised else ""}">'
+                f'<div class="wrap">{self.heading(block)}{body}</div></section>')
+
+    def table(self, key, rows=None):
+        block = self.data[key]
+        head = ""
+        if "columns" in block:
+            names = "".join(f'<th scope="col">{esc(c)}</th>' for c in block["columns"])
+            head = f"<thead><tr>{names}</tr></thead>"
+        body = ""
+        for row in rows or block["rows"]:
+            cells = f'<th scope="row">{esc(row[0])}</th>'
+            for i, value in enumerate(row[1:], 1):
+                if isinstance(value, list):
+                    text = f'<span class="mobile">{esc(self.site["source"])}: </span>'
+                    text += self.link(value)
+                elif i == 2 and "join" in block:
+                    joined = block["join"] + " " + value[0].lower() + value[1:]
+                    text = (f'<span class="mobile">{esc(joined)}</span>'
+                            f'<span class="desktop">{esc(value)}</span>')
+                else:
+                    text = esc(value)
+                cells += f"<td>{text}</td>"
+            body += f"<tr>{cells}</tr>"
+        result = f"<table>{head}<tbody>{body}</tbody></table>"
+        if "source" in block:
+            result += self.link((self.site["source"], "repo:" + block["source"]))
+        return result
+
+    def row(self, content, label):
+        return f'<div class="row" tabindex="0" aria-label="{esc(label)}">{content}</div>'
+
+    def screens(self, block):
+        items = ""
+        for item in block["items"]:
+            name, text = item["name"], item["text"]
+            pic = self.image("screens/" + item["screen"] + ".png", name + ". " + text)
+            items += f'<figure>{pic}<h3>{esc(name)}</h3><p>{esc(text)}</p></figure>'
+        return self.row(items, block["heading"])
+
+    def photo(self, item, alt):
+        photo = Path(item["photo"]).stem
+        screen = self.image("screens/" + item["screen"] + ".png", alt)
+        return (f'<div class="photo"><img loading="lazy" src="{self.base}img/photos/'
+                f'{photo}.webp" alt="">{screen}</div>')
+
+    def checker(self):
+        fit = read(DATA / "fit.json")
+        groups = ""
+        for q in fit["questions"]:
+            choices = ""
+            for value, label in q["options"]:
+                checked = " checked" if value == q["start"] else ""
+                choices += (f'<label><input type="radio" name="{q["id"]}" value="{value}"'
+                            f'{checked}><span>{esc(label)}</span></label>')
+            groups += f'<fieldset><legend>{esc(q["label"])}</legend>{choices}</fieldset>'
+        for rule in fit["rules"]:
+            label, to = rule["action"]
+            if to == "port/" and "port" not in self.pages:
+                to = "repo:docs/12-maker-guide.md"
+            rule["action"] = [label, self.url(to)]
+        pictures = "".join(self.image("screens/" + name + ".png", size)
+                           for size, name in fit["picture"].items())
+        config = esc(json.dumps(fit, ensure_ascii=False))
+        body = (f'<form data-fit="{config}">{groups}</form>'
+                f'<div class="answer" aria-live="polite"><div><h2></h2><p></p>'
+                f'<div class="actions"><a></a></div></div><div>{pictures}</div>'
+                f'<p>{esc(fit["footnote"])}</p></div>')
+        return self.section("check", body).replace("<section ", "<section hidden ", 1)
+
+    def hardware(self):
+        big, small = self.data["hero_phones"]
+        art = self.phone(big, self.data["title"]) + self.phone(small, self.data["title"], True)
+        ways = self.data["ways"]
+        items = ""
+        for item in ways["items"]:
+            photo = self.photo(item, item["name"] + ". " + item["works"])
+            lines = "".join(f'<p><strong>{esc(label)}</strong>{esc(item[key])}</p>'
+                            for key, label in ways["labels"].items())
+            items += f'<figure>{photo}<h3>{esc(item["name"])}</h3>{lines}</figure>'
+        return art, "", "".join([
+            self.checker(),
+            self.section("needs", self.table("needs"), True),
+            self.section("chips", self.table("chips")),
+            self.section("sizes", self.screens(self.data["sizes"]), True),
+            self.section("ways", self.row(items, ways["heading"])),
+            self.section("tell", raised=True),
+        ])
+
     def render(self):
         art, extra, body = getattr(self, self.key)()
         preload = "".join(
@@ -173,7 +274,7 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
-    pages = ["overview"]
+    pages = ["overview", "hardware"]
     for key in pages:
         page = Page(key, pages)
         write(page.meta["to"] + "index.html", page.render())

@@ -27,7 +27,7 @@
    [
     "Screen",
     "Colour, 128 to 320 wide and 128 to 400 high",
-    "Botam works out the layout. You write none."
+    "The layout rules adapt the design to the screen."
    ],
    [
     "Memory",
@@ -133,6 +133,7 @@
  },
  "ways": {
   "heading": "Three ways to try it first",
+  "labels": {"works": "Planned", "missing": "Missing", "today": "Today"},
   "line": "None is ready today. The first one needs no hardware at all.",
   "items": [
    {
