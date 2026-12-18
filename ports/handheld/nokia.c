@@ -5,18 +5,33 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* TA-1543 entry in the pinned UMS9117 lcd_config.h. */
-enum { BT_LCD_TA1543 = 0x773503 };
+#ifndef BT_HOST_TEST
+/* The driver reads the map before sys_init probes the LCD. Select the SPI
+ * protocol and, on the flip, the display pins before that first probe. */
+void __real_scan_firmware(intptr_t address);
+void __wrap_scan_firmware(intptr_t address) {
+    sys_data.spi_mode = BT_SPI_MODE;
+#ifdef BT_FLIP
+    /* Pinned UMS9117 entry.c encodes --gpio_data -0x28,0x5f this way.
+     * The driver requires the phone's own GPIO table in the pin map. */
+    extern uint16_t gpio_data[];
+    gpio_data[0] = 0x28;
+    gpio_data[1] = (1u << 15) | 0x5f;
+    gpio_data[2] = UINT16_MAX;
+    sys_data.gpio_init = 1;
+#endif
+    __real_scan_firmware(address);
+}
+#endif
 
 /* FPDoom calls these two hooks before main. Use its detected matrix and
  * logical key names; there are no hard-coded matrix positions. */
 void lcd_appinit(void) {
     sys_data.display.w2 = sys_data.display.w1;
     sys_data.display.h2 = sys_data.display.h1;
-    /* Equivalent to the upstream --bl_extra rgb=0xe, before backlight_init. */
-    if (sys_data.lcd_id == BT_LCD_TA1543) {
-        memset(sys_data.bl_extra, 0x0e, 3);
-        sys_data.bl_extra[3] = 0;
+    if (sys_data.lcd_id == BT_LCD_ID) {
+        memset(sys_data.bl_extra, BT_BL_RGB, 3);
+        sys_data.bl_extra[3] = BT_BL_WHITE;
     }
 }
 
@@ -71,7 +86,7 @@ static int bt_brightness(void *ctx, uint8_t percent) {
 }
 
 int bt_handheld_init(bt_handheld *phone, bt_port *port) {
-    if (!phone || !port || sys_data.lcd_id != BT_LCD_TA1543 ||
+    if (!phone || !port || sys_data.lcd_id != BT_LCD_ID ||
         sys_data.display.w2 != BT_PANEL_W ||
         sys_data.display.h2 != BT_PANEL_H || !sys_data.keymap_addr) return BT_E_UNSUPPORTED;
     int centre = 0, back = 0;
@@ -84,8 +99,8 @@ int bt_handheld_init(bt_handheld *phone, bt_port *port) {
     phone->last = sys_timer_ms();
     bt_port_template_init(port, phone);
     port->device = (bt_device){
-        .id = "nokia-110-4g-ta1543", .width = BT_PANEL_W, .height = BT_PANEL_H,
-        .ppi = 114, .core_heap_bytes = 4u << 20
+        .id = BT_BOARD_ID, .width = BT_PANEL_W, .height = BT_PANEL_H,
+        .ppi = BT_LCD_PPI, .core_heap_bytes = 4u << 20
     };
     port->sys.now_ms = bt_now;
     port->display = (bt_display){bt_panel_flush, bt_brightness};

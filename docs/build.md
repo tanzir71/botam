@@ -20,7 +20,19 @@ Run the font and `sim` build above first to generate the shared files. On
 Debian 12 install `gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev`.
 The first build used GCC 12.2.1 for Cortex-A7, Thumb, soft float. No phone
 files are needed to build. The driver archive is pinned by revision and
-SHA-256 in `tools/handheld.py`.
+SHA-256 in `tools/handheld.py`. If the generated files already exist, build
+all five physical targets without running a simulator or tests:
+
+```
+python3 tools/handheld.py all
+```
+
+`build/handheld/botam-devices.zip` contains one named image per TA number,
+the manifest and device notes. To build one model, use the filename without
+`.bin` as the argument. TA-1543 remains the default at `build/handheld/`;
+other boards have their own directories there. The build enforces the code
+and heap limits, RAM layout and excluded symbols. All images remain untested
+on hardware. The following commands include the optional host tests:
 
 ```
 python3 tools/handheld.py

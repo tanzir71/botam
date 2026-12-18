@@ -2,7 +2,8 @@
 #pragma once
 #include "botam/port.h"
 
-enum { BT_PANEL_W = 128, BT_PANEL_H = 160, BT_ARENA_BYTES = 3840 * 1024 };
+/* The build selects one exact board, including its panel and wiring. */
+enum { BT_PANEL_W = BT_LCD_WIDTH, BT_PANEL_H = BT_LCD_HEIGHT, BT_ARENA_BYTES = 3840 * 1024 };
 
 typedef struct {
     uint64_t clock;

@@ -15,8 +15,9 @@ Skip SC6531E and MT6261D phones. They have 4 MB of RAM and no 4G.
 
 ## Handheld port: a real Nokia, no calls
 
-The [TA-1543 RAM build and owner test](../ports/handheld/README.md) target
-the Nokia 110 4G only. Untested on hardware. Other models are research leads.
+The [RAM builds](../ports/handheld/README.md) target TA-1543, TA-1553,
+TA-1618, TA-1278 and TA-1711. Untested on hardware. The first owner guide
+is specific to TA-1543.
 
 What it is for: judging text size, contrast, key feel and speed on the real thing, and showing it to people and makers.
 

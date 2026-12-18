@@ -1,8 +1,29 @@
-# Nokia 110 4G: temporary screen and keypad test
+# Botam for Nokia and HMD button phones
 
-**TA-1543 only. Untested on hardware.** The ARM program runs from RAM. It has
+**Untested on hardware.** Each ARM program runs from RAM. It has
 no phone service, including emergency calling, no audio, sleep or persistent
 storage. Use a spare phone without a SIM. Keep a working phone available.
+
+## Choose the exact type
+
+The archive contains separate RAM images. Match the TA number on the label
+under the battery, including the digits. Never substitute a similar model.
+These are temporary second-stage programs, not firmware updates. Do not
+flash them. No loader or private maps are bundled.
+
+| Phone | Image | Screen | Panel |
+|---|---|---|---|
+| Nokia 110 4G | `nokia-110-4g-ta1543.bin` | 128×160 | ST7735P3 |
+| Nokia 106 4G | `nokia-106-4g-ta1553.bin` | 128×160 | ST7735P3 |
+| Nokia 3210 4G | `nokia-3210-4g-ta1618.bin` | 240×320 | ST7789P3 |
+| Nokia 215 4G | `nokia-215-4g-ta1278.bin` | 240×320 | GC9305 |
+| HMD 2660 Flip | `hmd-2660-flip-ta1711.bin` | 240×320 | GC9307, main display only |
+
+Each image selects the SPI mode, backlight channels and LCD ID for one
+model. The flip also requires a GPIO table in its own pin map. The 215 uses
+the GC9305 configuration shared with the 225 in the upstream driver. See
+`manifest.json` for file sizes, SHA-256 hashes and memory limits.
+Keep the archive local. The following owner procedure is specific to TA-1543.
 
 ## Before buying or connecting
 
@@ -46,10 +67,11 @@ the 100 ms target still need verification. No USB call or message scenarios.
 
 ## Build and limits
 
-Follow [the build guide](../../docs/build.md#nokia-arm-build). The pinned
+In the checkout follow [the build guide](https://github.com/tanzir71/botam/blob/main/docs/build.md#nokia-arm-build).
+The pinned
 [public-domain driver][license] supplies startup, USB, keypad and LCD support.
-The adapter expects UMS9117, ST7735P3 `0x773503`, 128×160 RGB565 and the
-[TA-1543 backlight setting][panel]. Missing Centre or right softkey stops
+The adapter expects UMS9117, RGB565 and the selected [panel settings][panel].
+A mismatched panel, missing Centre or missing right softkey stops
 startup. All service capability bits are clear. The timer measures elapsed
 milliseconds; wall time is unknown.
 
@@ -57,7 +79,7 @@ The [linker layout][layout] reserves `0x80000000`–`0x800fffff` for startup
 tables and stack. The single-stage DHTB image is fixed at `0x80100000`;
 execution starts after its 512-byte header. Code, data and zeroed BSS must
 fit the next 3 MiB. The allocator after BSS is capped at 4 MiB total,
-including driver allocations, the aligned 40,960-byte panel buffer, core
+including driver allocations, the aligned 40,960 or 153,600-byte panel buffer, core
 state and a 3,840 KiB arena containing the drawing buffer. The build checks
 the code limit before fonts and other data. The host test measures only the
 core arena. An on-device peak has not been measured.
@@ -65,5 +87,5 @@ core arena. An on-device peak has not been measured.
 [models]: https://github.com/ilyakurdyukov/fpdoom/blob/0311a6d5166a94066463ce65bad0d214daa394ed/README.md
 [usb]: https://github.com/ilyakurdyukov/fpdoom/blob/0311a6d5166a94066463ce65bad0d214daa394ed/ums9117/README.md
 [license]: https://github.com/ilyakurdyukov/fpdoom/blob/0311a6d5166a94066463ce65bad0d214daa394ed/LICENSE
-[panel]: https://github.com/ilyakurdyukov/fpdoom/blob/0311a6d5166a94066463ce65bad0d214daa394ed/ums9117/lcd_config.h#L766-L769
+[panel]: https://github.com/ilyakurdyukov/fpdoom/blob/0311a6d5166a94066463ce65bad0d214daa394ed/ums9117/lcd_config.h#L766-L814
 [layout]: https://github.com/ilyakurdyukov/fpdoom/blob/0311a6d5166a94066463ce65bad0d214daa394ed/ums9117/ums9117_fdl2.ld

@@ -27,6 +27,11 @@ The three most useful things need no code: [tell us what is inside your button p
 
 ## I want to build it
 
+[Download the first five ARM builds](https://github.com/tanzir71/botam/releases/tag/handheld-01)
+or [build them locally](docs/build.md#nokia-arm-build). Temporary RAM programs
+for specific Nokia and HMD models. **Untested on hardware.** No calls or
+permanent installation. Read the [device notes](ports/handheld/README.md) first.
+
 1. People: [RESUME.md](RESUME.md), [PLAN.md](PLAN.md), [docs/01-decisions.md](docs/01-decisions.md), then the [Figma file](https://www.figma.com/design/aBE76T7uIB1SwRd7lKko74/KaiOS).
 2. Codex: [CODEX-START.md](CODEX-START.md) and [AGENTS.md](AGENTS.md).
 
