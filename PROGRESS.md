@@ -4,6 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
+| 2026-12-18 | Day 3 · T007, T008 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay and About. | ARM unmeasured | | [Day 3 checks](#day-3-checks). Untested on hardware. |
 | 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |
 | 2026-12-18 | Day 1 · W01–W08 | [Website live](https://tanzir71.github.io/botam/) on GitHub Pages from public `main`. Overview has a day line and 16 design chapters. Hardware checks four answers locally. Port it shows real template results. Road reads the project status. Four share downloads, previews, sitemap and 404 included. | | | [Checks, screenshots and limitations](#day-1-checks). Untested on hardware. No posts. |
 | 2026-12-18 | Website pages and a plan by day | Four more pages drawn at two widths: Hardware, Port it, Try it, Road. Every word, size, font and picture for them is in `data/site/` and `design/site/`. The plan is cut into 17 days, website first, straight to `main`, with light tests. New: day files, `RESUME.md`, road to production, launch kit, issue forms, "Check yours" logic with 81 cases, a privacy check | | | The website is drawn, not built. The GitHub workflow has not run yet. Nothing has run on a phone |
@@ -11,6 +12,15 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 | 2026-12-18 | Open to makers | Port template, port tests, layout and theme rules, product file, licences and maker guide added. Contract: `struct_size`, `BT_E_NOT_FOUND` and three optional keys added before any build | | | Template and tests build with GCC and Clang. 13 broken ports, 13 caught. Nothing has run on a phone |
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
+
+## Day 3 checks
+
+Started at 20:44:29 +06:00. Chromium opened Try it from the desktop and mobile
+menus. Local first view: 1,203,102 bytes. Mouse, keyboard and emulated touch
+worked. Checked all five sizes, three colour pairs, refusal of light ink, SVG
+import, schema validation of exported files and loading the example `system.btp`.
+The C fixtures passed all 5 key, 8 layout, 6 theme and 26 sky cases.
+Home has a sample clock. Start uses the local hour with Dhaka daylight hours.
 
 ## Day 2 checks
 

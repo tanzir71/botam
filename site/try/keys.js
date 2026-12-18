@@ -15,7 +15,7 @@ async function bt_preview() {
         arrowup: "up", arrowdown: "down", arrowleft: "left", arrowright: "right",
         enter: "centre", q: "soft_left", e: "soft_right", c: "call", escape: "end"
     };
-    let sim = 0, start, timer, frame;
+    let sim = 0, start, timer, frame, animation, maker;
     try {
         const wasm = await Botam();
         const keyCode = wasm.cwrap("bt_sim_key", "number", ["string"]);
@@ -37,11 +37,28 @@ async function bt_preview() {
         }
 
         function step(code = 0, up = false) {
+            cancelAnimationFrame(animation);
             clearTimeout(timer);
             const ms = Math.floor(performance.now() - start);
             const wait = wasm._bt_sim_step(sim, ms, code, Number(up)) >>> 0;
             draw();
             if (wait < 0xffffffff) timer = setTimeout(step, wait);
+        }
+
+        function replay(ready = false) {
+            cancelAnimationFrame(animation);
+            clearTimeout(timer);
+            const now = new Date();
+            const begin = performance.now();
+            function paint() {
+                const t = Math.floor(performance.now() - begin);
+                if (t >= 1000) return step();
+                wasm._bt_sim_start(sim, now.getHours()*60 + now.getMinutes(),
+                    now.getFullYear(), now.getMonth()+1, now.getDate(), t);
+                draw();
+                animation = requestAnimationFrame(ready === true ? () => step() : paint);
+            }
+            paint();
         }
 
         function down(name, source) {
@@ -76,12 +93,16 @@ async function bt_preview() {
                 el.style.height = `${100*b/height}%`;
             }
             device.style.setProperty("--body", width + "px");
+            device.style.setProperty("--radius", (w === 128 ? 34 : 36) + "px");
+            device.style.setProperty("--ink", "var(--bg-stage)");
             device.style.aspectRatio = `${width}/${height}`;
             device.querySelector("img").src = body.image;
             canvas.width = w;
             canvas.height = h;
             frame = ctx.createImageData(w, h);
-            place(canvas, body.screen);
+            const [sx, sy, sw, sh] = body.screen;
+            const scale = Math.min(sw / w, sh / h, w === 128 ? 1.5 : 1);
+            place(canvas, [sx + (sw-w*scale)/2, sy + (sh-h*scale)/2, w*scale, h*scale]);
             keys.replaceChildren();
             const [x, y, a, b] = body.direction;
             const [cx, cy, cw, ch] = body.centre;
@@ -124,9 +145,16 @@ async function bt_preview() {
             for (const button of sizes) {
                 button.setAttribute("aria-pressed", String(button.dataset.size === size));
             }
-            draw();
+            maker?.apply();
+            step();
         }
         resize(sizes[0].dataset.size);
+        if (config.maker) {
+            maker = bt_maker(root, config, wasm, () => sim, resize, step, replay);
+            maker.apply();
+        }
+        // Home is already available. Replace the first frame at the next paint.
+        replay(true);
         sizes.forEach(button => {
             button.onclick = () => {
                 resize(button.dataset.size);
@@ -134,7 +162,7 @@ async function bt_preview() {
             };
         });
         document.addEventListener("keydown", e => {
-            if (e.altKey || e.metaKey || e.ctrlKey) return;
+            if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest("input")) return;
             if (e.key === "Enter" && e.target.closest("a, button:focus-visible")) return;
             const name = keyboard[e.key.toLowerCase()] || (/^[0-9*#]$/.test(e.key) && e.key);
             if (!name) return;

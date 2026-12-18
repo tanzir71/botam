@@ -97,6 +97,20 @@ One file per phone: `products/your-phone/product.json`. Copy `products/example/`
 
 `python3 tools/check_handover.py` checks it. Figma page "For makers" shows three invented brands.
 
+Try the [simulator](https://tanzir71.github.io/botam/try/). Save both `product.json`
+and `logo.svg` in `products/preview/`. For another folder, change `id` to its name.
+Use a plain one-colour SVG made of shapes, with a viewBox, under 64 KiB. Run
+`python3 tools/pack.py preview` (or `py -3 tools/pack.py preview` on Windows) with
+the same `jsonschema` package as the checker. For the supplied example use `example`.
+Choose `build/system.btp` in the maker panel to see that model. The preview reads
+the size, two colours, short model name and logo locally. Press Centre then 9 for
+About. No settings survive a reload.
+
+The preview format begins with `BTP` and version byte 1, then SHA-256 of the
+payload. It carries the two screen dimensions, lengths, day and night colour pairs,
+product metadata and SVG. The checksum detects damage. It does not authenticate
+an update. Device loading, signing and language packs are separate work.
+
 Modes and routines are files too: change `data/modes.json` and `data/routines.json`. The checker refuses a mode with no end, and a routine that lets someone else's call or text do more than ring, reply, read aloud or remind.
 
 **Not settings, on purpose:** emergency calls, alerts, alarms, Guard, the Money confirm screen, PIN handling and read aloud. [NAME.md](../NAME.md) says what the Botam name promises.

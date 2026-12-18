@@ -1,12 +1,11 @@
 {
- "open": false,
+ "open": true,
  "development": {
   "ready": true,
-  "intro": "Explore Home and the menu on two screen sizes. This preview uses sample information. It cannot make calls or send messages.",
   "heading": "Start at Home",
   "steps": [
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
-   "Press a number to see the name of an app. The apps are still closed.",
+    "Press 9 in the menu for About. Other tiles show their names.",
    "Use the right softkey to go back, or the red key to return Home."
   ],
   "size": "Screen size",
@@ -21,7 +20,7 @@
  },
  "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
  "title": "Press the keys",
- "intro": "The whole phone, in your browser, with a pretend network. Nothing you do here is sent anywhere.",
+  "intro": "Explore Home and the menu on five screens. Try your own colours and name. Your choices stay in this tab.",
  "events": {
   "heading": "Make something happen",
   "items": [
@@ -125,11 +124,24 @@
   ],
   "good": "This pair reads well, by day and by night.",
   "button": "Save the product file",
-  "after": "The file is made on your own computer. Put it in products/ and the phone is yours.",
-  "ready": false
+  "after": "Save product.json and logo.svg together in products/preview/. Files stay on your device.",
+  "logo": "One-colour SVG or system.btp",
+  "download": "Save logo.svg",
+  "reset": "Reset",
+  "replay": "Show start screen",
+  "hint": "The sun follows your local hour. Daylight hours use Dhaka as an example.",
+  "errors": [
+   "Enter both colours as six digits, like #07323B.",
+   "Choose a darker colour so the keys stand out in sunlight.",
+   "Choose a dark colour further from the red used for alerts and SOS.",
+   "Choose a brighter mark so it stands out on the dark colour.",
+   "Enter a short name in Latin or Bangla letters.",
+   "Choose a plain SVG of shapes under 64 KB or a valid Botam preview pack."
+  ],
+  "ready": true
  },
  "things": {
-  "heading": "Five things to try",
+  "heading": "Things to try",
   "line": "Each takes a few presses. Start from Home.",
   "columns": [
    "Press",
@@ -137,6 +149,12 @@
    "Why it is there"
   ],
   "items": [
+   {
+    "press": "Centre, then 9",
+    "happens": "About shows the name you chose",
+    "why": "A maker can see its own model on the screen",
+    "ready": true
+   },
    {
     "press": "Hold #, then the centre key",
     "happens": "The phone goes quiet for an hour, and says until when",
@@ -175,15 +193,15 @@
   "items": [
    [
     "Real",
-    "The screens, the keys, the typing and the rules. A phone would run the same code."
+    "The C code draws the screens, handles key presses and checks your colours."
    ],
    [
     "Pretend",
-    "The network, the calls, the texts and the money."
+    "Home shows sample information. There is no phone network, messaging or money service."
    ],
    [
     "Missing",
-    "The speed of a phone chip, a small speaker, sunlight and your thumb on real keys."
+    "Sound and vibration. Botam is untested on hardware."
    ]
   ]
  },

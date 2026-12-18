@@ -488,9 +488,9 @@ def bt_preview(site, pages, status, required):
     page = Page("try", pages, status)
     data = page.data
     dev = data["development"]
-    if not dev["ready"]:
+    if not data["open"] and not dev["ready"]:
         return
-    if not (folder / "phone.wasm").is_file() and not required:
+    if not (folder / "phone.wasm").is_file() and not (required or data["open"]):
         print("Development page omitted: build the WebAssembly target first")
         return
     out = OUT / "try"
@@ -499,6 +499,7 @@ def bt_preview(site, pages, status, required):
         shutil.copyfile(folder / f"phone.{suffix}", out / f"phone.{suffix}")
     for suffix in ("js", "css"):
         shutil.copyfile(SITE / "try" / f"keys.{suffix}", out / f"keys.{suffix}")
+    shutil.copyfile(SITE / "try/maker.js", out / "maker.js")
     shutil.copyfile(ART / "link-previews/try.png", OUT / "img/previews/try.png")
     notices = [ROOT / "NOTICE", ROOT / "LICENSE", ROOT / "build/deps/HarfBuzz-COPYING",
                ROOT / "build/deps/HarfBuzz-COPYING.unicode", ROOT / "build/stb-LICENSE",
@@ -507,33 +508,70 @@ def bt_preview(site, pages, status, required):
     bodies = read(ART / "phone-keys.json")
     phones = {}
     buttons = ""
-    for size, name in data["sizes"]["body"].items():
-        phones[size] = dict(bodies[name], image="../img/" + name)
+    for w, h in data["sizes"]["items"]:
+        size = f"{w}x{h}"
+        name = data["sizes"]["body"].get(size, data["sizes"]["body"]["240x320"])
+        svg = (ART / name).read_text(encoding="utf-8")
+        write("try/" + name, svg.replace('fill="#07323B"', 'fill="none"', 1))
+        phones[size] = dict(bodies[name], image=name)
         buttons += f'<button data-size="{esc(size)}">{esc(size.replace("x", " × "))}</button>'
-    config = dict(phones=phones, names=dev["key_names"], error=dev["error"])
+    maker = data["maker"]
+    config = dict(phones=phones, names=dev["key_names"], error=dev["error"],
+                  maker=maker if maker["ready"] else None,
+                  logo=(ROOT / "design/logo/mark-one-colour.svg").read_text(encoding="utf-8"))
+    panel = ""
+    if maker["ready"]:
+        inputs = ""
+        for i, field in enumerate(["ink", "mark", "name"]):
+            color = f'<i data-swatch="{field}"></i>' if i < 2 else ""
+            inputs += (f'<div><label for="{field}">{esc(maker["labels"][i])}</label>{color}'
+                       f'<input id="{field}" maxlength="{7 if i < 2 else 14}" '
+                       f'value="{esc(maker["start"][i])}" autocomplete="off" spellcheck="false"></div>')
+        panel = f"""<h3>{esc(maker["heading"])}</h3>
+        <div class="fields">{inputs}</div>
+        <label for="logo">{esc(maker["logo"])}</label>
+        <input type="file" id="logo" accept=".svg,.btp">
+        <p id="feedback" aria-live="polite"></p>
+        <div><button id="replay">{esc(maker["replay"])}</button>
+        <button id="reset">{esc(maker["reset"])}</button></div>
+        <p>{esc(maker["hint"])}</p>
+        <div class="actions"><button id="save">{esc(maker["button"])}</button>
+        <button id="download">{esc(maker["download"])}</button></div>
+        <p>{esc(maker["after"])}</p>"""
+    events = "".join(f'<button data-event="{esc(e["scenario"])}">{esc(e["text"])}</button>'
+                     for e in data["events"]["items"] if e["ready"])
+    if events:
+        events = f'<h3>{esc(data["events"]["heading"])}</h3>{events}'
+    rows = [[item[k] for k in ("press", "happens", "why")]
+            for item in data["things"]["items"] if item["ready"]]
+    more = page.section("things", page.table("things", rows), True) if rows else ""
+    facts = "".join(f"<div><h3>{esc(k)}</h3><p>{esc(v)}</p></div>"
+                    for k, v in data["real"]["items"])
+    more += page.section("real", f'<div class="three">{facts}</div>')
+    more += page.section("report", raised=True)
+    robots = "" if data["open"] else '<meta name="robots" content="noindex">'
     steps = "".join(f"<p>{esc(step)}</p>" for step in dev["steps"])
     keyboard = "".join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in data["keyboard"]["rows"])
     write("try/index.html", f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+{robots}
 <title>{esc(page.meta["title"])}</title>{page.metadata()}
 <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="keys.css">
 <script defer src="../site.js"></script><script defer src="phone.js"></script>
-<script defer src="keys.js"></script></head>
+<script defer src="maker.js"></script><script defer src="keys.js"></script></head>
 <body class="try"><div class="hero" data-sky="{esc(page.meta["sky"])}">
 <div class="wrap">{page.header()}<div class="intro">
-<h1>{esc(data["title"])}</h1><p>{esc(dev["intro"])}</p></div></div></div>
-<main class="wrap" data-config="{esc(json.dumps(config))}">
-<div class="tips"><h3>{esc(dev["heading"])}</h3>{steps}
+<h1>{esc(data["title"])}</h1><p>{esc(data["intro"])}</p></div></div></div>
+<main><div class="wrap" data-config="{esc(json.dumps(config))}">
+<div class="tips">{events}<h3>{esc(dev["heading"])}</h3>{steps}
 <h3>{esc(data["keyboard"]["heading"])}</h3><dl>{keyboard}</dl></div>
 <div class="device"><img alt=""><canvas role="img" aria-label="{esc(dev["screen_label"])}"></canvas>
 <div id="keys"></div></div>
-<div class="settings"><h3>{esc(dev["size"])}</h3><div>{buttons}</div>
-<p role="status">{esc(dev["loading"])}</p>
+<div class="settings"><h3>{esc(data["sizes"]["heading"])}</h3><div>{buttons}</div>
+<p role="status">{esc(dev["loading"])}</p>{panel}
 <a href="licences.txt">{esc(dev["licences"])}</a></div>
-</main>{page.footer()}</body></html>""")
-    print("Development page: try/ (unlinked, noindex)")
+</div>{more}</main>{page.footer()}</body></html>""")
 
 
 def build(require_try=False):
@@ -542,10 +580,14 @@ def build(require_try=False):
     assets()
     shutil.copytree(ART / "share", OUT / "share")
     pages = ["overview", "hardware", "port", "road"]
+    if read(DATA / "try.json")["open"]:
+        pages.insert(3, "try")
     site = read(DATA / "site.json")
     status = read(DATA / "status.json")
     (OUT / "img/previews").mkdir()
     for key in pages:
+        if key == "try":
+            continue
         shutil.copy(ART / "link-previews" / site["pages"][key]["image"], OUT / "img/previews")
         page = Page(key, pages, status)
         write(page.meta["to"] + "index.html", page.render())

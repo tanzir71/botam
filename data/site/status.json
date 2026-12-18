@@ -1,7 +1,7 @@
 {
  "note": "The one place that says how far Botam is. The Road page, the Overview page and the goals all read it. Change it only when PROGRESS.md has the proof.",
  "updated": "2026-12-18",
- "here": "website",
+ "here": "browser",
  "labels": {
   "done": "Done",
   "here": "You are here",
@@ -29,7 +29,7 @@
    "id": "browser",
    "short": "In your browser",
    "name": "In your browser",
-   "proves": "Anyone can press the keys, at any screen size",
+   "proves": "Anyone can press the keys and try five screen sizes",
     "who": "Us"
   },
   {
