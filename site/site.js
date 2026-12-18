@@ -101,6 +101,29 @@ function bt_day(day) {
     new ResizeObserver(position).observe(day);
 }
 
+// Native lazy loading may fetch several full photo rows on the first view.
+function bt_photos() {
+    const photos = document.querySelectorAll(".photo");
+    if (!photos.length) return;
+    function load(photo) {
+        const img = photo.querySelector("[data-src]");
+        img.src = img.dataset.src;
+        img.hidden = false;
+    }
+    if (!("IntersectionObserver" in window)) {
+        photos.forEach(load);
+        return;
+    }
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            load(entry.target);
+        }
+    }, {rootMargin: "280px 0px"});
+    photos.forEach(photo => observer.observe(photo));
+}
+
 async function bt_copy(event) {
     event.preventDefault();
     const link = event.currentTarget;
@@ -116,6 +139,7 @@ if (typeof document === "undefined") {
     module.exports = bt_rule;
 } else {
     bt_menu();
+    bt_photos();
     const day = document.querySelector(".day");
     if (day) bt_day(day);
     document.querySelectorAll("[data-copied]").forEach(link => { link.onclick = bt_copy; });

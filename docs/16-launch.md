@@ -38,55 +38,45 @@ Say plainly that the planning and the code were made with AI tools, if anyone as
 
 ## Posts
 
-Replace LINK with the live address. Each has one picture from `design/site/share/` and one question. The question matters most.
+These Day 1 drafts are for the owner. Nothing has been posted. The live site shows designs, a hardware estimate and the tested port template. There is no phone build or browser simulator yet.
 
 **LinkedIn, Day 1.** Picture: `makers.png`
 
 > The menus on a new button phone look much like they did twenty years ago. I have been designing better ones, in the open.
 >
-> Botam goes quiet for prayer and ends by itself. It warns about scam texts and says why. It walks a person through the bKash menu and never keeps the PIN. You type Bangla by sound, on twelve keys.
+> The Botam screens show how a phone could go quiet for prayer, tell you why a text looks suspicious, and let you type Bangla by sound on twelve keys.
 >
-> It is not on a phone yet. The design, the port template and the tests are public under Apache 2.0, so any maker can put it on their own hardware and keep their modem software private.
+> No phone has run it yet. You can check your hardware against the design in four questions. The port template and tests are public under Apache 2.0. A maker can keep its modem software private.
 >
 > If you work with button phones: which chip is in yours, and what would stop you from replacing its menus?
 >
-> LINK
+> https://tanzir71.github.io/botam/hardware/
 
 **X, Day 1.** Picture: `scam.png`
 
-> I'm designing an open source system for button phones. It warns you about a scam text and says why, before you call back.
+> I’m designing an open source system for button phones. One screen shows why a text looks like a scam before you call back.
 >
-> Not on a phone yet. Everything is public.
+> The designs and port tests are public. Untested on hardware.
 >
-> What is the chip in your button phone? LINK
+> What chip is in your button phone? https://tanzir71.github.io/botam/
 
 **Facebook, Bangla, Day 1.** Picture: `bangla.png`. A draft for the owner to put in his own words.
 
 > বাটন ফোনের জন্য একটা ওপেন সোর্স সিস্টেম বানাচ্ছি। নাম বোতাম।
 >
-> বাংলা লেখা যায় উচ্চারণ দিয়ে, বারোটা বোতামেই। প্রতারণার মেসেজ এলে সাবধান করে, কারণও বলে। নামাজের সময় নিজে চুপ হয়, নিজেই আবার বাজে।
+> নকশায় দেখিয়েছি কীভাবে বারোটা বোতামেই উচ্চারণ দিয়ে বাংলা লেখা যেতে পারে। সন্দেহজনক মেসেজ এলে কেন সাবধান হওয়া দরকার, সেটাও পর্দায় দেখা যাবে।
 >
 > এখনো কোনো ফোনে চলেনি। ডিজাইন আর কোডের কাঠামো সবার জন্য খোলা।
 >
 > আপনার বাটন ফোনের মডেল কী? ব্যাটারির নিচের লেবেলে কী লেখা? IMEI ঢেকে ছবি দিলে অনেক কাজে লাগবে।
 >
-> LINK
+> https://tanzir71.github.io/botam/hardware/
 
-**Show HN, Day 3.** Title and first comment. The link goes to the Try it page.
+## Later milestones — hold until verified
 
-> Show HN: Botam, an open source system for button phones, in your browser
->
-> A 4G button phone starts near Tk 2,000 in Bangladesh, and its menus look much like they did twenty years ago. Botam is one small C core that draws every screen, with a thin port for each chip. The budget is 4 MB of memory and 768 KB of code. This page is that core compiled to WebAssembly, with a pretend network.
->
-> Try holding # on Home, or change the screen to 128 by 160. *(Name only what works on the day.)*
->
-> It has not run on a phone. Shop phones only take software signed by their maker, so the plan is a real Nokia with no calls, then a board with calls, then whoever makes phones. The port layer is 44 functions, and the tests catch 13 kinds of broken port.
->
-> I would most like to hear from people who have worked with Unisoc or ASR kits.
+**Show HN, Day 3 at the earliest.** Wait until Try it is public. Link directly to the simulator, explain the pretend network and list only interactions that a visitor can reproduce. Ask for experience with Unisoc or ASR kits. The port contract has 44 functions and the template tests catch 13 kinds of broken port.
 
-**Hackaday tip, Day 10.** Only after a board has run it.
-
-> An open source phone interface for twelve keys, running on an ESP32-S3 with a 240x320 screen. It types Bangla by sound from the letters printed on the keys. It cannot make calls, and the page says what is missing. Parts, wiring and the file to flash: LINK
+**Hackaday tip, Day 10 at the earliest.** Wait for a board test. Include the board and screen model, parts, wiring, flash file, tested interactions and limitations.
 
 ### A letter to a maker
 
@@ -96,14 +86,14 @@ The owner sends it, one company at a time, to its public business address. Never
 >
 > Hello,
 >
-> I am designing open software for button phones, and I think it could save you work on your 4G models. Botam is an open source set of menus, messages, alarms and mobile money screens that you can put under your own name and colours. You can press the keys here: LINK
+> I am designing open software for button phones. Botam is a set of designs for menus, messages, alarms and mobile money. You can see the screens here: https://tanzir71.github.io/botam/
 >
-> Your modem software, drivers and signing keys stay with you and stay private. The licence is Apache 2.0, so there is nothing to pay and nothing you must publish.
+> Your modem software, drivers and signing keys can stay private. The port template is available under Apache 2.0.
 >
 > It has not run on a shop phone yet, and that is why I am writing. May I ask you three things?
 >
 > 1. On your 4G models, can a program written in C replace the menus?
-> 2. If someone on your team looks at the guide, what stops them first? LINK to the guide
+> 2. If someone on your team looks at the guide, what stops them first? https://tanzir71.github.io/botam/port/
 > 3. Would you lend one development phone, so that calls can be proven on it?
 >
 > A short no is useful to me as well.
@@ -122,11 +112,11 @@ Codex fills this on Day 3 (T064) from public pages, with the date. Companies onl
 
 | Question | Short answer |
 |---|---|
-| Can I install it on my phone? | Not today. Shop phones accept only their maker's software. Try it in the browser |
+| Can I install it on my phone? | No. The site shows the designs and a hardware estimate. The phone core and simulator have yet to be built |
 | Why not Android or KaiOS? | Most 4G button phones have 16 to 64 MB of memory. KaiOS asks for 512 MB on 4G, and Android needs more |
 | Why would a maker use it? | Their own name and colours, nothing to pay, and menus for 4G models they have to build anyway |
 | Does it do WhatsApp? | No, and it is not promised. There is no official way on these phones |
-| Is the money part safe? | It uses the provider's own USSD menu. The PIN is never stored, logged or read aloud. It has not been tested on a real network yet |
+| Is the money part safe? | It is a design for the provider's USSD menu. The rules forbid storing, logging or reading a PIN aloud. It has not been tested on a real network |
 | Who is behind it? | One designer, Tanzir. The work so far was done with AI tools, and the log says what was done each day |
 
 ## What to count

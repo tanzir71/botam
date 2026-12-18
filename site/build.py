@@ -265,8 +265,10 @@ class Page:
     def photo(self, item, alt):
         photo = Path(item["photo"]).stem
         screen = self.image("screens/" + item["screen"] + ".png", alt)
-        return (f'<div class="photo"><img loading="lazy" src="{self.base}img/photos/'
-                f'{photo}.webp" alt="">{screen}</div>')
+        src = f"{self.base}img/photos/{photo}.webp"
+        return (f'<div class="photo"><img class="scene" hidden data-src="{src}" alt="">'
+                f'<noscript><img class="scene" loading="lazy" src="{src}" alt=""></noscript>'
+                f'{screen}</div>')
 
     def photos(self, chapter):
         items = ""

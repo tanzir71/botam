@@ -104,8 +104,8 @@ table + a { display: inline-block; margin-top: 14px }
 .hardware #sizes .row { grid-template-columns: auto auto auto auto; align-items: end }
 #ways .row, #start .row, #routines-photo .row { grid-template-columns: repeat(3, 1fr); gap: 20px }
 .photo { position: relative; padding: 10px 14px }
-.photo img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.photo img + img {
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.photo > img:last-child {
     position: relative;
     border: 5px solid var(--sky-night);
     border-radius: 5px;
@@ -338,7 +338,7 @@ main.hero p { color: inherit; margin-top: 16px }
     .night .row { grid-template-columns: repeat(3, 160px) }
 }
 #start .photo { padding: 15px 16px }
-#start .photo img + img { width: 135px }
+#start .photo > img:last-child { width: 135px }
 @media (max-width: 719px) {
     .day { margin-top: 35px }
     .overview .row > figure { flex-basis: 192px }
@@ -347,7 +347,7 @@ main.hero p { color: inherit; margin-top: 16px }
     .night .row img { flex-basis: 120px; width: 120px }
     .overview figure h3 { margin: 12px 0 0 }
     #start .photo { padding: 12px 14px }
-    #start .photo img + img { width: 113px }
+    #start .photo > img:last-child { width: 113px }
 }
 .words, #status .content > div {
     display: grid;
@@ -356,6 +356,7 @@ main.hero p { color: inherit; margin-top: 16px }
     margin-bottom: 40px;
 }
 .words span { font: 500 32px/46px Anek }
+.words [lang=bn] { font-weight: 400 }
 .river { position: relative; margin-bottom: 28px }
 .river picture img { width: 100%; aspect-ratio: 1120/480; object-fit: cover }
 .river > div {
