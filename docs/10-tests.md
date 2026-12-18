@@ -1,5 +1,8 @@
 # Tests
 
+**19 December 2026:** The owner deferred test execution until further notice.
+Keep the cases below. Continue publication privacy scans and build limits.
+
 **Light for now (D31).** Nobody depends on Botam yet, so speed comes first. The day files name the few checks for each day, and the checks before a push should take under five minutes. Everything else is below, with the day it comes back.
 
 ## Always, from the day the feature exists
@@ -25,6 +28,7 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 
 | Test | Tool | Returns | Pass |
 |---|---|---|---|
+| Browser contact search and read aloud | Simulator, keyboard, pointer and touch | When testing resumes | Check 724, number matches, selecting and clearing at five sizes, English and Bangla local voices, missing voices, message warnings, key cancellation, and silence on PIN and unlock screens |
 | Signed-in view of five issue forms | GitHub in the owner's browser | Before inviting reports | Each template opens with its fields. Day 1 checked YAML, repository paths and sign-in redirects |
 | Chat preview without sending | Owner's chat composer | Before sharing | Title and picture match the page. Day 1 checked live metadata and all four preview images directly |
 | Font fallback, bidirectional text, script sheets and glyph order against `hb-shape` | C text test and the reference shaper | Day 17 | Day 6 checked draft Home and Menu at both sizes. Compare all scripts, including mixed runs and Burmese, with native readers |

@@ -11,6 +11,11 @@ Press Enter, 4, 1 and choose a sample server. The Padma Bridge page is offline.
 For Bangla press Esc, Enter, 9, 3, 2, Esc. Fourteen other languages preview
 Home and Menu only. Switch to [বাংলা](https://tanzir71.github.io/botam/bn/)
 in the site navigation. Native review is still open.
+
+Browser update: from Home, press 7 2 4 to search the sample contacts. Hold
+`*` to listen using a local browser voice. No speech on PIN or unlock screens.
+This update is built and awaits testing.
+
 Day 7: [five ARM images](https://github.com/tanzir71/botam/releases/tag/handheld-01)
 for four Nokia models and the HMD 2660 Flip. The earlier TA-1543 computer
 test covered Home → Menu → Home. All five builds are untested on hardware.
@@ -91,7 +96,7 @@ Calls are simulated. The older posts describe designs. Untested on hardware.
 >
 > Try typing a few digits, then choose “Amma calls, then hangs up”. Answer with Enter, switch on the speaker with Enter again and watch the dial screen come back when the call ends. Try it again at 128 × 160.
 >
-> The same C code draws the pixels in WebAssembly and a headless simulator. You can change the colours, name and logo and save a product file. The network and contacts are simulated. There’s no audio. I haven’t run it on a phone yet.
+> The same C code draws the pixels in WebAssembly and a headless simulator. You can change the colours, name and logo and save a product file. Try 7 2 4 to search sample contacts, or hold * to listen with a local browser voice. Calls are simulated. I haven’t run it on a phone yet.
 >
 > I designed Botam and used AI tools for planning and coding. If you’ve worked with a Unisoc or ASR feature phone kit, where would you start replacing the menus while keeping the modem software private?
 >

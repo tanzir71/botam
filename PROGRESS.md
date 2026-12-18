@@ -19,6 +19,19 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 ## Day 7 checks
 
+Browser follow-up, 19 December: **In your browser · Done**. [Try it](https://tanzir71.github.io/botam/try/)
+now includes the last two examples. From Home, 7 2 4 filters sample contacts
+by Latin keypad spelling and number. Hold `*` or press Read aloud for screen
+labels, the selected menu tile or an open sample message. Speech requires
+a matching browser voice marked local. PIN and unlock screens are excluded.
+Both landing pages link directly to the simulator under the completed milestone.
+
+Built the WebAssembly phone target. No application, browser interaction or
+hardware tests run for this update, by owner request. [Deferred checks](docs/10-tests.md).
+The directory is a sample; stored contacts, full Bangla phonetic search and
+phone audio remain separate. The five released device images are unchanged
+and untested on hardware.
+
 Owner follow-up, 19 December: built five UMS9117 ARM images for Nokia 110
 TA-1543, 106 TA-1553, 3210 TA-1618, 215 TA-1278 and HMD 2660 Flip TA-1711
 (main screen). Each image is 967,488 bytes. Code is 171,072 bytes on Nokia

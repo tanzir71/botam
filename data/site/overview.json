@@ -312,7 +312,7 @@
     },
     {
      "name": "Read aloud",
-     "text": "Hold the star key on any screen.",
+     "text": "Hold * to listen with a local voice. PIN screens stay silent.",
      "screen": "message-read-aloud"
     },
     {
@@ -815,6 +815,7 @@
  },
  "status": {
   "heading": "Where it is today",
+  "browser": ["Try it", "try/"],
   "line": "Current stage: {stage}.",
   "from": "status.json",
   "link": [

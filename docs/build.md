@@ -67,15 +67,26 @@ the arrows, then E to go back. The browser forwards key down/up events to the sa
 core. Home has a fixed sample date and notifications. Try C for Calls, E for
 Contacts or Enter, 9, 1 for About. The two incoming events can also be used in
 a headless scenario: `[0,"ring","known"]` or `[0,"ring","unknown"]`. Both end
-after eight seconds. The dial suggestions are fixed samples. Choosing a size
-resets the simulated phone, including drafts and learned words.
+after eight seconds. Choosing a size resets the simulated phone, including
+drafts and learned words.
+
+From Home, press 7 2 4 for Rahim, Saima and a number containing 724. The
+sample directory searches the start of each word using Latin keypad spellings
+in both languages, then digits anywhere in the number. Use Down and Q to open
+a match, Enter to simulate calling it, E to delete a digit or Esc to go Home.
+
+Hold `*` or choose **Read aloud** below the phone. The browser needs a voice
+it reports as local for the language selected on the simulated phone. If none
+is available, the page explains why. Any phone key stops playback. In Menu
+you hear the selected tile. In an open message you hear the whole sample,
+including the warning for the scam example. PIN and unlock screens are excluded.
 
 ## Clock, Tools and Settings
 
 - Enter, 6 opens Music. Enter, 7 opens Clock. On an alarm, 0 advances the
   hour and Left or Right changes minutes. Centre saves. When it rings, Centre
   stops it and another short press snoozes for ten minutes. Time starts at
-  10:42 on the sample day. Keep the browser open. There is no sound.
+  10:42 on the sample day. Keep the browser open. The alarm is silent.
 - Enter, 8 opens Tools. Use Up and Down to reach other pages of a list;
   digits select the rows you see. Voice notes, hotspot and radio are mock
   controls. The calculator adds and subtracts. Notes holds one short draft.
@@ -131,7 +142,7 @@ a voice note later and setting a reminder from the second sample message.
 From Home, Enter then 2 opens Messages. Use Q then 1 for a draft. Enter then 5
 from Home opens pretend bKash. Use made-up digits only. The PIN screen counts
 presses and draws dots. No phone network, message submission or money service
-is connected. Reading marks are silent. Hold * on a message to toggle them.
+is connected. The native simulator still shows silent reading marks.
 
 The build runs `python3 tools/wordlist.py`. On first use it fetches the pinned
 FrequencyWords Bangla list into `build/`, checks its SHA-256, normalizes and

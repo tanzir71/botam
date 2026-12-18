@@ -5,6 +5,7 @@
   "heading": "Start at Home",
   "steps": [
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
+   "From Home, press 7 2 4 to search the sample contacts. Move down to a match, then press the left softkey to open it.",
    "For Language, press 9 then 3 in the menu. Use up or down and press the centre key. English and Bangla cover the interface. Fourteen drafts preview Home, Menu and their softkeys. In Settings, choose Text size or Night colours with the arrows.",
    "Press 4 for Web, then 1 for the Padma Bridge sample. Choose a simulated server. Use arrows for links and the left softkey for text only. No website is contacted.",
    "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact, 5 for Money or 9 for Settings. In Settings, press 1 for About.",
@@ -26,6 +27,18 @@
    "soft_left": "Left softkey", "soft_right": "Right softkey", "call": "Call", "end": "End"
   },
   "licences": "Software, font and word list licences"
+ },
+ "reader": {
+  "read": "Read aloud",
+  "stop": "Stop reading",
+  "hint": "Hold * to listen. Press any key to stop.",
+  "unavailable": "No local voice available. Try a browser with an installed voice for the phone’s language.",
+  "private": "Reading is off on PIN and unlock screens.",
+  "failed": "Couldn’t start the voice. Press Read aloud to try again."
+ },
+ "units": {
+  "en": ["crore", "lakh", "thousand", "taka"],
+  "bn": ["কোটি", "লাখ", "হাজার", "টাকা"]
  },
  "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
  "title": "Press the keys",
@@ -199,7 +212,7 @@
     "press": "7 2 4",
     "happens": "Rahim and Saima appear, and numbers with 724 in them",
     "why": "Nobody scrolls through contacts",
-    "ready": false
+    "ready": true
    },
    {
     "press": "Centre, 5, then 1",
@@ -215,9 +228,9 @@
    },
    {
     "press": "Hold *",
-    "happens": "The screen is read aloud",
+    "happens": "A local voice reads the screen or the full sample message. PIN and unlock screens stay silent.",
     "why": "Reading is hard for many owners",
-    "ready": false
+    "ready": true
    }
   ]
  },
@@ -235,7 +248,7 @@
    ],
    [
     "Missing",
-    "Sound and vibration. Botam is untested on hardware."
+    "Call audio, music and vibration. Read aloud needs a local voice in your browser. Botam is untested on hardware."
    ]
   ]
  },
