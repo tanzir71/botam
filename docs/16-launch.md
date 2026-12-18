@@ -22,7 +22,7 @@ Read on 18 December 2026. Read them again on the day.
 
 | Place | Rule that matters |
 |---|---|
-| [Show HN](https://news.ycombinator.com/showhn.html) | It must be something people can try, not a landing page. Do not ask friends to vote. **So wait for Day 3** |
+| [Show HN](https://news.ycombinator.com/showhn.html) | Link straight to the simulator. Do not ask friends to vote. |
 | r/opensource | Does not take projects made with AI, and wants a year of upkeep. **Do not post there** |
 | r/dumbphones, r/embedded, r/esp32 | Not checked in detail. Read the sidebar, and ask a moderator if a project post is welcome |
 | [Hackaday](https://hackaday.com/submit-a-tip/) | Wants a build with details, not a product. Put the details on hackaday.io first |
@@ -32,13 +32,14 @@ Say plainly that the planning and the code were made with AI tools, if anyone as
 
 ## Repository front page
 
-- **Description:** Open source system for button phones. Calls, scam warnings, guided mobile money, quiet modes, Bangla typed by sound. For any maker's hardware.
+- **Description:** Open source button phone interface in C. Try simulated calls and your own colours on five screen sizes in the browser. Untested on hardware.
 - **Topics:** `feature-phone`, `button-phone`, `dumbphone`, `embedded`, `firmware`, `c`, `open-source-hardware`, `bangla`, `bangladesh`, `ussd`, `unisoc`, `accessibility`
 - **Social picture:** `design/site/link-previews/overview.png`. GitHub takes it only by hand, under Settings. This is a job for the owner.
 
 ## Posts
 
-These Day 1 drafts are for the owner. Nothing has been posted. The live site shows designs, a hardware estimate and the tested port template. Day 2 adds an unlinked development preview of Home and Menu. Keep it out of the posts until the public simulator opens. Untested on hardware.
+These drafts are for the owner. Nothing has been posted. The simulator is public.
+Calls are simulated. The older posts describe designs. Untested on hardware.
 
 **LinkedIn, Day 1.** Picture: `makers.png`
 
@@ -72,29 +73,38 @@ These Day 1 drafts are for the owner. Nothing has been posted. The live site sho
 >
 > https://tanzir71.github.io/botam/hardware/
 
-## Later milestones — hold until verified
+### Show HN
 
-**Show HN, Day 3 at the earliest.** Wait until Try it is public. Link directly to the simulator, explain the pretend network and list only interactions that a visitor can reproduce. Ask for experience with Unisoc or ASR kits. The port contract has 44 functions and the template tests catch 13 kinds of broken port.
+> Show HN: Botam – A button phone UI in C you can try in the browser
+>
+> https://tanzir71.github.io/botam/try/
+>
+> Try typing a few digits, then choose “Amma calls, then hangs up”. Answer with Enter, switch on the speaker with Enter again and watch the dial screen come back when the call ends. Try it again at 128 × 160.
+>
+> The same C code draws the pixels in WebAssembly and a headless simulator. You can change the colours, name and logo and save a product file. The network and contacts are simulated. There’s no audio. I haven’t run it on a phone yet.
+>
+> I designed Botam and used AI tools for planning and coding. If you’ve worked with a Unisoc or ASR feature phone kit, where would you start replacing the menus while keeping the modem software private?
+>
+> Source: https://github.com/tanzir71/botam
 
 **Hackaday tip, Day 10 at the earliest.** Wait for a board test. Include the board and screen model, parts, wiring, flash file, tested interactions and limitations.
 
 ### A letter to a maker
 
-The owner sends it, one company at a time, to its public business address. Never to a private person.
+For the owner to send if he chooses. Replace `[model]` with the model in the row below.
+Use the company channel only. Ask the office to route it to the feature phone team.
 
-> Subject: New menus for your 4G button phones, free to use
+> Subject: Could Botam run on your [model]?
 >
 > Hello,
 >
-> I am designing open software for button phones. Botam is a set of designs for menus, messages, alarms and mobile money. You can see the screens here: https://tanzir71.github.io/botam/
+> I’m designing Botam, an open source interface for button phones. You can try a simulated call and put your colours on the screen here: https://tanzir71.github.io/botam/try/
 >
-> Your modem software, drivers and signing keys can stay private. The port template is available under Apache 2.0.
+> The C code is under Apache 2.0. Your modem software and signing keys can stay private. Botam is untested on hardware.
 >
-> It has not run on a shop phone yet, and that is why I am writing. May I ask you three things?
->
-> 1. On your 4G models, can a program written in C replace the menus?
-> 2. If someone on your team looks at the guide, what stops them first? https://tanzir71.github.io/botam/port/
-> 3. Would you lend one development phone, so that calls can be proven on it?
+> 1. Can an outside C program replace the menus on the [model]?
+> 2. What would stop you first when following this guide? https://tanzir71.github.io/botam/port/
+> 3. Would you lend a development phone to test the keys, screen and calls?
 >
 > A short no is useful to me as well.
 >
@@ -103,16 +113,24 @@ The owner sends it, one company at a time, to its public business address. Never
 
 ## Makers to write to
 
-Codex fills this on Day 3 (T064) from public pages, with the date. Companies only.
+Checked 18 December 2026. Model links show the chip source. The contact links
+go to public company channels. The model names identify a starting point;
+confirm the exact revision and kit before discussing a port. No company has
+agreed to participate.
 
 | Company | Country | Sells | Chip, if published | Public business contact | Sent |
 |---|---|---|---|---|---|
+| Symphony Mobile | Bangladesh | [EVO 10](https://developer.cloudfone.com/device/symphony_evo_10/) | T107 | [Dhaka office](https://symphony-mobile.com/contact-us) | No |
+| itel | China | [NEO X10+ 4G, it9220](https://developer.cloudfone.com/device/itel_it9220/) | T127 | [Business cooperation](https://www.itel-life.com/products/brand/contact-us) | No |
+| Shenzhen Connectech Technology | China | [Uniwa F247L flip phone](https://szconnectech.en.made-in-china.com/product/OwIAsZhDkVtR/China-Uniwa-F247L-Dual-SIM-4G-Flip-Feature-Phone-with-Big-Fonts.html) | T107 | [Company inquiry form](https://szconnectech.en.made-in-china.com/contact-info.html) | No |
+| Radisys | United States | [Reach Phone Lite](https://www.radisys.com/reach/reachphone), white-label design | [ASR3603](https://www.radisys.com/sites/default/files/2023-03/Reach_phone_lite_specification_V1.pdf) | [Sales](https://www.radisys.com/assets/contact) | No |
+| HMD Global | Finland | [HMD 110 4G](https://www.hmd.com/en_int/hmd-110-4g/specs) | T127 | [For business → Contact us](https://www.hmd.com/en_int/for-business) | No |
 
 ## Questions people will ask
 
 | Question | Short answer |
 |---|---|
-| Can I install it on my phone? | No. The site shows the designs and a hardware estimate. The phone core and simulator have yet to be built |
+| Can I install it on my phone? | No. [Try the browser simulator](https://tanzir71.github.io/botam/try/). A phone still needs its maker’s port and hardware tests. |
 | Why not Android or KaiOS? | Most 4G button phones have 16 to 64 MB of memory. KaiOS asks for 512 MB on 4G, and Android needs more |
 | Why would a maker use it? | Their own name and colours, nothing to pay, and menus for 4G models they have to build anyway |
 | Does it do WhatsApp? | No, and it is not promised. There is no official way on these phones |
