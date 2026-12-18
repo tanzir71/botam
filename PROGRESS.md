@@ -4,7 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
-| 2026-12-18 | Day 5 · T014, T015, T019 | Clock, Tools, Settings, SOS and storm drills, timed modes, eleven routine previews and next steps in [Try it](https://tanzir71.github.io/botam/try/). | Unmeasured | | Silent simulation. No real alerts, recordings, calls or texts. Untested on hardware. |
+| 2026-12-18 | Day 5 · T014, T015, T019 | Clock, Tools, Settings, SOS and storm drills, timed modes, eleven routine previews and next steps in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | 309 KiB native Menu scenario | [Checks](#day-5-checks). Silent simulation. No real alerts, recordings, calls or texts. Untested on hardware. |
 | 2026-12-18 | Day 4 · T011, T012, T018 | Messages, reading marks, key hints, English drafts, a sample scam warning, pretend bKash and Bangla typing in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | | 38 phonetic cases passed. Separate 20,000-word pack. In memory only. No sending, real payments or audio. Untested on hardware. |
 | 2026-12-18 | Day 3 · T007, T008, T010, T064 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay, About and simulated calls. Five maker contacts and unsent drafts. | ARM unmeasured | 319 KiB native call scenario | [Day 3 checks](#day-3-checks). Untested on hardware. |
 | 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |
@@ -14,6 +14,43 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 | 2026-12-18 | Open to makers | Port template, port tests, layout and theme rules, product file, licences and maker guide added. Contract: `struct_size`, `BT_E_NOT_FOUND` and three optional keys added before any build | | | Template and tests build with GCC and Clang. 13 broken ports, 13 caught. Nothing has run on a phone |
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
+
+## Day 5 checks
+
+Started at 21:35:51 +06:00. `status.json` was already dated 18 December.
+The project remains at “In your browser”. Untested on hardware.
+
+- [Clock and Tools](https://github.com/tanzir71/botam/actions/runs/50329554882):
+  edit, expiry, ten-minute snooze and stop passed on both primary sizes.
+  Music, FM, hotspot and recording are silent examples. Notes holds one
+  draft. The calculator adds and subtracts.
+- [Settings and safety](https://github.com/tanzir71/botam/actions/runs/50330577505):
+  six colour pairs, sky and night previews, message size, typing language,
+  quick key, Guard detail, SOS people, demo lock, About and licences. A storm
+  covers a call or SOS. Dismissal restores the caller or countdown. SOS is
+  cancellable and excluded during typing and calls. No real messages or calls.
+- [Modes and routines](https://github.com/tanzir71/botam/actions/runs/50332889538):
+  hold # then centre gives one hour. Six timed modes expired with the alarm,
+  SOS and storm controls available. Eleven routines start off; tests changed,
+  enabled and disabled each. Prayer, loss of charging and stopping the alarm
+  have sample triggers. The torch timed out after two minutes. A test counts
+  three teaching hints and checks the fourth visit uses names. No automatic
+  texts. The log holds routine IDs. [Full engine and people tests](docs/10-tests.md)
+  remain for T028 and Day 11.
+- Native and sanitizer suites passed 5/5 each. Template: 67 passed, 8 skipped,
+  13/13 broken ports caught. The Windows checker skips C; Docker covers it.
+  The first build ran before compiler installation finished. A helper name
+  conflicted with the port type and was renamed. Two overlapping builds left
+  a test binary busy; a separate run passed. An early live check saw the
+  previous Pages deployment. The repeat found the storm button and passed.
+- [Final public build](https://github.com/tanzir71/botam/actions/runs/50332889358):
+  checked 55 screen states per size at all five sizes. On a 390 px emulated
+  touch screen, holding # then pressing centre showed “Silent to 11:42” at
+  10:42. A silent call returned after the storm, the alarm stopped and SOS
+  cancelled. Calls, maker export, messages, pretend Money and Bangla typing
+  passed again. All five public pages matched the build. Links and nine
+  preview and share pictures passed. [Launch draft](docs/16-launch.md#day-5-quiet-hour)
+  remains unsent.
 
 ## Day 4 checks
 

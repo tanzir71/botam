@@ -87,6 +87,16 @@ Calls are simulated. The older posts describe designs. Untested on hardware.
 >
 > Source: https://github.com/tanzir71/botam
 
+### Day 5 quiet hour
+
+> Hold # on the Home screen, then press the centre key. The phone starts at 10:42 and tells you when it will ring again: 11:42.
+>
+> Try the alarm while the phone is quiet. Press the centre key to stop it. Then choose “Amma calls” and “A storm warning arrives”. Dismiss the warning to get back to the call before it ends.
+>
+> https://tanzir71.github.io/botam/try/
+>
+> These are silent browser simulations. No emergency service is connected. Untested on hardware.
+
 ### Day 4 typing demo
 
 > Can you type আমি বাসে on twelve keys? Try https://tanzir71.github.io/botam/try/
