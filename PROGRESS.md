@@ -4,11 +4,29 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
+| 2026-12-18 | Day 1 · W01–W08 | [Website live](https://tanzir71.github.io/botam/) on GitHub Pages from public `main`. Overview has a day line and 16 design chapters. Hardware checks four answers locally. Port it shows real template results. Road reads the project status. Four share downloads, previews, sitemap and 404 included. | | | [Checks, screenshots and limitations](#day-1-checks). Untested on hardware. No posts. |
 | 2026-12-18 | Website pages and a plan by day | Four more pages drawn at two widths: Hardware, Port it, Try it, Road. Every word, size, font and picture for them is in `data/site/` and `design/site/`. The plan is cut into 17 days, website first, straight to `main`, with light tests. New: day files, `RESUME.md`, road to production, launch kit, issue forms, "Check yours" logic with 81 cases, a privacy check | | | The website is drawn, not built. The GitHub workflow has not run yet. Nothing has run on a phone |
 | 2026-12-18 | Modes, routines, sound typing, languages, landing page | Rules and test cases for modes, routines, the sky clock and Bangla by sound. New mark and start screen. 16 languages drawn, 14 as drafts. Landing page as a case study for makers, with every screen. Cards T008, T018, T019 and T028 are new. The old T028 is now T029 | | | No study of automatic features on button phones was found, so people must test them. Typing figures are a best case by computer. Nothing has run on a phone |
 | 2026-12-18 | Open to makers | Port template, port tests, layout and theme rules, product file, licences and maker guide added. Contract: `struct_size`, `BT_E_NOT_FOUND` and three optional keys added before any build | | | Template and tests build with GCC and Clang. 13 broken ports, 13 caught. Nothing has run on a phone |
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
+
+## Day 1 checks
+
+Started at 19:13:20 +06:00. The owner confirmed Botam, Apache-2.0 and a public repository. The Website stop and 18 December date in `status.json` were already correct. The browser simulator is still next.
+
+| Page | 1440 design | 1440 browser | 390 design | 390 browser |
+|---|---|---|---|---|
+| Overview | [Design](design/landing/landing-desktop.png) | [Screenshot](docs/day-01/overview-desktop.png) | [Design](design/landing/landing-phone.png) | [Screenshot](docs/day-01/overview-phone.png) |
+| Hardware | [Design](design/site/pages/hardware-desktop.png) | [Screenshot](docs/day-01/hardware-desktop.png) | [Design](design/site/pages/hardware-phone.png) | [Screenshot](docs/day-01/hardware-phone.png) |
+| Port it | [Design](design/site/pages/port-desktop.png) | [Screenshot](docs/day-01/port-desktop.png) | [Design](design/site/pages/port-phone.png) | [Screenshot](docs/day-01/port-phone.png) |
+| Road | [Design](design/site/pages/road-desktop.png) | [Screenshot](docs/day-01/road-desktop.png) | [Design](design/site/pages/road-phone.png) | [Screenshot](docs/day-01/road-phone.png) |
+
+- Privacy and handover checks passed. All 81 cases passed in the site's own JavaScript and in Chromium, including checking the address for each combination. A shared answer reopened correctly. No local C compiler on PATH. Actions built the template: 67 passed, 0 failed, 8 skipped, 13 of 13 broken ports caught.
+- Compared both widths. No page overflow at 360, 390, 768, 1200 or 1440. Tab, arrow keys, the phone menu, Escape and screen rows worked. Without JavaScript the day stays at 1:36 and the requirements remain visible. Some phone tables run longer than the drawings because they retain more text. The first Overview row swipes like the other chapters.
+- Checked all four live pages, links, metadata, share pictures and the nested 404. The first Port it deploy could not find its uploaded artifact. A rerun succeeded; build and deploy now run as separate jobs. Some regulatory sites refused requests, timed out or redirected to a general page. Those links now go to the [cited notes](docs/15-road-to-production.md#what-only-a-maker-can-do). Two GitHub links returned 429 once and 200 on recheck.
+- Native lazy loading fetched photos early and exceeded the first-view budget. Deferring six photos reduced the observed Overview load from 648,210 to 241,311 encoded bytes, with no third-party requests. The no-script version uses regular images. Local checks also caught a missing checker data key and an assertion looking for a deliberately hidden heading. Both were corrected.
+- No phone core, hardware, SIM, Try it or Bangla site today. The [launch copy](docs/16-launch.md) is a draft. The five issue form links reached GitHub sign-in. Signed-in forms and a chat-app preview remain [owner checks](docs/10-tests.md); no message was sent.
 
 ## What the owner has looked at
 
@@ -16,6 +34,7 @@ Nobody waits for this. It is a record.
 
 | Day | Date | What he said |
 |---|---|---|
+| 1 | 2026-12-18 | Confirmed Botam, Apache-2.0, the public `tanzir71/botam` repository, Pages and direct pushes to `main`. No posting. |
 
 ## Contract requests
 

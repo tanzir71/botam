@@ -1,36 +1,27 @@
 # Where things stand
 
-Rewritten at the end of every day. If you are new here, read this page, then [PLAN.md](PLAN.md).
-
 | | |
 |---|---|
 | Last worked on | 18 December 2026 |
-| Last finished day | None. The handover is ready and Day 1 has not started |
-| Next | [Day 1: the website is live](days/day-01.md) |
+| Last finished day | Day 1, W01–W08. Website live. Owner confirmed Botam, Apache-2.0 and the public repository |
+| Next | [Day 2: Home and the menu](days/day-02.md), T001–T006. Start only on the next instruction |
 | Started at | Day 1, 2026-12-18 19:13:20 +06:00 |
-| Live site | Not yet. It will be `https://tanzir71.github.io/botam/` |
-| Broken right now | Nothing known |
+| Live site | [Overview](https://tanzir71.github.io/botam/) · [Hardware](https://tanzir71.github.io/botam/hardware/) · [Port it](https://tanzir71.github.io/botam/port/) · [Road](https://tanzir71.github.io/botam/road/) |
+| Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
 
-## What exists
+## Continue from here
 
-- Every screen at two sizes, the mark, the icons, five website pages at two widths, share pictures. All drawn, all exported to `design/`.
-- The contract between core and phone, a port template, and port tests that build and pass.
-- The smart rules as runnable Python with test cases: money, scams, dialling, typing by sound, modes, routines, sky, colours, layout, "Check yours".
-- All words for the website in `data/site/`.
+- Read [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md) and the day file. Record the new start time. Keep `try/` unlinked and বাংলা hidden. The site is at the Website stop.
+- No phone core, simulator or hardware test yet. Start with `spike/text-proof/README.md` and the frozen contract. The screen images are design targets. The port template passed 67 checks, skipped 8 and caught 13 of 13 broken ports in Actions.
+- Preview: `py -3 site/build.py --serve` at `http://localhost:8000/botam/`. Words and status: `data/site/`. Screenshots and failures: [Day 1 log](PROGRESS.md).
+- Before pushing: `py -3 tools/check_handover.py`, `py -3 tools/check_public.py`, `node tests/site/fit.js` and the checks for what changed. No C compiler on this Windows PATH; Actions ran the C tests. Keep downloaded tools in `build/`.
 
-## What does not exist
-
-- The core. Not one screen is drawn by real code yet.
-- The website itself.
-- Anything that has run on a phone or a board.
-
-## Waiting for the owner
+## Owner only
 
 | What | When |
 |---|---|
-| Confirm the name Botam, Apache-2.0 and the public repository by sending the Day 1 message in [CODEX-START.md](CODEX-START.md) | Before Day 1 |
-| Set the social picture by hand: repository, Settings, Social preview, `design/site/link-previews/overview.png` | After Day 1 |
-| Post the first three posts from [docs/16-launch.md](docs/16-launch.md) | After Day 1 |
+| Set Settings → Social preview to `design/site/link-previews/overview.png` | After Day 1 |
+| Check the signed-in issue forms and chat preview. Read the Bangla draft before using it. [Launch drafts](docs/16-launch.md) remain unsent | Before sharing |
 | Choose a private address for makers. The site uses tanziro.com until then | Any time |
 | Say yes or no to the hobby board, D33 in [docs/01-decisions.md](docs/01-decisions.md) | Before Day 10 |
 | Write to Quectel about the licence (T040). The answer takes time | Any time before Day 12 |
@@ -38,4 +29,4 @@ Rewritten at the end of every day. If you are new here, read this page, then [PL
 
 ## Questions from outside
 
-None yet.
+No issues, pull requests or comments at handover. No outreach or posts.

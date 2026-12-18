@@ -25,6 +25,8 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 
 | Test | Tool | Returns | Pass |
 |---|---|---|---|
+| Signed-in view of five issue forms | GitHub in the owner's browser | Before inviting reports | Each template opens with its fields. Day 1 checked YAML, repository paths and sign-in redirects |
+| Chat preview without sending | Owner's chat composer | Before sharing | Title and picture match the page. Day 1 checked live metadata and all four preview images directly |
 | Both sizes, every screen, English and Bangla | The walk from T016 | Day 6 | No cut digit, no overlap |
 | Budget | `tools/size_check.py` on the ARM build | Day 9, then on every phone build | 768 KB of code, 4 MB of heap at peak |
 | Languages: Home and Menu in all 16 at both sizes | The same walk | Before any product turns one on | No cut word. Right to left mirrors rows, not softkeys |
