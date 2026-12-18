@@ -42,6 +42,24 @@ def bt_test():
             assert actual == case["want"], (case, actual)
     for name in ("keys", "layout", "theme"):
         print(f"{name}: {len(bt_cases(name))} cases passed in C")
+    cases = json.loads((ROOT / "tests/fixtures/sky.json").read_text(encoding="utf-8"))
+    skies = ["night", "dawn", "morning", "day", "dusk"]
+    for case in cases["sun"]:
+        result = bt_query("sun", case["lat"], case["lon"], *case["date"], case["utc_offset_h"]*60)
+        assert list(map(int, result[0].split())) == case["want"], (case, result)
+    for case in cases["sky"]:
+        result = bt_query("sky", case["minute"], case["rise"], case["set"])
+        sky, progress = map(int, result[0].split())
+        assert [skies[sky], None if progress == -1 else progress/1000] == case["want"], case
+    for case in cases["colours"]:
+        s = case["setting"]
+        a, b = s if isinstance(s, list) else (case["set"], case["rise"])
+        forced = 1 if case["mode"] == "sleep" or s == "night" else 0 if s == "day" else -1
+        assert bt_query("colours", case["minute"], a, b, forced) == [case["want"]], case
+    for case in cases["tints"]:
+        result = bt_query("tints", case["ink"][1:], case["mark"][1:])
+        assert dict(zip(skies, result, strict=True)) == case["want"], (case, result)
+    print(f"sky: {sum(map(len, cases.values()))} cases passed in C")
 
 
 if __name__ == "__main__":

@@ -149,3 +149,33 @@ uint32_t bt_sim_step(bt_sim *s, unsigned ms, int key, int up) {
 
 uint16_t *bt_sim_pixels(bt_sim *sim) { return sim->screen; }
 const char *bt_sim_title(bt_sim *sim) { return bt_screen_name(sim->core); }
+
+uint8_t *bt_sim_logo(bt_sim *s) { return s->core->brand.mask; }
+
+int bt_sim_brand(bt_sim *s, unsigned ink, unsigned mark, const char *name, int logo) {
+    bt_core *core = s->core;
+    bt_theme theme;
+    int result = bt_derive(&theme, ink, mark);
+    if (result) return result;
+    if (!name || strlen(name) >= sizeof(core->brand.name)) return 4;
+    core->brand.ink = ink;
+    core->brand.mark = mark;
+    core->brand.logo = logo != 0;
+    strcpy(core->brand.name, name);
+    bool standard = ink == BT_DAY_BG_STAGE && mark == BT_DAY_ACCENT_MARK;
+    bt_palette(&core->ui, standard ? NULL : &theme, false);
+    if (!standard) core->ui.sky = bt_rgb(bt_tint(ink, mark, BT_MORNING));
+    core->painted.screen = -1;
+    core->redraw = true;
+    return 0;
+}
+
+void bt_sim_start(bt_sim *s, int minute, int year, int month, int day, int elapsed) {
+    if (minute < 0 || minute >= 1440 || elapsed < 0 || elapsed > BT_START_MS) return;
+    int rise = 360, set = 1080;
+    /* The preview uses Dhaka's daylight hours. Never request a visitor's location. */
+    bt_sun(23.8103, 90.4125, year, month, day, 360, &rise, &set);
+    bt_start(s->core, minute, rise, set, elapsed);
+    bt_flush(&s->core->ui.canvas, &s->port);
+    s->core->redraw = true;
+}

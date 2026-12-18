@@ -24,6 +24,7 @@ const char *bt_screen_name(bt_core *core) {
     bt_view v = *bt_top(&core->stack);
     switch (v.screen) {
     case BT_HOME: return BT_STR_DEMO_HOME;
+    case BT_ABOUT: case BT_DETAIL: return BT_STR_ABOUT_TITLE;
     case BT_LIGHT_STATE: return core->torch ? BT_STR_DEMO_LIGHT : BT_STR_DEMO_DARK;
     default: return bt_apps[v.focus];
     }
@@ -81,6 +82,7 @@ void bt_render(bt_core *core) {
     switch (v.screen) {
     case BT_HOME: bt_home(ui); break;
     case BT_MENU: bt_menu(ui, v.focus); break;
+    case BT_ABOUT: case BT_DETAIL: bt_about(core, v); break;
     case BT_OPTIONS:
         bt_menu(ui, v.focus);
         bt_options(ui, bt_apps, 9, v.focus);
@@ -114,11 +116,18 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
         else if (key == BT_KEY_CALL) bt_push(s, BT_PREVIEW, 0);
         else return;
     } else if (key == BT_KEY_SOFT_RIGHT) bt_pop(s);
-    else if (v->screen == BT_MENU || v->screen == BT_OPTIONS) {
-        if (key == BT_KEY_CENTRE) bt_push(s, BT_PREVIEW, v->focus);
-        else if (key >= BT_KEY_1 && key <= BT_KEY_9) {
-            v->focus = key - BT_KEY_1;
-            bt_push(s, BT_PREVIEW, v->focus);
+    else if (v->screen == BT_ABOUT) {
+        if (key == BT_KEY_DOWN || key == BT_KEY_UP)
+            v->focus = bt_move(v->focus, key == BT_KEY_DOWN ? 1 : -1, 4);
+        else if (key == BT_KEY_CENTRE || (key >= BT_KEY_1 && key <= BT_KEY_4)) {
+            if (key != BT_KEY_CENTRE) v->focus = key - BT_KEY_1;
+            bt_push(s, BT_DETAIL, v->focus);
+        } else return;
+    } else if (v->screen == BT_MENU || v->screen == BT_OPTIONS) {
+        if (key == BT_KEY_CENTRE || (key >= BT_KEY_1 && key <= BT_KEY_9)) {
+            if (key != BT_KEY_CENTRE) v->focus = key - BT_KEY_1;
+            if (v->focus == 8) bt_push(s, BT_ABOUT, 0);
+            else bt_push(s, BT_PREVIEW, v->focus);
         } else if (key == BT_KEY_SOFT_LEFT && v->screen == BT_MENU) {
             bt_push(s, BT_OPTIONS, v->focus);
         } else {

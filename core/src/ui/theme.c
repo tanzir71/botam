@@ -31,6 +31,33 @@ static unsigned bt_until(unsigned a, unsigned b, unsigned x, unsigned y, unsigne
     return b;
 }
 
+unsigned bt_tint(unsigned ink, unsigned mark, enum bt_sky sky) {
+    static const unsigned tint[] = {0, 0xA04A6E, 0x12899B, 0x0E6F9E, 0x6F5F9C};
+    static const int share[] = {45, 48, 50, 45, 54};
+    for (int i = share[sky]; i > 0; i -= 2) {
+        unsigned c = bt_mix(ink, tint[sky], i);
+        if (bt_contrast(c, BT_DAY_BG_SCREEN, 70) && bt_contrast(c, mark, 30)) return c;
+    }
+    return ink;
+}
+
+enum bt_sky bt_sky_at(int minute, int rise, int set, int *progress) {
+    *progress = -1;
+    if (set <= rise || minute < rise - 40 || minute >= set + 40) return BT_NIGHT;
+    int span = set - rise, elapsed = (minute - rise) * 1000;
+    int value = elapsed / span, remainder = 2 * (elapsed % span);
+    if (remainder > span || (remainder == span && (value & 1))) ++value;
+    *progress = value < 0 ? 0 : value > 1000 ? 1000 : value;
+    if (minute < rise + 30) return BT_DAWN;
+    if (minute >= set - 40) return BT_DUSK;
+    return minute < (rise + set) / 2 - 60 ? BT_MORNING : BT_DAY;
+}
+
+bool bt_night(int minute, int from, int to, int override) {
+    if (override >= 0) return override != 0;
+    return from < to ? minute >= from && minute < to : minute >= from || minute < to;
+}
+
 enum bt_refusal bt_derive(bt_theme *theme, unsigned ink, unsigned mark) {
     unsigned white = BT_DAY_BG_SCREEN, danger = BT_DAY_BG_DANGER;
     if (!bt_contrast(ink, white, 100)) return BT_LIGHT;

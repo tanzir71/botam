@@ -25,6 +25,8 @@ int bt_core_init(bt_core *core, const bt_port *port, void *heap, size_t len) {
         return BT_E_NOMEM;
     }
     bt_palette(&core->ui, NULL, false);
+    core->brand.ink = BT_DAY_BG_STAGE;
+    core->brand.mark = BT_DAY_ACCENT_MARK;
     core->keys = (bt_keys){.emit = bt_handle, .ctx = core};
     return BT_OK;
 }

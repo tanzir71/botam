@@ -1,0 +1,10 @@
+{
+ "id": "sim-176x220", "names": ["Simulator"], "port": "sim", "soc": "host", "ram_mb": 4,
+ "screen": {"width": 176, "height": 220, "ppi": 167},
+ "keys": {}, "tier": "planned",
+ "tested": {
+  "calls": "untested", "volte": "untested", "sms": "untested", "ussd_one": "untested",
+  "ussd_menu": "untested", "alarm_from_sleep": "untested", "emergency_call": "untested",
+  "idle_current": "untested", "keys_all": "untested", "web": "untested"
+ }
+}

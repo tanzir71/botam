@@ -23,7 +23,9 @@ bool bt_layout_init(bt_layout *l, int w, int h) {
         .field = BT_SIZE(FIELD), .radius = BT_SIZE(RADIUS_FIELD), .home_row = BT_SIZE(ROW_ONE),
         .clock = BT_TYPE(CLOCK), .row = BT_TYPE(ROW), .sub = BT_TYPE(SUB), .meta = BT_TYPE(META),
         .bar = BT_TYPE(STATUS), .soft = BT_TYPE(SOFTKEY), .centre = BT_TYPE(SOFTKEY_CENTRE),
-        .heading = BT_TYPE(TITLE)
+        .heading = BT_TYPE(TITLE), .name = small ? (bt_style)BT_SMALL_TYPE_TITLE :
+                                                   (bt_style)BT_MAIN_TYPE_NAME,
+        .amount = BT_TYPE(AMOUNT)
     };
     l->body = h - l->status - l->softkey;
     l->list = l->body - l->title;

@@ -26,6 +26,21 @@ int main(int argc, char **argv) {
             bt_input(&keys, strtoull(argv[i], NULL, 10), key,
                      !strcmp(argv[i + 1], "down") ? BT_KEY_ACTION_DOWN : BT_KEY_ACTION_UP);
         }
+    } else if (argc == 8 && !strcmp(argv[1], "sun")) {
+        int rise, set;
+        if (!bt_sun(atof(argv[2]), atof(argv[3]), atoi(argv[4]), atoi(argv[5]),
+                    atoi(argv[6]), atoi(argv[7]), &rise, &set)) return 1;
+        printf("%d %d\n", rise, set);
+    } else if (argc == 5 && !strcmp(argv[1], "sky")) {
+        int progress;
+        int sky = bt_sky_at(atoi(argv[2]), atoi(argv[3]), atoi(argv[4]), &progress);
+        printf("%d %d\n", sky, progress);
+    } else if (argc == 6 && !strcmp(argv[1], "colours")) {
+        printf("%s\n", bt_night(atoi(argv[2]), atoi(argv[3]), atoi(argv[4]), atoi(argv[5]))
+                       ? "night" : "day");
+    } else if (argc == 4 && !strcmp(argv[1], "tints")) {
+        for (int i = BT_NIGHT; i <= BT_DUSK; ++i)
+            printf("#%06X\n", bt_tint(strtoul(argv[2], NULL, 16), strtoul(argv[3], NULL, 16), i));
     } else if (argc == 4 && !strcmp(argv[1], "layout")) {
         bt_layout l;
         if (!bt_layout_init(&l, atoi(argv[2]), atoi(argv[3]))) return 1;

@@ -5,7 +5,7 @@
 | Last worked on | 18 December 2026 |
 | Last finished day | Day 2, T001–T006. Home and Menu run in the headless simulator and WebAssembly. Untested on hardware |
 | Next | [Day 3](days/day-03.md). Start only on the next instruction |
-| Started at | Day 2, 2026-12-18 20:18:36 +06:00 |
+| Started at | Day 3, 2026-12-18 20:44:29 +06:00 |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Hardware](https://tanzir71.github.io/botam/hardware/) · [Port it](https://tanzir71.github.io/botam/port/) · [Road](https://tanzir71.github.io/botam/road/) |
 | Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
 

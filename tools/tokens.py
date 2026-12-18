@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Generate C constants from the phone design, including integer luminances."""
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,12 @@ def bt_tokens():
 
     for key, ms in data["timing"].items():
         define(key, ms)
+    for key, value in data["mark"].items():
+        if isinstance(value, int):
+            define("mark_" + key, value)
+    define("mark_percent", round(100 * data["mark"]["start_width_share"]))
+    sine = [round(1000 * math.sin(math.radians(i))) for i in range(360)]
+    lines.append("static const short bt_sine[] = {" + ",".join(map(str, sine)) + "};")
     for key, color in data["sky"].items():
         define("sky_" + key, color.replace("#", "0x"))
     for key, colors in data["color"].items():
@@ -53,8 +60,8 @@ def bt_tokens():
     words = json.loads(source.read_text(encoding="utf-8"))["strings"]
     lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
     for key, word in words.items():
-        if key.startswith(("key.", "home.", "menu.", "demo.")):
-            text = word.format(name=words["demo.caller"], n=2)
+        if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.")):
+            text = word.format(name=words["demo.caller"], n=2, sim=words["demo.carrier"])
             define("str_" + key, json.dumps(text, ensure_ascii=False))
     (OUT / "words.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

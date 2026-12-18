@@ -30,3 +30,6 @@ void bt_sim_close(bt_sim *sim);
 uint32_t bt_sim_step(bt_sim *sim, unsigned ms, int key, int up);
 uint16_t *bt_sim_pixels(bt_sim *sim);
 const char *bt_sim_title(bt_sim *sim);
+int bt_sim_brand(bt_sim *s, unsigned ink, unsigned mark, const char *name, int logo);
+uint8_t *bt_sim_logo(bt_sim *s);
+void bt_sim_start(bt_sim *s, int minute, int year, int month, int day, int elapsed);
