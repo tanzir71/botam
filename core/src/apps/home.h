@@ -1,9 +1,11 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #pragma once
 #include "ui/parts.h"
+#include "messages.h"
 
 enum bt_screen {
     BT_HOME, BT_MENU, BT_OPTIONS, BT_PREVIEW, BT_LIGHT_STATE, BT_ABOUT, BT_DETAIL,
+    BT_INBOX, BT_READER, BT_MSG_OPTIONS, BT_WRITE, BT_WRITE_OPTIONS, BT_SENT,
     BT_LOG, BT_CONTACT, BT_DIAL, BT_OFFLINE
 };
 typedef struct {
@@ -29,6 +31,7 @@ struct bt_core {
     bt_view painted;
     bt_brand brand;
     bt_calls calls;
+    bt_messages messages;
     bool torch, redraw;
     bt_event queue[32];
     unsigned count;

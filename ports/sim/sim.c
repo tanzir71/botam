@@ -175,6 +175,12 @@ uint32_t bt_sim_step(bt_sim *s, unsigned ms, int key, int up) {
 }
 
 uint16_t *bt_sim_pixels(bt_sim *sim) { return sim->screen; }
+int bt_sim_scam(bt_sim *s) {
+    if (s->call && s->call != BT_CALL_ENDED) return -1;
+    if (s->core->messages.blocked) return -2;
+    bt_msg_scam(s->core);
+    return 0;
+}
 const char *bt_sim_title(bt_sim *sim) { return bt_screen_name(sim->core); }
 
 uint8_t *bt_sim_logo(bt_sim *s) { return s->core->brand.mask; }

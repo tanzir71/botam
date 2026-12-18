@@ -160,6 +160,10 @@ bool bt_call_key(bt_core *core, bt_key key) {
         }
         if (key == BT_KEY_CALL || key == BT_KEY_CENTRE) return bt_place(core, person);
     } else if (key == BT_KEY_CALL || key == BT_KEY_CENTRE) {
+        if (v->focus == 1 && key == BT_KEY_CENTRE && c->contact < 3) {
+            bt_compose(core, c->contact);
+            return true;
+        }
         if (v->focus && key == BT_KEY_CENTRE) {
             static const int preview[] = {0, 1, 4, 7, 8};
             return bt_push(stack, BT_PREVIEW, preview[v->focus]);
@@ -215,7 +219,9 @@ static void bt_list(bt_core *core, bt_view v) {
                                     BT_STR_DEMO_QUICK, BT_STR_DEMO_PHOTO};
             const uint8_t *icons[] = {bt_icon_phone_22, bt_icon_chat_text_22, bt_icon_hand_coins_22,
                                       bt_icon_star_22, bt_icon_camera_22};
-            bt_pair_row(ui, y, h, i+1, labels[i], i ? BT_STR_DEMO_LIMIT : bt_numbers[c->contact],
+            const char *detail = i ? BT_STR_DEMO_LIMIT : bt_numbers[c->contact];
+            if (i == 1 && c->contact < 3) detail = BT_STR_MSG_WRITE;
+            bt_pair_row(ui, y, h, i+1, labels[i], detail,
                         icons[i], i == v.focus);
         }
     }

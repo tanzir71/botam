@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #include "parts.h"
 #include "icons.h"
+#include "words.h"
 #include <string.h>
 
 void bt_palette(bt_ui *ui, const bt_theme *theme, bool night) {
@@ -98,6 +99,47 @@ void bt_title(bt_ui *ui, const char *title, const char *position) {
     bt_label(ui, l->edge, l->status, w, l->title, l->meta, position, BT_RIGHT, BT_TEXT_SECONDARY);
     if (position) w -= bt_width(ui->canvas.text, l->meta, position) + l->gap;
     bt_label(ui, l->edge, l->status, w, l->title, l->heading, title, BT_LEFT, BT_TEXT_PRIMARY);
+}
+
+void bt_page_title(bt_ui *ui, const char *title, const char *position) {
+    if (ui->l.small) bt_status(ui, false, title, position);
+    else {
+        bt_status(ui, false, BT_STR_DEMO_CARRIER, BT_STR_DEMO_CLOCK);
+        bt_title(ui, title, position);
+    }
+}
+
+/* Count or paint whole lines, keeping the last baseline above the hint strip. */
+int bt_wrap(bt_ui *ui, int top, int bottom, const char *text, bt_style style, int color,
+            int skip, bool paint) {
+    const bt_layout *l = &ui->l;
+    int count = 0, width = l->w - 2*l->edge, h = style.px + l->gap/2;
+    while (*text) {
+        char line[256];
+        size_t n = bt_break(ui->canvas.text, style, text, width, false);
+        if (!n || n >= sizeof(line)) break;
+        if (paint && count >= skip && top+h <= bottom) {
+            memcpy(line, text, n);
+            line[n] = 0;
+            bt_label(ui, l->edge, top, width, h, style, line, BT_LEFT, color);
+            top += h;
+        }
+        ++count;
+        text += n;
+        while (*text == ' ') ++text;
+    }
+    return count;
+}
+
+int bt_choice(bt_view *v, bt_key key, int count, bt_action action) {
+    if (key == BT_KEY_UP || key == BT_KEY_DOWN) {
+        int delta = key == BT_KEY_UP ? -1 : 1;
+        if (action != BT_REPEAT || (v->focus+delta >= 0 && v->focus+delta < count))
+            v->focus = bt_move(v->focus, delta, count);
+    } else if (key == BT_KEY_CENTRE) return v->focus;
+    else if (key >= BT_KEY_1 && key <= BT_KEY_9 && (int)key - '0' <= count)
+        return (v->focus = key - BT_KEY_1);
+    return -1;
 }
 
 void bt_softkeys(bt_ui *ui, const char *left, const char *middle, const char *right) {

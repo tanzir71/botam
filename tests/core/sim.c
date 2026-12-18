@@ -66,6 +66,39 @@ static int bt_check_calls(bt_sim *s) {
     return 0;
 }
 
+static int bt_check_messages(bt_sim *s) {
+    bt_core *c = s->core;
+    bt_press(s, BT_KEY_END);
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_2);
+    bt_press(s, BT_KEY_1);
+    if (!c->messages.hint_until) return 1;
+    bt_sim_step(s, s->clock+6000, 0, 0);
+    if (c->messages.hint_until) return 1;
+    for (int i = 0; i < 6; ++i) bt_press(s, BT_KEY_RIGHT);
+    if (c->messages.edge != 1) return 1;
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_1);
+    bt_press(s, BT_KEY_4);
+    bt_press(s, BT_KEY_4);
+    bt_sim_step(s, s->clock+900, 0, 0);
+    for (int i = 0; i < 3; ++i) bt_press(s, BT_KEY_4);
+    bt_draft *d = &c->messages.drafts[0];
+    if (strcmp(d->text, "hi") || bt_sim_ring(s, 0)) return 1;
+    bt_sim_step(s, s->clock, 0, 0);
+    if (!bt_sim_scam(s)) return 1;
+    bt_press(s, BT_KEY_END);
+    if (bt_top(&c->stack)->screen != BT_WRITE || strcmp(d->text, "hi")) return 1;
+    strcpy(d->text, "aক্তি");
+    bt_press(s, BT_KEY_SOFT_RIGHT);
+    if (strcmp(d->text, "a")) return 1;
+    if (bt_sim_scam(s)) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (!bt_sim_scam(s)) return 1;
+    puts("message hints, multi-tap, interrupted draft, joined deletion and scam block: OK");
+    return 0;
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -97,6 +130,7 @@ int main(void) {
         bt_sim_start(s, 642, 2026, 12, 18, 250);
         bt_sim_step(s, s->clock + 300, 0, 0);
         if (s->core->painted.screen != BT_HOME || bt_check_calls(s)) return 1;
+        if (bt_check_messages(s)) return 1;
         bt_sim_close(s);
     }
     return 0;

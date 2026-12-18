@@ -5,7 +5,8 @@
   "heading": "Start at Home",
   "steps": [
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
-   "In the menu, press 1 for Calls, 3 for a contact or 9 for About. Other tiles show their names.",
+   "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact or 9 for About.",
+   "In Messages, press the left softkey, then 1 to write to Amma. Try 4 twice for h, pause, then press 4 three times for i. Use * for symbols.",
    "Press the red key to end a call. Press it again to return Home."
   ],
   "size": "Screen size",
@@ -24,7 +25,7 @@
  "events": {
   "heading": "Make something happen",
   "busy": "End this call first.",
-  "blocked": "You blocked this sample caller. Choose a screen size to reset the phone.",
+  "blocked": "You blocked this example. Choose a screen size to reset the phone.",
   "items": [
    {
     "text": "Amma calls, then hangs up",
@@ -39,7 +40,7 @@
    {
     "text": "A text that looks like a scam",
     "scenario": "scam-text",
-    "ready": false
+    "ready": true
    },
    {
     "text": "Prayer starts",
@@ -222,7 +223,7 @@
    ],
    [
     "Pretend",
-    "Calls, contacts and dial suggestions are samples. There is no phone network, messaging or money service."
+    "Calls, contacts, messages and the scam warning are samples. Nothing is sent. Drafts disappear when you reload or change size."
    ],
    [
     "Missing",

@@ -12,3 +12,4 @@ int bt_run(bt_text *t, bt_style style, const char *s, int x, int baseline,
            uint16_t ink, bt_paint paint, void *ctx);
 int bt_width(bt_text *t, bt_style style, const char *s);
 size_t bt_break(bt_text *t, bt_style style, const char *s, int width, bool ellipsis);
+void bt_erase(bt_text *t, bt_style style, char *text);

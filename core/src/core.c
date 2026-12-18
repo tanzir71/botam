@@ -36,6 +36,7 @@ static void bt_drain(bt_core *core) {
         /* A simulated answer or dial can post another event synchronously. */
         bt_event e = core->queue[0];
         memmove(core->queue, core->queue + 1, --core->count * sizeof(bt_event));
+        core->queue[core->count] = (bt_event){0};
         if (e.type == BT_EV_CALL) bt_call_update(core, &e);
         else bt_input(&core->keys, e.at_ms, e.u.key.key, e.u.key.action);
     }
@@ -54,6 +55,7 @@ uint32_t bt_core_step(bt_core *core) {
     const bt_port *p = core->port;
     bt_drain(core);
     uint32_t next = bt_tick(&core->keys, p->sys.now_ms(p->ctx));
+    next = bt_msg_tick(core, p->sys.now_ms(p->ctx), next);
     if (core->calls.state == BT_CALL_ACTIVE) {
         uint32_t second = 1000 - (p->sys.now_ms(p->ctx) - core->calls.since) % 1000;
         if (second < next) next = second;

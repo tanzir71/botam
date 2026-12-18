@@ -23,6 +23,7 @@ static bt_icon bt_symbol(int index, int size) {
 const char *bt_screen_name(bt_core *core) {
     bt_view v = *bt_top(&core->stack);
     if (core->calls.state || v.screen >= BT_LOG) return bt_call_name(core, v);
+    if (v.screen >= BT_INBOX && v.screen <= BT_SENT) return bt_msg_name(core, v);
     switch (v.screen) {
     case BT_HOME: return BT_STR_DEMO_HOME;
     case BT_ABOUT: case BT_DETAIL: return BT_STR_ABOUT_TITLE;
@@ -91,6 +92,10 @@ void bt_render(bt_core *core) {
         return;
     }
     bt_clear_screen(ui);
+    if (v.screen >= BT_INBOX && v.screen <= BT_SENT) {
+        bt_msg_draw(core, v);
+        return;
+    }
     switch (v.screen) {
     case BT_HOME: bt_home(core); break;
     case BT_MENU: bt_menu(ui, v.focus); break;
@@ -109,7 +114,6 @@ void bt_render(bt_core *core) {
 }
 
 void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
-    (void)ms;
     bt_core *core = ctx;
     bt_stack *s = &core->stack;
     bt_view *v = bt_top(s);
@@ -120,6 +124,11 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
           (key >= BT_KEY_0 && key <= BT_KEY_9)))) {
         if ((action == BT_PRESS || action == BT_REPEAT) && bt_call_key(core, key))
             core->redraw = true;
+        return;
+    }
+    if (v->screen >= BT_INBOX && v->screen <= BT_SENT) {
+        bt_msg_key(core, ms, action, key);
+        core->redraw = true;
         return;
     }
     if (v->screen == BT_HOME && ((key == BT_KEY_SOFT_LEFT && action == BT_PRESS) ||
@@ -146,6 +155,7 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
             if (key != BT_KEY_CENTRE) v->focus = key - BT_KEY_1;
             if (v->focus == 8) bt_push(s, BT_ABOUT, 0);
             else if (v->focus == 0) bt_push(s, BT_LOG, 0);
+            else if (v->focus == 1) bt_push(s, BT_INBOX, 0);
             else if (v->focus == 2) {
                 core->calls.contact = 0;
                 bt_push(s, BT_CONTACT, 0);

@@ -129,6 +129,21 @@ int bt_width(bt_text *t, bt_style style, const char *s) {
     return bt_run(t, style, s, 0, 0, 0, NULL, NULL);
 }
 
+void bt_erase(bt_text *t, bt_style style, char *text) {
+    if (!*text || !bt_shape(t, style, text)) return;
+    unsigned n;
+    hb_glyph_info_t *info = hb_buffer_get_glyph_infos(t->buffer, &n);
+    if (!n) return;
+    size_t at = info[n-1].cluster;
+    /* Some fonts split a conjunct after a visible hasanta. */
+    while (at >= 3 && !memcmp(text+at-3, "\xe0\xa7\x8d", 3)) {
+        at -= 3;
+        if (!at) break;
+        do { --at; } while (at && (text[at] & 0xc0) == 0x80);
+    }
+    text[at] = 0;
+}
+
 /* Byte offset for a left-to-right Latin or Bangla line. Only break between
  * HarfBuzz clusters. Prefer whitespace for wrapping; reserve the ellipsis. */
 size_t bt_break(bt_text *t, bt_style style, const char *s, int width, bool ellipsis) {

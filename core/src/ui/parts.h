@@ -26,3 +26,7 @@ bool bt_row(bt_ui *ui, int y, const char *label, const char *time, bt_icon icon,
 void bt_field(bt_ui *ui, int y, const char *text);
 void bt_notice(bt_ui *ui, int y, const char *text);
 void bt_options(bt_ui *ui, const char *const *items, int count, int focus);
+int bt_wrap(bt_ui *ui, int top, int bottom, const char *text, bt_style style, int color,
+            int skip, bool paint);
+void bt_page_title(bt_ui *ui, const char *title, const char *position);
+int bt_choice(bt_view *v, bt_key key, int count, bt_action action);

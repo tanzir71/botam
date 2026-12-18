@@ -63,9 +63,13 @@ def bt_tokens():
     words = json.loads(source.read_text(encoding="utf-8"))["strings"]
     lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
     for key, word in words.items():
-        if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.")):
+        if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.",
+                           "msg.", "hint.", "write.")):
             text = word.format(name=words["demo.caller"], n=2, sim=words["demo.carrier"])
             define("str_" + key, json.dumps(text, ensure_ascii=False))
+    latin = json.loads((ROOT / "data/keymaps/latin.json").read_text(encoding="utf-8"))
+    lines.append("static const char *const bt_latin[] = {" +
+                 ", ".join(json.dumps(latin["keys"][str(i)]) for i in range(10)) + "};")
     (OUT / "words.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

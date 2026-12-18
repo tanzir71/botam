@@ -5,7 +5,7 @@
 | Last worked on | 18 December 2026 |
 | Last finished day | Day 3, T007, T008, T010, T064 preparation. Try it is public. Untested on hardware |
 | Next | [Day 4](days/day-04.md). Start only on the next instruction |
-| Started at | Day 3, 2026-12-18 20:44:29 +06:00 |
+| Started at | Day 4, 2026-12-18 21:04:51 +06:00 |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Try it](https://tanzir71.github.io/botam/try/) · [Road](https://tanzir71.github.io/botam/road/) |
 | Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
 
