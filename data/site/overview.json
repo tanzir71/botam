@@ -1,11 +1,11 @@
 {
  "title": "A button phone with good habits",
- "intro": "An open source design for button phones. See how a phone could go quiet for prayer, spot scams and help with mobile money. Untested on hardware.",
+ "intro": "An open source design for button phones. Five RAM-only images for Nokia and HMD phones. Untested on hardware. Match your exact model and do not flash these images.",
+ "download": [
+  "Download phone images (ZIP, 2.45 MB)",
+  "https://github.com/tanzir71/botam/releases/download/handheld-01/botam-devices.zip"
+ ],
  "actions": [
-  [
-   "Read the maker guide",
-   "port/"
-  ],
   [
    "Check your phone",
    "hardware/#check"
@@ -823,7 +823,7 @@
    "road/"
   ],
   "builds": [
-   "Get the device builds",
+   "Models and release notes",
    "https://github.com/tanzir71/botam/releases/tag/handheld-01"
   ]
  }

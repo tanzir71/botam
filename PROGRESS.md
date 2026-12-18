@@ -19,6 +19,10 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 ## Day 7 checks
 
+Landing page follow-up: both languages now link directly to the five RAM
+images in `botam-devices.zip` at the top and under In your hand. The model
+list and release notes remain linked. No images changed. Testing deferred.
+
 Browser follow-up, 19 December: **In your browser · Done**. [Try it](https://tanzir71.github.io/botam/try/)
 now includes the last two examples. From Home, 7 2 4 filters sample contacts
 by Latin keypad spelling and number. Hold `*` or press Read aloud for screen

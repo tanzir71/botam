@@ -132,7 +132,8 @@ class Page:
         return f'<a href="{esc(self.url(to))}"{attrs}>{esc(label)}</a>'
 
     def actions(self, block):
-        links = "".join(self.link(a) for a in block["actions"])
+        links = self.link(block["download"]) if "download" in block else ""
+        links += "".join(self.link(a) for a in block["actions"])
         return f'<div class="actions">{links}</div>' if links else ""
 
     def logo(self, ground):
@@ -255,6 +256,8 @@ class Page:
             demo = ""
             if stop["id"] == "browser" and "try" in self.pages:
                 demo = self.link(block["browser"])
+            elif stop["id"] == "hand" and stop["state"] in ("here", "done"):
+                demo = self.link(self.data["download"])
             facts += (f'<div><h3>{esc(stop["name"])}</h3><p>{esc(stop["today"])}</p>'
                       f'{demo}</div>')
         links = self.link(block["link"]) + " · " + self.link(block["builds"])

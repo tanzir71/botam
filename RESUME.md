@@ -5,7 +5,7 @@
 | Last worked on | 19 December 2026 |
 | Last finished day | Day 7 and five [device builds](https://github.com/tanzir71/botam/releases/tag/handheld-01). In your hand: Done · Untested on hardware. English and Bangla websites live |
 | Next | [Day 8: storage, smart dial, Guard and Money](days/day-08.md). Start only on the next instruction |
-| Started at | Browser completion, 2026-12-19 00:39:00 +06:00. Owner deferred testing. |
+| Started at | Landing page downloads, 2026-12-19 00:46:15 +06:00. Owner deferred testing. |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Try it](https://tanzir71.github.io/botam/try/) · [Road](https://tanzir71.github.io/botam/road/) |
 | Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages publishes `/docs` from `main`. No project workflows |
 
