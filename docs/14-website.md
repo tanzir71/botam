@@ -74,7 +74,7 @@ Take colours from the day column of `design/tokens.json` and the skies from `sky
 
 **Port it.** The terminal shows real output. Run the command again before each release.
 
-**Road.** Change only `here` in `data/site/status.json` to the ID of a stop proved in `PROGRESS.md`. The sun, the Today column and the four stops on Overview follow it. Earlier stops are done, the following one is next, and only later stops show their optional `later` notes. The file also supplies goals and the footer date. If `paused` is true, the line under "Nothing is hidden" becomes `paused_line`.
+**Road.** Set `here` in `data/site/status.json` to the latest completed build recorded in `PROGRESS.md`. The sun, Today column and four stops on Overview follow it. Use `build_status` to mark a completed build as untested until a real device result is recorded. The next stop follows the current one. The file also supplies goals and the footer date. If `paused` is true, the line under "Nothing is hidden" becomes `paused_line`.
 
 **Try it.** With `open` set, every page links to `try/` and the build requires
 WebAssembly. With `open` off, `development.ready` allows an unlinked, `noindex`
@@ -110,61 +110,29 @@ Each page has a title, a description, a canonical address, and the tags `og:titl
 
 ## Going live
 
-Needs `gh` signed in as the owner. On Windows use `py -3` where this says `python3`.
+Pages uses **Deploy from a branch → main → /docs**. The repository has no
+custom workflows. Keep `.nojekyll` so GitHub serves the checked-in files.
+On Windows use `py -3` where this says `python3`.
 
 ```
-git init -b main
-gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'      # use this as user.email, in this repository only
+python3 site/build.py --pages
 python3 tools/check_public.py
-git add -A
-git commit -s -m "Botam: design, contracts and handover"
-gh repo create tanzir71/botam --public --source . --remote origin --push
-gh api -X POST repos/tanzir71/botam/pages -f build_type=workflow
-gh api -X PUT repos/tanzir71/botam/private-vulnerability-reporting
-gh repo edit tanzir71/botam --enable-wiki=false --enable-projects=false
-gh api repos/tanzir71/botam/pages --jq .html_url
+git add site data/site docs
+git commit -s -m "Publish site changes"
+git pull --rebase
+git push origin main
 ```
 
-If the last address is not the `url` in `site.json`, correct `site.json`. If the name `tanzir71/botam` is taken, stop and ask.
-
-`.github/workflows/pages.yml`. The versions come from GitHub's own [starter file](https://github.com/actions/starter-workflows/blob/main/pages/static.yml), read on 18 December 2026. Look again on the day.
-
-```yaml
-name: Website
-on:
-  push:
-    branches: [main]
-    paths: ["site/**", "data/**", "design/site/**", "design/logo/**", "core/**", "ports/sim/**", ".github/workflows/pages.yml"]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 site/build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/site
-      - id: deployment
-        uses: actions/deploy-pages@v5
-```
-
-From Day 2 the WebAssembly build runs before `site/build.py` in the same job. Keep the last good one in the site if the new one fails to build.
+`--pages` refreshes only the generated paths inside `docs/`. Keep project notes
+outside `bn`, `fonts`, `hardware`, `img`, `port`, `road`, `share` and `try`.
+All tracked files in `docs/` are public. A fresh checkout reuses the committed
+simulator when no local WebAssembly build exists. After changing the core,
+rebuild WebAssembly first and add `--require-try` to the publish command.
+GitHub handles branch deployment internally. It does not run our Python build.
 
 GitHub asks for less than 100 GB of traffic a month and a site under 1 GB ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). The whole site should be under 15 MB.
 
-## The light check
+## Optional checks when the owner resumes testing
 
 Once at the end of a day that touched the site. A headless browser is enough.
 

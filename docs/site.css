@@ -1,0 +1,425 @@
+:root {--bg-screen:#FFFFFF;--bg-raised:#EAF0F0;--bg-focus:#07323B;--bg-stage:#07323B;--bg-notice:#FFEFC9;--bg-danger:#B81D24;--text-primary:#07323B;--text-secondary:#52696F;--text-on-focus:#FFFFFF;--text-on-focus-soft:#9DB3B8;--text-on-stage:#FFFFFF;--accent-mark:#FFB000;--accent-on-focus:#FFB000;--state-in:#0A7A3D;--state-out:#B81D24;--line-hair:#D3DDDE;--sky-night:#041C20;--sky-dawn:#503E53;--sky-morning:#0C5E6B;--sky-day:#0A4D68;--sky-dusk:#3F4A6F;}
+@font-face{font-family:Anek;font-weight:400;font-display:swap;src:url(fonts/anek-bangla-latin-400-normal.woff2);}
+@font-face{font-family:Anek;font-weight:400;font-display:swap;src:url(fonts/anek-bangla-bengali-400-normal.woff2);unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:Anek;font-weight:500;font-display:swap;src:url(fonts/anek-bangla-latin-500-normal.woff2);}
+@font-face{font-family:Anek;font-weight:500;font-display:swap;src:url(fonts/anek-bangla-bengali-500-normal.woff2);unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:Anek;font-weight:600;font-display:swap;src:url(fonts/anek-bangla-latin-600-normal.woff2);}
+@font-face{font-family:Anek;font-weight:600;font-display:swap;src:url(fonts/anek-bangla-bengali-600-normal.woff2);unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:devanagari;font-display:swap;src:url(fonts/words-devanagari.woff2)}
+.words [lang=hi]{font-family:devanagari,Anek,sans-serif}
+@font-face{font-family:arabic;font-display:swap;src:url(fonts/words-arabic.woff2)}
+.words [lang=ur]{font-family:arabic,Anek,sans-serif}
+@font-face{font-family:arabic;font-display:swap;src:url(fonts/words-arabic.woff2)}
+.words [lang=ar]{font-family:arabic,Anek,sans-serif}
+@font-face{font-family:vietnamese;font-display:swap;src:url(fonts/words-vietnamese.woff2)}
+.words [lang=vi]{font-family:vietnamese,Anek,sans-serif}
+@font-face{font-family:cyrillic;font-display:swap;src:url(fonts/words-cyrillic.woff2)}
+.words [lang=ru]{font-family:cyrillic,Anek,sans-serif}
+@font-face{font-family:thai;font-display:swap;src:url(fonts/words-thai.woff2)}
+.words [lang=th]{font-family:thai,Anek,sans-serif}
+@font-face{font-family:chinese;font-display:swap;src:url(fonts/words-chinese.woff2)}
+.words [lang=zh-Hans]{font-family:chinese,Anek,sans-serif}
+/* SPDX-License-Identifier: Apache-2.0 */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, figure, pre { margin: 0 }
+body {
+    font: 14px/21px Anek, sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-screen);
+}
+h1, h2, h3, strong, th { font-weight: 600 }
+h1 { font-size: 44px; line-height: 50px }
+html[lang=bn] :is(h1,h2,h3,.logo) { line-height: 1.55 }
+html[lang=bn] :is(p,td,th,button,dt,dd,legend) { line-height: 1.65; overflow-wrap: anywhere }
+h2 { font-size: 28px; line-height: 34px }
+h3, legend { font-size: 15px; line-height: 22px; font-weight: 600 }
+a, button { color: inherit; text-decoration: none; font: inherit; cursor: pointer }
+button { padding: 0; background: none; border: 0 }
+a:hover, button:hover { text-decoration: underline }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+img { display: block; max-width: 100%; height: auto }
+.wrap { max-width: 1120px; margin: auto; width: calc(100% - 80px) }
+.hero { color: var(--text-on-stage); overflow: clip }
+[data-sky=day] { background: var(--sky-day) }
+[data-sky=morning] { background: var(--sky-morning) }
+[data-sky=night] { background: var(--sky-night) }
+[data-sky=dusk] { background: var(--sky-dusk) }
+header, nav, .logo, .actions, .foot { display: flex; align-items: center }
+header, .foot { justify-content: space-between }
+header { min-height: 80px; font-weight: 500 }
+.logo { font-size: 18px; font-weight: 600; gap: 8px; width: fit-content }
+nav { gap: 28px }
+nav a { padding: 5px 0 3px; border-bottom: 2px solid transparent }
+nav [aria-current] { border-color: currentColor }
+header button, header:not(.open) button span + span, .open button span:first-child { display: none }
+.lead { position: relative; padding: 62px 0 56px; min-height: 380px }
+.intro { max-width: min(560px, 55%) }
+.overview .intro { max-width: min(420px, 55%) }
+.overview .lead { min-height: 520px }
+.intro > p, h2 + p { font-size: 16px; line-height: 25px }
+.intro > p { max-width: 440px; margin-top: 16px }
+.actions { margin-top: 28px; gap: 12px 24px; flex-wrap: wrap; font: 500 14px/20px Anek }
+.actions > :first-child {
+    background: var(--bg-focus);
+    color: var(--text-on-focus);
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+.hero .actions > :first-child { color: var(--text-primary); background: var(--bg-screen) }
+.actions > :first-child:focus-visible { outline-color: var(--text-primary) }
+.hero .actions > :first-child:focus-visible { outline-color: var(--text-on-stage) }
+.phone {
+    position: absolute;
+    top: 32px;
+    right: 0;
+    width: min(284px, 42%);
+    outline: 1px solid;
+    border-radius: 36px;
+}
+.phone > img:first-child { width: 100% }
+.phone > img + img {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+}
+section { padding: 88px 0 }
+.raised { background: var(--bg-raised) }
+section p, td, footer { color: var(--text-secondary) }
+h2 + p { margin-top: 6px; max-width: 720px }
+.content { margin-top: 44px }
+.row { display: grid; grid-template-columns: repeat(4, 240px); justify-content: space-between }
+figure > img { outline: 1px solid var(--line-hair); outline-offset: -1px }
+.raised figure > img { outline: none }
+figure h3 { margin: 14px 0 4px }
+table { border-collapse: collapse; width: 100%; text-align: left; table-layout: fixed }
+th, td { padding: 16px 24px 16px 0; border-bottom: 1px solid var(--line-hair); vertical-align: top }
+tr > :last-child { padding-right: 0 }
+.mobile { display: none }
+.phone.small { width: 233px; right: 332px; top: 108px; border-radius: 34px }
+.hardware .intro { max-width: min(545px, 55%) }
+.hardware:has(#check section[hidden]) .hero .actions a:first-child { display: none }
+#check .content, .answer { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 0 }
+.answer { grid-template-columns: 240px 1fr; gap: 18px 40px; align-content: start }
+.answer > div:nth-child(2) { grid-area: 1 / 1 / 3 / 2 }
+.answer h2 + p { margin-top: 12px; font: 15px/23px Anek }
+.answer img { outline: 1px solid var(--line-hair) }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px }
+fieldset + fieldset { margin-top: 28px }
+legend { padding: 0 0 10px }
+label { position: relative; cursor: pointer }
+label input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+label span {
+    display: block;
+    font: 500 14px/20px Anek;
+    border: 1px solid var(--line-hair);
+    padding: 7px 13px;
+    border-radius: 4px;
+}
+label :checked + span { background: var(--bg-focus); color: var(--text-on-focus) }
+label :focus-visible + span { outline: 2px solid var(--text-primary); outline-offset: 2px }
+table a, table + a, section a:not(.actions a) { text-decoration: underline }
+table + a { display: inline-block; margin-top: 14px }
+#needs th { width: 16% }
+#needs td:nth-child(2), #chips td:last-child { color: var(--text-primary) }
+.hardware #sizes .row { grid-template-columns: auto auto auto auto; align-items: end }
+#ways .row, #start .row, #routines-photo .row { grid-template-columns: repeat(3, 1fr); gap: 20px }
+.photo { position: relative; padding: 10px 14px }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.photo > img:last-child {
+    position: relative;
+    border: 5px solid var(--sky-night);
+    border-radius: 5px;
+    box-sizing: content-box;
+}
+#ways figure p, #routines-photo figure p { display: grid; grid-template-columns: 72px auto; padding: 7px 0 }
+#ways p + p, #routines-photo p + p { border-top: 1px solid var(--line-hair) }
+#ways strong, #routines-photo strong { color: var(--text-primary); font-weight: 500 }
+footer { border-top: 1px solid var(--line-hair); padding: 56px 0 40px }
+.foot { align-items: start; gap: 32px; margin-bottom: 48px }
+.foot > :first-child { max-width: 280px }
+footer .logo { font: 600 15px/20px Anek; margin-bottom: 10px }
+footer .logo img { width: 20px }
+footer .logo, footer strong { color: var(--text-primary) }
+.cols { display: grid; width: min(540px, 60%); grid-template-columns: repeat(3, 1fr); gap: 24px }
+.cols a { display: block; margin-top: 6px }
+footer p + p { margin-top: 4px }
+@media (max-width: 1199px) {
+    .row { grid-template-columns: repeat(2, 240px); gap: 40px; justify-content: space-around }
+    .phone.small { display: none }
+    #check .content { grid-template-columns: 1fr 1fr; gap: 28px }
+    .answer { display: flex; flex-direction: column }
+    .answer img { max-width: 180px }
+    .hardware #sizes .row { grid-template-columns: 240px 320px; gap: 28px }
+    #ways .row, #start .row, #routines-photo .row { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 719px) {
+    body { font-size: 13px; line-height: 19px }
+    h1 { font-size: 32px; line-height: 37px }
+    h2 { font-size: 23px; line-height: 29px }
+    h3, legend { font-size: 14px; line-height: 20px }
+    .wrap { width: calc(100% - 48px) }
+    header { min-height: 64px; flex-wrap: wrap }
+    header button { display: block; padding: 12px 0 }
+    nav { flex-wrap: wrap; gap: 12px; width: 100% }
+    header button:not([hidden]) + nav, .desktop { display: none }
+    header.open {
+        position: fixed;
+        inset: 0;
+        background: var(--sky-night);
+        overflow: auto;
+        padding: 0 24px 32px;
+        z-index: 5;
+        align-content: start;
+    }
+    header.open button { height: 64px }
+    header.open button + nav { display: block; margin-top: 32px }
+    header.open nav a {
+        display: block;
+        border: none;
+        border-top: 1px solid #fff4;
+        padding: 13px 0;
+        font: 400 20px/26px Anek;
+    }
+    header.open nav [aria-current] { font-weight: 600 }
+    body:has(header.open) { overflow: hidden }
+    .lead, .overview .lead { padding: 24px 0 0; min-height: 0 }
+    .overview .lead { padding-top: 20px }
+    .intro, .overview .intro { max-width: none }
+    .intro > p, h2 + p { font-size: 15px; line-height: 23px }
+    .intro > p { margin-top: 12px }
+    .actions { margin-top: 22px }
+    .overview .intro { padding-bottom: 318px }
+    .phone { left: 0; top: calc(100% - 276px); width: min(284px, 100%); margin: auto }
+    section { padding: 56px 0 }
+    .content { margin-top: 28px }
+    .row {
+        display: flex;
+        justify-content: start;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        margin-inline: -24px;
+        padding: 0 24px;
+        scroll-padding: 24px;
+        gap: 20px;
+    }
+    .row > * { flex: 0 0 240px; scroll-snap-align: start }
+    .hardware .intro { max-width: none; padding-bottom: 270px }
+    .hardware .phone { width: 240px; top: calc(100% - 238px) }
+    #check .content { grid-template-columns: 100% }
+    fieldset + fieldset { margin-top: 20px }
+    label span { padding-inline: 10px }
+    legend { padding-bottom: 8px }
+    .hardware #sizes .row > * { flex-basis: auto }
+    .hardware #sizes img { max-width: none }
+    #ways .row > *, #start .row > *, #routines-photo .row > * { flex-basis: 290px }
+    #needs th { width: auto }
+    .row:focus-visible { outline-offset: -2px }
+    table, tbody, tr, th, td, .mobile { display: block }
+    thead { display: none }
+    tr { border-bottom: 1px solid var(--line-hair); padding: 12px 0 }
+    th, td { padding: 0; border: none }
+    td { margin-top: 2px }
+    tbody th { font-size: 14px; line-height: 21px }
+    #steps td:last-child, #stops td:nth-child(3) { display: none }
+    #steps td:nth-child(3), #questions td:last-child { color: var(--text-primary) }
+    footer { padding: 40px 0; line-height: 21px }
+    .foot { display: block; margin-bottom: 32px }
+    .foot > :first-child { max-width: none }
+    .cols { width: 100%; grid-template-columns: 1fr 1fr; gap: 32px 12px; margin-top: 32px }
+}
+@font-face {
+    font-family: Plex;
+    src: url(fonts/ibm-plex-mono-latin-400-normal.woff2);
+    font-display: swap;
+}
+pre {
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 24px 28px;
+    background: var(--bg-screen);
+    border-radius: 4px;
+    font: 13px/22px Plex, monospace;
+}
+code { font: inherit }
+.port .lead, #loop .wrap, .port #yours .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
+    gap: 40px;
+    padding-block: 32px 40px;
+    align-items: start;
+}
+.port .intro { max-width: none; padding-top: 30px }
+.port .hero pre { background: var(--bg-stage) }
+pre span { display: block; margin-block: 20px; color: var(--text-on-focus-soft) }
+#loop .wrap, .port #yours .content { grid-template-columns: 38% 1fr; padding: 0 }
+#loop h2, #loop p { grid-column: 1 }
+#loop .wrap { gap: 6px 7%; grid-template-rows: auto 1fr }
+#loop p { margin: 0 }
+#loop .content { grid-area: 1 / 2 / 3 / 3; min-width: 0; margin: 0 }
+.port #yours .row { display: block; min-width: 0 }
+.port #yours pre { padding-block: 21px }
+ul { padding: 0; margin: 0; list-style: none }
+li { border-bottom: 1px solid var(--line-hair); padding: 11px 0 }
+#owns .content, #fixed ul, #promises ul, .three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 40px;
+}
+#owns h3 { margin-bottom: 8px }
+@media (max-width: 719px) {
+    .port .lead, #loop .wrap, .port #yours .content, #owns .content, #fixed ul,
+    #promises ul, .three { display: block }
+    .port .lead { padding-block: 24px 40px }
+    .port .intro { padding-top: 0 }
+    pre, .port #yours pre { font-size: 11px; line-height: 18px; padding: 16px }
+    pre span { margin-block: 14px }
+    #loop p { margin-top: 6px }
+    .port .lead pre { margin-top: 20px }
+    #owns li { padding: 7px 0 }
+    #loop .content, #owns .content div + div,
+    .port #yours .row, .three > * + * { margin-top: 28px }
+    .port #yours .row { overflow-x: auto; margin-inline: 0; padding: 0 }
+    .port #yours img { max-width: none }
+}
+.road .lead { padding-bottom: 48px }
+.track { margin: 90px 0 25px; display: flex; line-height: 20px }
+.track div { flex: 1; position: relative; padding-bottom: 14px; border-bottom: 1px solid #fff6 }
+.track .done { border-color: currentColor }
+.track div:last-child { flex: none }
+.track .here { font-weight: 500 }
+.track .here::before, .day [aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-mark);
+    bottom: -5px;
+    left: 0;
+}
+thead th { font-weight: 400; color: var(--text-secondary); padding-top: 0; padding-bottom: 10px }
+td, tbody th { padding-block: 13px }
+#stops thead th:nth-child(2) { width: 38% }
+#stops td:last-child { color: var(--text-primary) }
+#duties thead th:nth-child(2) { width: 55% }
+#help .row { grid-template-columns: repeat(4, 1fr); gap: 20px }
+#help .three { margin-top: 36px }
+.three p { margin: 4px 0 10px }
+#goals .wrap { display: grid; grid-template-columns: 48% 1fr; column-gap: 7%; align-content: start }
+#goals .content { display: contents }
+#goals img { grid-area: 1 / 1 / 5 / 2; width: 100%; aspect-ratio: 54/34; object-fit: cover }
+#goals ul { margin-top: 24px }
+#goals span { float: right; margin-left: 12px }
+@media (max-width: 719px) {
+    .road .lead { padding-bottom: 40px }
+    .track { display: block; margin: 20px 0 0 4px; font-size: 14px }
+    .track div {
+        padding: 0 0 10px 20px;
+        border: none;
+        border-left: 1px solid #fff6;
+        line-height: 20px;
+    }
+    .track div:last-child { padding-bottom: 0; border-color: transparent }
+    .track .here::before { top: 5px; left: -5px }
+    td, tbody th { padding: 0 }
+    td span.mobile { display: inline }
+    #help .row a { flex-basis: 260px }
+    #goals .wrap { display: block }
+    #goals img { margin-top: 28px }
+}
+main.hero p { color: inherit; margin-top: 16px }
+#help .row a:focus-visible { outline-offset: -2px }
+.day { margin-top: 81px; font: 14px/21px Anek }
+.day > div {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #fff6;
+    position: relative;
+}
+.day > div::before {
+    position: absolute;
+    content: "";
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    background: currentColor;
+    width: var(--elapsed, 59%);
+}
+.day button { position: relative; padding: 0 0 13px; color: inherit; opacity: .8; min-width: 32px }
+.day button:disabled { cursor: default }
+.day button[aria-pressed=true] { opacity: 1 }
+.day [aria-pressed=true]::after { left: calc(50% - 4px) }
+.day p { margin-top: 10px }
+.overview .row { row-gap: 48px }
+.night { margin-top: 40px }
+.night .row { grid-template-columns: repeat(6, 1fr); gap: 32px }
+.night h3 { margin-top: 16px }
+@media (min-width: 720px) and (max-width: 1199px) {
+    .night .row { grid-template-columns: repeat(3, 160px) }
+}
+#start .photo { padding: 15px 16px }
+#start .photo > img:last-child { width: 135px }
+@media (max-width: 719px) {
+    .day { margin-top: 35px }
+    .overview .row > figure { flex-basis: 192px }
+    .overview .row { gap: 16px }
+    .night { margin-top: 26px }
+    .night .row img { flex-basis: 120px; width: 120px }
+    .overview figure h3 { margin: 12px 0 0 }
+    #start .photo { padding: 12px 14px }
+    #start .photo > img:last-child { width: 113px }
+}
+.words, #status .content > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 5%;
+    margin-bottom: 40px;
+}
+.words span { font: 500 32px/46px Anek }
+.words [lang=bn] { font-weight: 400 }
+.river { position: relative; margin-bottom: 28px }
+.river picture img { width: 100%; aspect-ratio: 1120/480; object-fit: cover }
+.river > div {
+    position: absolute;
+    inset: 0;
+    padding: 3%;
+    display: flex;
+    gap: 16px;
+    align-items: end;
+}
+.river > div img { border: 5px solid var(--sky-night); box-sizing: content-box; border-radius: 9px }
+.river > div img:first-child { max-width: 28% }
+.river > div img + img { max-width: 15% }
+#for_makers .wrap {
+    display: grid;
+    grid-template-columns: 44% 48%;
+    gap: 0 8%;
+    grid-template-rows: 1fr auto auto auto 1fr;
+}
+#for_makers h2 { grid-row: 2 }
+#for_makers .wrap > p { grid-row: 3 }
+#for_makers .content { display: contents }
+#for_makers .content > div { grid-row: 4; margin-top: 24px }
+#for_makers .content p { display: grid; grid-template-columns: 40% auto; margin-top: 8px }
+#for_makers .content strong { color: var(--text-primary) }
+#for_makers img { grid-area: 1 / 2 / 6 / 3; align-self: center }
+#promises li, #fixed li { border: none; font: 16px/25px Anek; padding-block: 7px }
+#promises .content { margin-top: 20px }
+#status .content { margin-top: 32px }
+@media (max-width: 1199px) {
+    .words, #status .content > div { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 719px) {
+    .words, #status .content > div { gap: 18px; margin-bottom: 28px }
+    .words span { font-size: 25px; line-height: 36px }
+    .river picture img { aspect-ratio: 342/210 }
+    .river > div { position: static; margin-top: 20px; gap: 4%; padding: 0 }
+    .river > div img:first-child { max-width: 56% }
+    .river > div img + img { max-width: 30% }
+    #for_makers .wrap { display: block }
+    #for_makers img { margin-top: 28px }
+    #promises li, #fixed li { font-size: 15px; line-height: 23px }
+}

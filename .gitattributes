@@ -3,4 +3,9 @@
 *.jpg binary
 *.webp binary
 *.woff2 binary
+*.wasm binary
+*.words binary
+docs/**/*.html linguist-generated=true
+docs/**/*.js linguist-generated=true
+docs/**/*.css linguist-generated=true
 *.bat text eol=crlf

@@ -3,21 +3,21 @@
 | | |
 |---|---|
 | Last worked on | 19 December 2026 |
-| Last finished day | Day 7. First Nokia ARM image and host port test. Untested on hardware. English and Bangla websites live |
+| Last finished day | Day 7 and five [device builds](https://github.com/tanzir71/botam/releases/tag/handheld-01). In your hand: Done · Untested on hardware. English and Bangla websites live |
 | Next | [Day 8: storage, smart dial, Guard and Money](days/day-08.md). Start only on the next instruction |
-| Started at | Day 7, 2026-12-19 00:03:32 +06:00 |
+| Started at | Device builds after Day 7, 2026-12-19 00:30:44 +06:00. Owner deferred testing. |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Try it](https://tanzir71.github.io/botam/try/) · [Road](https://tanzir71.github.io/botam/road/) |
-| Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
+| Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages publishes `/docs` from `main`. No project workflows |
 
 ## Continue from here
 
 - Read [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md) and the day file. Record the new start time.
 - Day 8: T020 storage first, then T021–T023. Use the existing reference logic and fixtures. Keep private data out of logs. Keep drafts, numbers and PINs out of test reports. No live network or SIM.
-- [ARM build](docs/build.md#nokia-arm-build): `python3 tools/handheld.py` produces `build/handheld/botam.bin` locally for the provisional Nokia 110 4G TA-1543. Run with `sim` and `test` for the host fixtures. Keep maps and binaries local, check budgets every build. Only the owner runs the [device and recovery test](ports/handheld/README.md).
-- `status.json` stays at `browser`. Enter, 4, 1 opens the Web sample. Enter, 9, 3 selects the language. English and Bangla cover the UI. Other languages preview Home and Menu only. Exclude `preview_fonts.c` and the simulator draft tables from phone builds. [Controls](docs/build.md#web-and-languages).
+- [ARM build](docs/build.md#nokia-arm-build): `python3 tools/handheld.py all` produces `build/handheld/botam-devices.zip`. Model-specific images for TA-1543, TA-1553, TA-1618, TA-1278 and TA-1711. Keep maps private. Publish compiled images as release assets. [Device notes](ports/handheld/README.md).
+- `status.json` is at `hand`: builds are done, device testing deferred. First call is next. English and Bangla cover the UI. Other languages preview Home and Menu only. [Controls](docs/build.md#web-and-languages).
 - In `core/src/apps/`, `home.c` routes screens, `day.c` handles timers, `safety.c` puts storm warnings above calls and SOS, and `flow.c` previews modes and routines. `ports/sim/sim.c` and `site/try/keys.js` connect the buttons. Keep the safety and PIN tests in `tests/core/sim.c`. No real network, audio, locks or persistence. T028 owns the full routine engine.
 - [Build guide](docs/build.md): use Debian or Ubuntu with CMake and Emscripten. Windows has Docker but no native compiler on PATH. Build the WebAssembly target before `py -3 site/build.py --require-try --serve`. Local URL: `http://localhost:8000/botam/try/`.
-- Keep checks brief. Run the required handover, public, safety and touched-part tests; show summaries and failures. [Day 7 results](PROGRESS.md#day-7-checks) and [deferred tests](docs/10-tests.md).
+- Owner direction: defer tests until requested. Keep publication privacy safeguards and phone build limits. No repository workflows. Run `py -3 site/build.py --pages` locally after site edits and commit generated files with source. [Day 7 results](PROGRESS.md#day-7-checks).
 
 ## Owner only
 

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put Botam on your phone</title><meta property="og:title" content="Put Botam on your phone">
+<meta property="og:description" content="A template, 44 functions, and tests that say what is wrong. Your modem software and your port stay yours.">
+<meta property="og:url" content="https://tanzir71.github.io/botam/port/">
+<meta property="og:image" content="https://tanzir71.github.io/botam/img/previews/port.png">
+<meta property="og:image:alt" content="Port it: a template, 44 functions and tests, beside the Botam start screen.">
+<meta property="og:type" content="website">
+<meta name="description" content="A template, 44 functions, and tests that say what is wrong. Your modem software and your port stay yours.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tanzir71.github.io/botam/port/">
+<link rel="icon" href="../img/app-icon.svg" type="image/svg+xml"><link rel="preload" href="../fonts/anek-bangla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/anek-bangla-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script defer src="../site.js"></script></head>
+<body class="port"><div class="hero" data-sky="night">
+<div class="wrap"><header><a class="logo" href="../"><img width="24" height="24" src="../img/mark-dark-ground.svg" alt="">Botam</a>
+            <button hidden aria-controls="nav" aria-expanded="false">
+            <span>Menu</span><span>Close</span></button>
+            <nav id="nav"><a href="../">Overview</a><a href="../hardware/">Hardware</a><a href="../port/" aria-current="page">Port it</a><a href="../try/">Try it</a><a href="../road/">Road</a><a href="https://github.com/tanzir71/botam">GitHub</a><a href="../bn/port/" lang="bn" hreflang="bn">বাংলা</a></nav></header><div class="lead"><div class="intro">
+<h1>Put it on your phone</h1><p>Copy the port template, connect the screen, clock and keys, and run the tests. The same core builds for the browser and the Nokia 110 4G (TA-1543). Untested on hardware.</p>
+<div class="actions"><a href="https://github.com/tanzir71/botam/tree/main/ports/template">Open the template</a><a href="https://github.com/tanzir71/botam/blob/main/docs/12-maker-guide.md">Read the full guide</a></div></div><pre tabindex="0"><code class="desktop">cc -std=c11 -Icore/include \
+   ports/template/*.c tests/port/*.c \
+   -o porttest &amp;&amp; ./porttest -v<span>pass  flush takes every line
+pass  key reads back
+pass  a path with .. is refused
+skip  messages are off
+skip  alarms from sleep are off</span>passed 67, failed 0, skipped 8
+broken ports caught: 13 of 13</code><code class="mobile">cc -std=c11 -Icore/include \
+  ports/template/*.c \
+  tests/port/*.c \
+  -o porttest &amp;&amp; ./porttest -v<span>pass  flush takes every line
+pass  key reads back
+skip  messages are off</span>passed 67, failed 0, skipped 8
+broken ports caught: 13 of 13</code></pre></div></div></div>
+<main><section id="steps" class=""><div class="wrap"><h2>Five steps</h2><p>The port contract has 44 functions. These are the tests to aim for as the core takes shape.</p><div class="content"><table><thead><tr><th scope="col">Step</th><th scope="col">You fill in</th><th scope="col">You can then</th><th scope="col">How you know</th></tr></thead><tbody><tr><th scope="row">1  Screen and keys</th><td>Draw a rectangle, tell the time, report a key</td><td><span class="mobile">Then see and use every screen</span><span class="desktop">See and use every screen</span></td><td>Every key is seen once</td></tr><tr><th scope="row">2  Storage</th><td>Save a setting and a file</td><td><span class="mobile">Then restart and lose nothing</span><span class="desktop">Restart and lose nothing</span></td><td>Pull the battery while it saves</td></tr><tr><th scope="row">3  Calls and texts</th><td>Dial, answer, hang up and send</td><td><span class="mobile">Then use it as a phone</span><span class="desktop">Use it as a phone</span></td><td>Call and text on each local network</td></tr><tr><th scope="row">4  Alarms, sound and USSD</th><td>Wake, play a file, answer a menu</td><td><span class="mobile">Then wake up, hear it, send money</span><span class="desktop">Wake up, hear it, send money</span></td><td>100 alarms out of 100, from sleep</td></tr><tr><th scope="row">5  The extras</th><td>Torch, radio, vibration, hotspot, data</td><td><span class="mobile">Then use what your hardware has</span><span class="desktop">Use what your hardware has</span></td><td>Open each one in Tools</td></tr></tbody></table></div></div></section><section id="loop" class="raised"><div class="wrap"><h2>The main loop</h2><p>A sketch of how the core will run. The modem, keypad and interrupts put events in a queue. One thread reads them. No operating system is required.</p><div class="content"><pre tabindex="0"><code class="desktop">bt_port port;
+my_port_init(&amp;port, &amp;my_state);
+bt_core *core = my_alloc(bt_core_size());
+bt_core_init(core, &amp;port, my_heap, port.device.core_heap_bytes);
+
+for (;;) {
+    uint32_t wait = bt_core_step(core);   /* draws what changed */
+    bt_event ev;
+    while (my_queue_get(&amp;ev, wait)) {     /* sleeps until an event */
+        bt_core_post(core, &amp;ev);
+        wait = 0;
+    }
+}</code><code class="mobile">bt_core_init(core, &amp;port,
+    my_heap, heap_bytes);
+
+for (;;) {
+  uint32_t wait = bt_core_step(core);
+  bt_event ev;
+  while (my_queue_get(&amp;ev, wait)) {
+    bt_core_post(core, &amp;ev);
+    wait = 0;
+  }
+}</code></pre></div></div></section><section id="owns" class=""><div class="wrap"><h2>What stays yours</h2><p>Nothing here needs your modem source or your keys.</p><div class="content"><div><h3>Yours, and it can stay private</h3><ul><li>The port</li><li>Modem software and drivers</li><li>Calibration and signing keys</li><li>Your name, logo and packaging</li></ul></div><div><h3>What the open project covers</h3><ul><li>The core</li><li>The contract between core and port</li><li>Scam rules and money recipes</li><li>The words, in every language</li></ul></div><div><h3>The licence, in short</h3><ul><li>Apache 2.0. You may change it and sell phones with it.</li><li>Keep the licence text, and list it in About.</li><li>You do not have to publish your changes.</li></ul></div></div></div></section><section id="yours" class="raised"><div class="wrap"><h2>Two colours and a name</h2><p>An example from a product file. The theme rules work out the other colours and refuse a pair that is hard to read.</p><div class="content"><pre tabindex="0"><code class="desktop">{
+  &quot;maker&quot;: &quot;Shobuj&quot;,
+  &quot;model&quot;: &quot;S1 4G&quot;,
+  &quot;theme&quot;: {
+    &quot;ink&quot;: &quot;#0C3B2A&quot;,
+    &quot;mark&quot;: &quot;#FFD34D&quot;
+  },
+  &quot;languages&quot;: [&quot;bn&quot;, &quot;en&quot;]
+}</code><code class="mobile">{
+  &quot;maker&quot;: &quot;Shobuj&quot;,
+  &quot;model&quot;: &quot;S1 4G&quot;,
+  &quot;theme&quot;: { &quot;ink&quot;: &quot;#0C3B2A&quot;,
+             &quot;mark&quot;: &quot;#FFD34D&quot; },
+  &quot;languages&quot;: [&quot;bn&quot;, &quot;en&quot;]
+}</code></pre><div class="row" tabindex="0" aria-label="Two colours and a name"><img src="../img/shobuj-screens.png" alt="Two colours and a name. An example from a product file. The theme rules work out the other colours and refuse a pair that is hard to read." width="616" height="240" loading="lazy"></div></div></div></section><section id="fixed" class=""><div class="wrap"><h2>Not settings, on purpose</h2><p>A product file cannot switch these off. The Botam name stands for them.</p><div class="content"><ul><li>Emergency calls</li><li>Alarms and disaster alerts</li><li>Scam warnings</li><li>The check before money is sent</li><li>PIN rules</li><li>Read aloud</li></ul></div></div></section><section id="stuck" class="raised"><div class="wrap"><h2>Stuck on something?</h2><p>Ask in the open, so the next maker finds the answer. Write in private if your kit is under an agreement. Never post files from a chip kit.</p><div class="actions"><a href="https://github.com/tanzir71/botam/issues/new?template=port.yml">Ask a port question</a><a href="https://tanziro.com">Write in private</a></div></div></section></main><footer><div class="wrap"><div class="foot">
+            <div><a class="logo" href="../"><img width="24" height="24" src="../img/mark-light-ground.svg" alt="">Botam</a><p>An open source system for button phones. Made by Tanzir at tanziro.com.</p></div>
+            <div class="cols"><div><strong>The phone</strong><a href=".././#calls">Calls</a><a href=".././#messages">Messages</a><a href=".././#money">Money</a><a href=".././#quiet">Quiet</a><a href=".././#web">Web</a><a href=".././#languages">Languages</a></div><div><strong>For makers</strong><a href="../hardware/">Hardware</a><a href="../port/">Port it</a><a href="../try/">Try it</a><a href="../road/">Road to a phone</a></div><div><strong>Project</strong><a href="https://github.com/tanzir71/botam">GitHub</a><a href="https://github.com/tanzir71/botam/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/tanzir71/botam/blob/main/SECURITY.md">Security</a><a href="https://github.com/tanzir71/botam/blob/main/NOTICE">Licences</a></div></div></div>
+            <p>Last worked on 19 December 2026. Code under Apache 2.0, words and pictures under CC BY 4.0.</p><p>Photos on Unsplash by Mashiur Rahman, Imtiaz Image, Aman Yadav, Pervez Robin, Kabiur Rahman Riyad, Austin Curtis, Shahadat Rafi, Masrur Rahman, MeRaj Rudba and Towfiq islam.</p></div></footer></body></html>

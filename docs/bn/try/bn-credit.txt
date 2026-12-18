@@ -1,0 +1,7 @@
+Bangla word pack (bn.words)
+FrequencyWords by Hermit Dave, Bengali 2018, based on OpenSubtitles.
+Source: https://raw.githubusercontent.com/hermitdave/FrequencyWords/cdd980291e6cd9ab0e5b3b78b0fe1d1f64385c23/content/2018/bn/bn_full.txt
+Botam contributors normalized the text, merged spellings, filtered entries,
+ranked 20,000 words by count and encoded them with tools/wordlist.py.
+Original list and adapted data: Creative Commons Attribution-ShareAlike 4.0
+https://creativecommons.org/licenses/by-sa/4.0/

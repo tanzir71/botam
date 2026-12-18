@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আপনার ফোনে বোতাম বসান</title><meta property="og:title" content="আপনার ফোনে বোতাম বসান">
+<meta property="og:description" content="একটি নমুনা, ৪৪টি ফাংশন আর কোথায় সমস্যা জানায় এমন পরীক্ষা। মডেম সফটওয়্যার আর পোর্ট আপনারই থাকবে।">
+<meta property="og:url" content="https://tanzir71.github.io/botam/bn/port/">
+<meta property="og:image" content="https://tanzir71.github.io/botam/img/previews/port.png">
+<meta property="og:image:alt" content="পোর্ট করুন: শুরুর পর্দার পাশে নমুনা, ৪৪টি ফাংশন ও পরীক্ষা।">
+<meta property="og:type" content="website">
+<meta name="description" content="একটি নমুনা, ৪৪টি ফাংশন আর কোথায় সমস্যা জানায় এমন পরীক্ষা। মডেম সফটওয়্যার আর পোর্ট আপনারই থাকবে।">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tanzir71.github.io/botam/bn/port/">
+<link rel="icon" href="../../img/app-icon.svg" type="image/svg+xml"><link rel="preload" href="../../fonts/anek-bangla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../fonts/anek-bangla-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script defer src="../../site.js"></script></head>
+<body class="port"><div class="hero" data-sky="night">
+<div class="wrap"><header><a class="logo" href="../"><img width="24" height="24" src="../../img/mark-dark-ground.svg" alt="">বোতাম</a>
+            <button hidden aria-controls="nav" aria-expanded="false">
+            <span>মেনু</span><span>বন্ধ করুন</span></button>
+            <nav id="nav"><a href="../">পরিচয়</a><a href="../hardware/">হার্ডওয়্যার</a><a href="../port/" aria-current="page">পোর্ট করুন</a><a href="../try/">চালিয়ে দেখুন</a><a href="../road/">পথ</a><a href="https://github.com/tanzir71/botam">GitHub</a><a lang="en" hreflang="en" href="../../port/">English</a></nav></header><div class="lead"><div class="intro">
+<h1>আপনার ফোনে বসান</h1><p>পোর্টের নমুনা কপি করে পর্দা, ঘড়ি আর চাবি যুক্ত করুন। তারপর পরীক্ষা চালান। একই মূল সফটওয়্যার ব্রাউজার ও নকিয়া ১১০ ৪জি (TA-1543) মডেলের জন্য কম্পাইল করা যায়। ফোনে এখনো পরীক্ষা হয়নি।</p>
+<div class="actions"><a href="https://github.com/tanzir71/botam/tree/main/ports/template">নমুনা খুলুন</a><a href="https://github.com/tanzir71/botam/blob/main/docs/12-maker-guide.md">পুরো নির্দেশিকা পড়ুন</a></div></div><pre tabindex="0"><code class="desktop">cc -std=c11 -Icore/include \
+   ports/template/*.c tests/port/*.c \
+   -o porttest &amp;&amp; ./porttest -v<span>pass  flush takes every line
+pass  key reads back
+pass  a path with .. is refused
+skip  messages are off
+skip  alarms from sleep are off</span>passed 67, failed 0, skipped 8
+broken ports caught: 13 of 13</code><code class="mobile">cc -std=c11 -Icore/include \
+  ports/template/*.c \
+  tests/port/*.c \
+  -o porttest &amp;&amp; ./porttest -v<span>pass  flush takes every line
+pass  key reads back
+skip  messages are off</span>passed 67, failed 0, skipped 8
+broken ports caught: 13 of 13</code></pre></div></div></div>
+<main><section id="steps" class=""><div class="wrap"><h2>পাঁচ ধাপ</h2><p>পোর্টের চুক্তিতে ৪৪টি ফাংশন। মূল সফটওয়্যার তৈরির সময় এই পরীক্ষাগুলো পাস করতে হবে।</p><div class="content"><table><thead><tr><th scope="col">ধাপ</th><th scope="col">যা লিখবেন</th><th scope="col">যা করতে পারবেন</th><th scope="col">যেভাবে বুঝবেন</th></tr></thead><tbody><tr><th scope="row">১  পর্দা ও চাবি</th><td>আয়তক্ষেত্র আঁকা, সময় দেওয়া, চাবির খবর দেওয়া</td><td><span class="mobile">তারপর প্রতিটি পর্দা দেখা ও চালানো</span><span class="desktop">প্রতিটি পর্দা দেখা ও চালানো</span></td><td>এক চাপে একবারই ধরা পড়বে</td></tr><tr><th scope="row">২  সংরক্ষণ</th><td>একটি সেটিং আর ফাইল রাখা</td><td><span class="mobile">তারপর আবার চালু করলেও সব থাকবে</span><span class="desktop">আবার চালু করলেও সব থাকবে</span></td><td>লেখার সময় ব্যাটারি খুলুন</td></tr><tr><th scope="row">৩  কল ও বার্তা</th><td>নম্বর ডায়াল, কল ধরা, কেটে দেওয়া ও বার্তা পাঠানো</td><td><span class="mobile">তারপর ফোন হিসেবে ব্যবহার</span><span class="desktop">ফোন হিসেবে ব্যবহার</span></td><td>প্রতিটি স্থানীয় নেটওয়ার্কে কল আর বার্তা</td></tr><tr><th scope="row">৪  অ্যালার্ম, শব্দ ও ইউএসএসডি</th><td>ঘুম থেকে ওঠা, ফাইল বাজানো আর মেনুর উত্তর</td><td><span class="mobile">তারপর জাগা, শব্দ শোনা, টাকা পাঠানো</span><span class="desktop">জাগা, শব্দ শোনা, টাকা পাঠানো</span></td><td>ঘুম থেকে ১০০ বারে ১০০টি অ্যালার্ম</td></tr><tr><th scope="row">৫  বাড়তি সুবিধা</th><td>টর্চ, রেডিও, কম্পন, হটস্পট, ডেটা</td><td><span class="mobile">তারপর আপনার যন্ত্রে যা আছে ব্যবহার করুন</span><span class="desktop">আপনার যন্ত্রে যা আছে ব্যবহার করুন</span></td><td>সরঞ্জামে প্রতিটি খুলুন</td></tr></tbody></table></div></div></section><section id="loop" class="raised"><div class="wrap"><h2>মূল লুপ</h2><p>মূল সফটওয়্যার কীভাবে চলে তার নমুনা। মডেম, চাবি আর ইন্টারাপ্ট থেকে খবর এক সারিতে জমে। একটি থ্রেড তা পড়ে। অপারেটিং সিস্টেম লাগে না।</p><div class="content"><pre tabindex="0"><code class="desktop">bt_port port;
+my_port_init(&amp;port, &amp;my_state);
+bt_core *core = my_alloc(bt_core_size());
+bt_core_init(core, &amp;port, my_heap, port.device.core_heap_bytes);
+
+for (;;) {
+    uint32_t wait = bt_core_step(core);   /* draws what changed */
+    bt_event ev;
+    while (my_queue_get(&amp;ev, wait)) {     /* sleeps until an event */
+        bt_core_post(core, &amp;ev);
+        wait = 0;
+    }
+}</code><code class="mobile">bt_core_init(core, &amp;port,
+    my_heap, heap_bytes);
+
+for (;;) {
+  uint32_t wait = bt_core_step(core);
+  bt_event ev;
+  while (my_queue_get(&amp;ev, wait)) {
+    bt_core_post(core, &amp;ev);
+    wait = 0;
+  }
+}</code></pre></div></div></section><section id="owns" class=""><div class="wrap"><h2>যা আপনারই থাকবে</h2><p>মডেমের সোর্স বা গোপন চাবি দিতে হয় না।</p><div class="content"><div><h3>আপনার, গোপন রাখতে পারেন</h3><ul><li>পোর্ট</li><li>মডেম সফটওয়্যার ও ড্রাইভার</li><li>ক্যালিব্রেশন ও স্বাক্ষরের চাবি</li><li>আপনার নাম, লোগো ও মোড়ক</li></ul></div><div><h3>উন্মুক্ত প্রকল্পে যা আছে</h3><ul><li>মূল সফটওয়্যার</li><li>মূল সফটওয়্যার আর পোর্টের চুক্তি</li><li>প্রতারণা চেনা ও টাকা পাঠানোর নিয়ম</li><li>প্রতিটি ভাষার লেখা</li></ul></div><div><h3>সংক্ষেপে লাইসেন্স</h3><ul><li>Apache 2.0। বদলে নিয়ে ফোনে বসিয়ে বিক্রি করতে পারেন।</li><li>লাইসেন্সের লেখা রাখুন আর ফোনের তথ্যে উল্লেখ করুন।</li><li>আপনার পরিবর্তন প্রকাশ করা বাধ্যতামূলক নয়।</li></ul></div></div></div></section><section id="yours" class="raised"><div class="wrap"><h2>দুটি রং আর একটি নাম</h2><p>পণ্যের ফাইল থেকে উদাহরণ। থিমের নিয়মে বাকি রং ঠিক হয়। পড়তে অসুবিধা হলে রঙের জোড়া নেওয়া হয় না।</p><div class="content"><pre tabindex="0"><code class="desktop">{
+  &quot;maker&quot;: &quot;Shobuj&quot;,
+  &quot;model&quot;: &quot;S1 4G&quot;,
+  &quot;theme&quot;: {
+    &quot;ink&quot;: &quot;#0C3B2A&quot;,
+    &quot;mark&quot;: &quot;#FFD34D&quot;
+  },
+  &quot;languages&quot;: [&quot;bn&quot;, &quot;en&quot;]
+}</code><code class="mobile">{
+  &quot;maker&quot;: &quot;Shobuj&quot;,
+  &quot;model&quot;: &quot;S1 4G&quot;,
+  &quot;theme&quot;: { &quot;ink&quot;: &quot;#0C3B2A&quot;,
+             &quot;mark&quot;: &quot;#FFD34D&quot; },
+  &quot;languages&quot;: [&quot;bn&quot;, &quot;en&quot;]
+}</code></pre><div class="row" tabindex="0" aria-label="দুটি রং আর একটি নাম"><img src="../../img/shobuj-screens.png" alt="দুটি রং আর একটি নাম. পণ্যের ফাইল থেকে উদাহরণ। থিমের নিয়মে বাকি রং ঠিক হয়। পড়তে অসুবিধা হলে রঙের জোড়া নেওয়া হয় না।" width="616" height="240" loading="lazy"></div></div></div></section><section id="fixed" class=""><div class="wrap"><h2>ইচ্ছে করেই সেটিংসে রাখা হয়নি</h2><p>পণ্যের ফাইল দিয়ে এগুলো বন্ধ করা যায় না। বোতাম নামের সঙ্গে এই অঙ্গীকার আছে।</p><div class="content"><ul><li>জরুরি কল</li><li>অ্যালার্ম ও দুর্যোগের সতর্কতা</li><li>প্রতারণার সতর্কতা</li><li>টাকা পাঠানোর আগে মিলিয়ে দেখা</li><li>পিনের নিয়ম</li><li>পড়ে শোনানো</li></ul></div></div></section><section id="stuck" class="raised"><div class="wrap"><h2>কোথাও আটকে গেছেন?</h2><p>সবার সামনে জিজ্ঞেস করলে পরের নির্মাতাও উত্তর পাবেন। কিটের গোপনীয়তার চুক্তি থাকলে ব্যক্তিগতভাবে লিখুন। চিপের কিটের ফাইল কখনো প্রকাশ করবেন না।</p><div class="actions"><a href="https://github.com/tanzir71/botam/issues/new?template=port.yml">পোর্ট নিয়ে প্রশ্ন করুন</a><a href="https://tanziro.com">ব্যক্তিগতভাবে লিখুন</a></div></div></section></main><footer><div class="wrap"><div class="foot">
+            <div><a class="logo" href="../"><img width="24" height="24" src="../../img/mark-light-ground.svg" alt="">বোতাম</a><p>বাটন ফোনের জন্য উন্মুক্ত সফটওয়্যার। তৈরি করেছেন তানজির, tanziro.com।</p></div>
+            <div class="cols"><div><strong>ফোন</strong><a href=".././#calls">কল</a><a href=".././#messages">বার্তা</a><a href=".././#money">টাকা</a><a href=".././#quiet">নীরব</a><a href=".././#web">ওয়েব</a><a href=".././#languages">ভাষা</a></div><div><strong>নির্মাতাদের জন্য</strong><a href="../hardware/">হার্ডওয়্যার</a><a href="../port/">পোর্ট করুন</a><a href="../try/">চালিয়ে দেখুন</a><a href="../road/">ফোন পর্যন্ত পথ</a></div><div><strong>প্রকল্প</strong><a href="https://github.com/tanzir71/botam">GitHub</a><a href="https://github.com/tanzir71/botam/blob/main/CONTRIBUTING.md">অংশ নিন</a><a href="https://github.com/tanzir71/botam/blob/main/SECURITY.md">নিরাপত্তা</a><a href="https://github.com/tanzir71/botam/blob/main/NOTICE">লাইসেন্স</a></div></div></div>
+            <p>শেষ কাজ 19 ডিসেম্বর 2026। কোড Apache 2.0, লেখা ও ছবি CC BY 4.0 লাইসেন্সে।</p><p>Unsplash-এর ছবি: Mashiur Rahman, Imtiaz Image, Aman Yadav, Pervez Robin, Kabiur Rahman Riyad, Austin Curtis, Shahadat Rafi, Masrur Rahman, MeRaj Rudba ও Towfiq islam।</p></div></footer></body></html>

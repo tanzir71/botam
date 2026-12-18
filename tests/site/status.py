@@ -15,6 +15,7 @@ def bt_test_status():
     for here, title, following in [
         ("website", "Website", "In your browser"),
         ("browser", "In your browser", "In your hand"),
+        ("hand", "In your hand", "First call"),
         ("sale", "On sale", None),
     ]:
         status["here"] = here
@@ -28,7 +29,11 @@ def bt_test_status():
         facts = {el[0].text: el[1].text for el in overview.findall(".//div[h3]")}
         assert len(facts) == 4
         for display in (today, facts):
-            assert [k for k, v in display.items() if v == "You are here"] == [title]
+            if here == "hand":
+                assert display[title] == "Done · Untested on hardware"
+                assert display["In your browser"] == "Done"
+            else:
+                assert [k for k, v in display.items() if v == "You are here"] == [title]
             expected = [following] if following else []
             assert [k for k, v in display.items() if v == "Next"] == expected
             if here == "browser":

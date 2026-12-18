@@ -19,6 +19,18 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 ## Day 7 checks
 
+Owner follow-up, 19 December: built five UMS9117 ARM images for Nokia 110
+TA-1543, 106 TA-1553, 3210 TA-1618, 215 TA-1278 and HMD 2660 Flip TA-1711
+(main screen). Each image is 967,488 bytes. Code is 171,072 bytes on Nokia
+and 171,096 bytes on HMD; the heap cap remains 4 MiB. The ZIP includes a
+manifest and licences. No private maps or firmware. No tests run for this
+batch, by owner request. **In your hand: Done · Untested on hardware** means
+the builds are complete. No phone, participant, latency or recovery result.
+The earlier browser-only status below describes the first single-model build.
+
+The owner disabled automated testing and project workflows. GitHub Pages
+publishes the static files committed under `docs/` on `main`.
+
 Owner approved publishing the Bangla pages on GitHub Pages before native review.
 English remains the default. The switch links the corresponding pages worldwide.
 Verified the live links and canonical URLs on all five pairs. Both GitHub jobs

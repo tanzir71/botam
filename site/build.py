@@ -74,6 +74,8 @@ def bt_stops(status):
         today = status["labels"][state]
         if state == "later":
             today = stop.get("later", today)
+        if state in ("here", "done"):
+            today = stop.get("build_status", today)
         resolved.append(dict(stop, state=state, today=today))
     return resolved, current
 
@@ -371,7 +373,8 @@ class Page:
         for item in ways["items"]:
             photo = self.photo(item, item["name"] + ". " + item["works"])
             lines = self.details((label, item[key]) for key, label in ways["labels"].items())
-            items += f'<figure>{photo}<h3>{esc(item["name"])}</h3>{lines}</figure>'
+            link = self.link(item["link"]) if "link" in item else ""
+            items += f'<figure>{photo}<h3>{esc(item["name"])}</h3>{lines}{link}</figure>'
         return art, "", "".join([
             self.checker(),
             self.section("needs", self.table("needs"), True),
@@ -515,6 +518,10 @@ def index_site(site, pages):
 
 def bt_preview(site, pages, status, required, bn=None):
     folder = ROOT / "build/wasm"
+    # A fresh clone can refresh copy and styling using the published simulator.
+    cached = not required and not (folder / "phone.wasm").is_file()
+    if cached:
+        folder = ROOT / "docs/try"
     page = Page("try", pages, status, bn)
     data = page.data
     dev = data["development"]
@@ -531,13 +538,17 @@ def bt_preview(site, pages, status, required, bn=None):
         shutil.copyfile(SITE / "try" / f"keys.{suffix}", out / f"keys.{suffix}")
     shutil.copyfile(SITE / "try/maker.js", out / "maker.js")
     for name in ("bn.words", "bn-credit.txt"):
-        shutil.copyfile(ROOT / "build" / name, out / name)
+        shutil.copyfile((folder if cached else ROOT / "build") / name, out / name)
     shutil.copyfile(ART / "link-previews/try.png", OUT / "img/previews/try.png")
     notices = [ROOT / "NOTICE", ROOT / "LICENSE", ROOT / "build/deps/HarfBuzz-COPYING",
                ROOT / "build/deps/HarfBuzz-COPYING.unicode", ROOT / "build/stb-LICENSE",
                ROOT / "build/Anek-OFL.txt", ROOT / "design/icons/LICENSE", out / "bn-credit.txt"]
     notices.extend(sorted((ROOT / "build").glob("notosans*-OFL.txt")))
-    write(page.prefix+"try/licences.txt", "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
+    if cached:
+        shutil.copyfile(folder / "licences.txt", out / "licences.txt")
+    else:
+        write(page.prefix+"try/licences.txt",
+              "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
     bodies = read(ART / "phone-keys.json")
     phones = {}
     buttons = ""
@@ -646,6 +657,21 @@ def build(require_try=False, preview_bn=False):
     print("Built:", ", ".join(pages))
 
 
+def bt_publish_pages():
+    """Copy only generated site paths. Keep the project documentation in place."""
+    docs = ROOT / "docs"
+    for name in ("bn", "fonts", "hardware", "img", "port", "road", "share", "try"):
+        target = docs / name
+        if target.exists():
+            shutil.rmtree(target)
+        if (OUT / name).is_dir():
+            shutil.copytree(OUT / name, target)
+    for name in ("index.html", "404.html", "site.css", "site.js", "sitemap.xml", "robots.txt"):
+        shutil.copyfile(OUT / name, docs / name)
+    (docs / ".nojekyll").touch()
+    print("Pages: main /docs")
+
+
 class Preview(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         if not path.startswith("/botam/"):
@@ -660,11 +686,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serve", action="store_true")
     parser.add_argument("--require-try", action="store_true")
-    parser.add_argument("--preview-bn", action="store_true", help="Local Bangla review build")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview-bn", action="store_true", help="Local Bangla review build")
+    mode.add_argument("--pages", action="store_true", help="Refresh GitHub Pages in docs/")
     args = parser.parse_args()
     if args.preview_bn:
         OUT = ROOT / "build/review"
     build(args.require_try, args.preview_bn)
+    if args.pages:
+        bt_publish_pages()
     if args.serve:
         print("http://localhost:8000/botam/" + ("bn/" if args.preview_bn else ""), flush=True)
         ThreadingHTTPServer(("localhost", 8000), Preview).serve_forever()

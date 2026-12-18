@@ -11,12 +11,12 @@ Read `RESUME.md` for where things stand, then the file for today in `days/`. It 
 **Everything goes straight to `main`.** No branches, no pull requests of your own, no waiting for a review.
 
 1. Small commits, each one whole: `git commit -s -m "W03: hardware page"`. Use the owner's no-reply address, set in this repository only.
-2. Before each push: `python3 tools/check_handover.py`, `python3 tools/check_public.py`, and the tests for the part you touched. If one fails, do not push.
+2. Before each push run `python3 tools/check_public.py` for publication privacy. Keep private maps and dumps out of Git. Package public phone builds separately as GitHub release assets.
 3. `git pull --rebase`, then push. Never force. If someone else changed the same lines, keep theirs and fit yours around it.
-4. If Actions or the live site breaks, fix it before anything else, or `git revert` the commit.
+4. GitHub Pages serves `main` from `/docs`. Run `python3 site/build.py --pages` after site changes and commit the output. Keep repository workflows disabled. If the live site breaks, fix it first or revert the change.
 5. Anything unfinished is hidden behind its `open`, `ready` or `reviewed` flag in `data/site/`, so `main` can always be shown.
 
-**Light tests for now (D31).** A day's "Light checks" are enough. Do not add golden images, test matrices, coverage targets or long fuzz runs. **The safety tests marked "always" in `docs/10-tests.md` are never put off.**
+**Owner update, 19 December 2026:** build for real devices and defer test execution until the owner resumes it. Keep the tests, safety rules, compiler diagnostics, excluded-symbol checks and build budgets. Record skipped tests. Completed builds count as done with an explicit “untested on hardware” label until a person reports a device result.
 
 On Windows, use `py -3` where this says `python3`. Keep tools you download inside `build/`, which git ignores.
 
@@ -24,12 +24,12 @@ On Windows, use `py -3` where this says `python3`. Keep tools you download insid
 
 ### Ending a day
 
-1. Run the checks once more. Open the live site and read what changed against what is true.
+1. Record build results and any deferred tests. Confirm publication of site changes.
 2. `data/site/status.json`: `updated`, and `here` if a stop was really reached.
 3. `PROGRESS.md`: one entry, with what was done, what was tested, what failed, and what was left out.
 4. `RESUME.md`: rewrite it, under one page. A stranger should be able to continue from it alone.
 5. `docs/16-launch.md`: the posts name only what works today.
-6. Push, wait for green, tag `day-NN`, push the tag.
+6. Push, confirm the remote commit, tag `day-NN`, push the tag.
 7. Tell the owner in a few lines: the address, what is new, what he has to do. Then stop.
 
 ### If the owner says pause

@@ -134,7 +134,7 @@
  "ways": {
   "heading": "Three ways to try it first",
   "labels": {"works": "Planned", "missing": "Missing", "today": "Today"},
-  "line": "Try the browser demo now. The Nokia build still needs a device test.",
+  "line": "The browser demo is live. Five RAM builds are available for Nokia and HMD phones.",
   "items": [
    {
     "name": "In your browser",
@@ -145,12 +145,13 @@
     "today": "Live in your browser"
    },
    {
-    "name": "Nokia 110 4G (TA-1543)",
+    "name": "Nokia and HMD phones",
     "photo": "fit-nokia.jpg",
     "screen": "s128-messages",
     "works": "A temporary test of the screen, backlight and keys",
     "missing": "Calls, sound and sleep",
-    "today": "ARM build ready. Untested on hardware."
+    "today": "Five ARM builds. Untested on hardware.",
+    "link": ["Get the device builds", "https://github.com/tanzir71/botam/releases/tag/handheld-01"]
    },
    {
     "name": "On a board",

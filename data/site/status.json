@@ -1,7 +1,7 @@
 {
  "note": "The one place that says how far Botam is. The Road page, the Overview page and the goals all read it. Change it only when PROGRESS.md has the proof.",
  "updated": "2026-12-19",
- "here": "browser",
+ "here": "hand",
  "labels": {
   "done": "Done",
   "here": "You are here",
@@ -36,8 +36,9 @@
    "id": "hand",
    "short": "In your hand",
    "name": "In your hand",
-   "proves": "People can read it and type on it, on a real Nokia",
-   "who": "Us, or anyone with one",
+   "proves": "RAM builds for four Nokia models and the HMD 2660 Flip",
+   "who": "Us",
+   "build_status": "Done · Untested on hardware",
     "later": "After the browser"
   },
   {
