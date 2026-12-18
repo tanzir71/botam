@@ -269,7 +269,13 @@ for name, data in site.items():
         if k in ("photo", "photo_phone"):
             check((photos / v.replace(".jpg", ".webp")).exists(), f"data/site/{name}.json: no photo {v}")
         if v.startswith("repo:") and k not in site["site"]["links"] and v != "repo:PATH":
-            check((ROOT / v[5:]).exists(), f"data/site/{name}.json: {v} is not in the repository")
+            path, _, fragment = v[5:].partition("#")
+            source = ROOT / path
+            check(source.exists(), f"data/site/{name}.json: {v} is not in the repository")
+            if fragment and source.is_file():
+                headings = re.findall(r"^#+ (.+)$", source.read_text(encoding="utf-8"), re.M)
+                anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                check(fragment in anchors, f"data/site/{name}.json: no such heading: {v}")
         if v.startswith("issue:") and v not in ("issue:choose", "issue:NAME"):
             check((ROOT / f".github/ISSUE_TEMPLATE/{v[6:]}.yml").exists(), f"data/site/{name}.json: no form {v}")
         if v.startswith("#") and re.fullmatch(r"#[a-z-]+", v):

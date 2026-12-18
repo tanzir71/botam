@@ -256,3 +256,51 @@ li { border-bottom: 1px solid var(--line-hair); padding: 11px 0 }
     .port #yours .row { overflow-x: auto; margin-inline: 0; padding: 0 }
     .port #yours img { max-width: none }
 }
+.road .lead { padding-bottom: 48px }
+.track { margin: 90px 0 25px; display: flex; line-height: 20px }
+.track div { flex: 1; position: relative; padding-bottom: 14px; border-bottom: 1px solid #fff6 }
+.track .done { border-color: currentColor }
+.track div:last-child { flex: none }
+.track .here { font-weight: 500 }
+.track .here::before, .day [aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-mark);
+    bottom: -5px;
+    left: 0;
+}
+thead th { font-weight: 400; color: var(--text-secondary); padding-top: 0; padding-bottom: 10px }
+td, tbody th { padding-block: 13px }
+#stops thead th:nth-child(2) { width: 38% }
+#stops td:last-child { color: var(--text-primary) }
+#duties thead th:nth-child(2) { width: 55% }
+#help .row { grid-template-columns: repeat(4, 1fr); gap: 20px }
+#help .three { margin-top: 36px }
+.three p { margin: 4px 0 10px }
+#goals .wrap { display: grid; grid-template-columns: 48% 1fr; column-gap: 7%; align-content: start }
+#goals .content { display: contents }
+#goals img { grid-area: 1 / 1 / 5 / 2; width: 100%; aspect-ratio: 54/34; object-fit: cover }
+#goals ul { margin-top: 24px }
+#goals span { float: right; margin-left: 12px }
+@media (max-width: 719px) {
+    .road .lead { padding-bottom: 40px }
+    .track { display: block; margin: 20px 0 0 4px; font-size: 14px }
+    .track div {
+        padding: 0 0 10px 20px;
+        border: none;
+        border-left: 1px solid #fff6;
+        top: 10px;
+        line-height: 20px;
+        text-indent: 0;
+    }
+    .track div:last-child { padding-bottom: 0; border-color: transparent }
+    .track .here::before { top: 5px; left: -5px }
+    td, tbody th { padding: 0 }
+    td span.mobile { display: inline }
+    #help .row img { max-width: 260px; flex-basis: 260px }
+    #goals .wrap { display: block }
+    #goals img { margin-top: 28px }
+}

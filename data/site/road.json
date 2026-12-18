@@ -23,6 +23,8 @@
   "from": "status.json"
  },
  "help": {
+  "copied": "Link copied",
+  "copy_manual": "Copy this address",
   "heading": "First, makers have to see it",
   "line": "A phone needs a maker, and none has asked for this yet. That part does not need code.",
   "pictures": [
@@ -59,12 +61,14 @@
   ]
  },
  "goals": {
+  "count": "{count} of {of}",
   "heading": "What would move it forward",
   "line": "Three things we cannot make by ourselves.",
   "photo": "road-boats.jpg",
   "from": "status.json"
  },
  "questions": {
+  "join": "If not,",
   "heading": "Four questions that decide it",
   "line": "Any of these can change the plan, and we will say so here if it does.",
   "columns": [
@@ -108,16 +112,16 @@
     "where": "Everywhere",
     "asked": "An identity code from the GSMA for each model. Every IMEI number is built from it.",
     "source": [
-     "GSMA",
-     "https://www.gsma.com/services/device/tac-allocation"
+      "GSMA references",
+      "repo:docs/15-road-to-production.md#what-only-a-maker-can-do"
     ]
    },
    {
     "where": "Every network",
     "asked": "Calls over 4G that work on that operator’s network",
     "source": [
-     "GSMA",
-     "https://www.gsma.com/services/interoperability-testing"
+      "GSMA reference",
+      "repo:docs/15-road-to-production.md#what-only-a-maker-can-do"
     ]
    },
    {
@@ -132,16 +136,16 @@
     "where": "India",
     "asked": "BIS registration for each model, a radio approval from WPC, and disaster alerts on button phones too",
     "source": [
-     "DoT, IndiaFilings",
-     "https://eservices.dot.gov.in/equipment-type-approval-eta"
+      "DoT and IndiaFilings references",
+      "repo:docs/15-road-to-production.md#what-only-a-maker-can-do"
     ]
    },
    {
     "where": "Pakistan",
     "asked": "PTA type approval, with one complete sample and the GSMA code",
     "source": [
-     "PTA",
-     "https://www.pta.gov.pk/index.php/en/type-approval-general-info"
+      "PTA reference",
+      "repo:docs/15-road-to-production.md#what-only-a-maker-can-do"
     ]
    }
   ]

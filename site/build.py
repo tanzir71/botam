@@ -58,6 +58,7 @@ class Page:
         self.meta = self.site["pages"][key]
         self.data = read(DATA / f"{key}.json")
         self.status = read(DATA / "status.json")
+        self.here = next(s for s in self.status["stops"] if s["state"] == "here")
         self.base = "../" if self.meta["to"] else ""
 
     def url(self, to):
@@ -65,7 +66,7 @@ class Page:
             path = to[5:]
             if not path:
                 return self.site["repo"]
-            kind = "tree" if (ROOT / path).is_dir() else "blob"
+            kind = "tree" if (ROOT / path.split("#")[0]).is_dir() else "blob"
             return f'{self.site["repo"]}/{kind}/main/{path}'
         if to.startswith("issue:"):
             name = to[6:]
@@ -218,8 +219,6 @@ class Page:
             groups += f'<fieldset><legend>{esc(q["label"])}</legend>{choices}</fieldset>'
         for rule in fit["rules"]:
             label, to = rule["action"]
-            if to == "port/" and "port" not in self.pages:
-                to = "repo:docs/12-maker-guide.md"
             rule["action"] = [label, self.url(to)]
         pictures = "".join(self.image("screens/" + name + ".png", size)
                            for size, name in fit["picture"].items())
@@ -277,6 +276,51 @@ class Page:
             self.section("stuck", raised=True),
         ])
 
+    def road(self):
+        stops = self.status["stops"]
+        track = ""
+        rows = []
+        for stop in stops:
+            active = ' aria-current="step"' if stop == self.here else ""
+            track += f'<div class="{stop["state"]}"{active}>{esc(stop["short"])}</div>'
+            rows.append([stop[k] for k in ("name", "proves", "who", "today")])
+        art = f'<div class="track">{track}</div>'
+        help_block = self.data["help"]
+        pictures = "".join(
+            f'<img width="1200" height="1200" loading="lazy" alt="{esc(name)}" '
+            f'src="{self.base}share/{name}.png">' for name in help_block["pictures"])
+        help_html = self.row(pictures, help_block["heading"])
+        tips = ""
+        for item in help_block["items"]:
+            label, to = item["link"]
+            if to.startswith("copy:"):
+                attrs = (f' data-copied="{esc(help_block["copied"])}"'
+                         f' data-manual="{esc(help_block["copy_manual"])}"')
+                link = self.link((label, to[5:]), attrs)
+            else:
+                link = self.link(item["link"])
+            tips += f'<div><h3>{esc(item["name"])}</h3><p>{esc(item["text"])}</p>{link}</div>'
+        goals = self.data["goals"]
+        items = ""
+        for goal in self.status["goals"]:
+            count = goals["count"].format(**goal)
+            items += (f'<li><span>{esc(count)}</span><h3>{esc(goal["name"])}</h3>'
+                      f'<p>{esc(goal["why"])}</p></li>')
+        photo = Path(goals["photo"]).stem
+        pic = f'<img src="{self.base}img/photos/{photo}.webp" loading="lazy" alt="">'
+        duties = [[r["where"], r["asked"], r["source"]] for r in self.data["duties"]["rows"]]
+        follow = self.data["follow"]
+        if self.status["paused"]:
+            follow["line"] = self.status["paused_line"]
+        return art, "", "".join([
+            self.section("stops", self.table("stops", rows)),
+            self.section("help", help_html + f'<div class="three">{tips}</div>', True),
+            self.section("goals", pic + f"<ul>{items}</ul>"),
+            self.section("questions", self.table("questions"), True),
+            self.section("duties", self.table("duties", duties)),
+            self.section("follow", raised=True),
+        ])
+
     def render(self):
         art, extra, body = getattr(self, self.key)()
         preload = "".join(
@@ -302,7 +346,8 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
-    pages = ["overview", "hardware", "port"]
+    shutil.copytree(ART / "share", OUT / "share")
+    pages = ["overview", "hardware", "port", "road"]
     for key in pages:
         page = Page(key, pages)
         write(page.meta["to"] + "index.html", page.render())

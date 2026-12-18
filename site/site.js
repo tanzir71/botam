@@ -68,10 +68,22 @@ function bt_check(form) {
     restore();
 }
 
+async function bt_copy(event) {
+    event.preventDefault();
+    const link = event.currentTarget;
+    try {
+        await navigator.clipboard.writeText(link.href);
+        link.textContent = link.dataset.copied;
+    } catch {
+        window.prompt(link.dataset.manual, link.href);
+    }
+}
+
 if (typeof document === "undefined") {
     module.exports = bt_rule;
 } else {
     bt_menu();
+    document.querySelectorAll("[data-copied]").forEach(link => { link.onclick = bt_copy; });
     const form = document.querySelector("[data-fit]");
     if (form) bt_check(form);
 }
