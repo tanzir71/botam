@@ -178,6 +178,8 @@ uint16_t *bt_sim_pixels(bt_sim *sim) { return sim->screen; }
 int bt_sim_scam(bt_sim *s) {
     if (s->call && s->call != BT_CALL_ENDED) return -1;
     if (s->core->messages.blocked) return -2;
+    s->core->money = (bt_money){0};
+    memset(s->core->keys.held, 0, sizeof(s->core->keys.held));
     bt_msg_scam(s->core);
     return 0;
 }

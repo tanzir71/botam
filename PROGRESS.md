@@ -4,7 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
-| 2026-12-18 | Day 4 · T011 | Messages, reading marks, key hints, English drafts and a sample scam warning in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | | In memory only. No sending or audio. Untested on hardware. |
+| 2026-12-18 | Day 4 · T011, T012 | Messages, reading marks, key hints, English drafts, a sample scam warning and pretend bKash in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | | In memory only. No sending, real payments or audio. Untested on hardware. |
 | 2026-12-18 | Day 3 · T007, T008, T010, T064 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay, About and simulated calls. Five maker contacts and unsent drafts. | ARM unmeasured | 319 KiB native call scenario | [Day 3 checks](#day-3-checks). Untested on hardware. |
 | 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |
 | 2026-12-18 | Day 1 · W01–W08 | [Website live](https://tanzir71.github.io/botam/) on GitHub Pages from public `main`. Overview has a day line and 16 design chapters. Hardware checks four answers locally. Port it shows real template results. Road reads the project status. Four share downloads, previews, sitemap and 404 included. | | | [Checks, screenshots and limitations](#day-1-checks). Untested on hardware. No posts. |

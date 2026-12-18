@@ -5,7 +5,7 @@
   "heading": "Start at Home",
   "steps": [
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
-   "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact or 9 for About.",
+   "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact, 5 for Money or 9 for About.",
    "In Messages, press the left softkey, then 1 to write to Amma. Try 4 twice for h, pause, then press 4 three times for i. Use * for symbols.",
    "Press the red key to end a call. Press it again to return Home."
   ],
@@ -21,7 +21,7 @@
  },
  "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
  "title": "Press the keys",
- "intro": "Try a call on a pretend network. Choose from five screen sizes and add your own colours and name. Your choices stay in this tab.",
+ "intro": "Try a call, a message or a pretend bKash transfer. Use made-up numbers only. Never enter a real PIN. Choose from five screen sizes and try your own colours and name.",
  "events": {
   "heading": "Make something happen",
   "busy": "End this call first.",
@@ -195,9 +195,9 @@
    },
    {
     "press": "Centre, 5, then 1",
-    "happens": "A money form that stops at a check before it sends",
-    "why": "One wrong digit costs real money",
-    "ready": false
+    "happens": "Change the sample amount. Press the centre key to check the full number and amount before the pretend PIN screen.",
+    "why": "Nothing moves. Use made-up digits only.",
+    "ready": true
    },
    {
     "press": "a m i, in a new message",

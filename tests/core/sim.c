@@ -99,6 +99,65 @@ static int bt_check_messages(bt_sim *s) {
     return 0;
 }
 
+static bool bt_contains(const void *data, size_t len, const char *needle) {
+    size_t n = strlen(needle);
+    const unsigned char *bytes = data;
+    for (size_t i = 0; i+n <= len; ++i)
+        if (bytes[i] == (unsigned char)*needle && !memcmp(bytes+i, needle, n)) return true;
+    return false;
+}
+
+static void bt_log_probe(void *ctx, int level, const char *msg) {
+    (void)level;
+    (void)msg;
+    ((bt_sim *)ctx)->alarm_id = UINT32_MAX;
+}
+
+static int bt_check_money(bt_sim *s) {
+    bt_core *c = s->core;
+    bt_stack *stack = &c->stack;
+    const char *probe = "93726184"; /* Synthetic marker, never printed. */
+    s->port.sys.log = bt_log_probe;
+    s->alarm_id = 0;
+    bt_press(s, BT_KEY_END);
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_5);
+    bt_press(s, BT_KEY_1);
+    bt_press(s, BT_KEY_0);
+    bt_press(s, BT_KEY_CENTRE);
+    if (!c->money.invalid || bt_top(stack)->screen != BT_FORM) return 1;
+    bt_press(s, BT_KEY_7);
+    bt_press(s, BT_KEY_CENTRE);
+    if (bt_top(stack)->screen != BT_CONFIRM || c->money.confirmed) return 1;
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    if (bt_top(stack)->screen != BT_FORM) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_CENTRE);
+    if (bt_top(stack)->screen != BT_PIN || !c->money.confirmed) return 1;
+    for (int i = 0; probe[i]; ++i) {
+        bt_press(s, (bt_key)probe[i]);
+        if (c->money.dots != i+1 || c->count || strcmp(bt_sim_title(s), "PIN field, not read"))
+            return 1;
+    }
+    if (bt_sim_ring(s, 0)) return 1;
+    bt_sim_step(s, s->clock, 0, 0);
+    bt_press(s, BT_KEY_END);
+    if (bt_top(stack)->screen != BT_PIN || c->money.dots != 8) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (bt_top(stack)->screen != BT_FINISHED || c->money.dots || c->money.confirmed) return 1;
+    if (bt_contains(c, bt_core_size(), probe) || bt_contains(s, sizeof(*s), probe) ||
+        bt_contains(s->heap, s->port.device.core_heap_bytes, probe) ||
+        bt_contains(s->screen, c->ui.l.w*c->ui.l.h*2, probe) || s->alarm_id == UINT32_MAX)
+        return 1;
+    for (int i = 0; i < 8; ++i) if (s->files[i].len || s->keys[i].len) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_3);
+    bt_press(s, BT_KEY_CENTRE);
+    if (bt_top(stack)->screen != BT_CHANGED || c->money.confirmed) return 1;
+    puts("confirm, PIN dots, call interruption, changed menu, memory/storage/log scan: OK");
+    return 0;
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -131,6 +190,7 @@ int main(void) {
         bt_sim_step(s, s->clock + 300, 0, 0);
         if (s->core->painted.screen != BT_HOME || bt_check_calls(s)) return 1;
         if (bt_check_messages(s)) return 1;
+        if (bt_check_money(s)) return 1;
         bt_sim_close(s);
     }
     return 0;
