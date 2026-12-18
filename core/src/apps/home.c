@@ -1,0 +1,134 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include "home.h"
+#include "icons.h"
+#include "words.h"
+
+static const char *const bt_apps[] = {
+    BT_STR_MENU_CALLS, BT_STR_MENU_MESSAGES, BT_STR_MENU_CONTACTS,
+    BT_STR_MENU_WEB, BT_STR_MENU_MONEY, BT_STR_MENU_MUSIC,
+    BT_STR_MENU_CLOCK, BT_STR_MENU_TOOLS, BT_STR_MENU_SETTINGS
+};
+
+static bt_icon bt_symbol(int index, int size) {
+#define BT_ICONS(s) {bt_icon_phone_##s, bt_icon_chat_text_##s, bt_icon_address_book_##s, \
+                     bt_icon_globe_##s, bt_icon_wallet_##s, bt_icon_radio_##s, \
+                     bt_icon_clock_##s, bt_icon_toolbox_##s, bt_icon_gear_six_##s}
+    static const uint8_t *const masks[][9] = {
+        BT_ICONS(14), BT_ICONS(20), BT_ICONS(24), BT_ICONS(30)
+    };
+    int row = size == 14 ? 0 : size == 20 ? 1 : size == 24 ? 2 : 3;
+    return (bt_icon){masks[row][index], size};
+}
+
+const char *bt_screen_name(bt_core *core) {
+    bt_view v = *bt_top(&core->stack);
+    switch (v.screen) {
+    case BT_HOME: return BT_STR_DEMO_HOME;
+    case BT_LIGHT_STATE: return core->torch ? BT_STR_DEMO_LIGHT : BT_STR_DEMO_DARK;
+    default: return bt_apps[v.focus];
+    }
+}
+
+static void bt_home(bt_ui *ui) {
+    const bt_layout *l = &ui->l;
+    const char *labels[] = {
+        l->small ? BT_STR_HOME_CALLED : BT_STR_HOME_MISSED, BT_STR_HOME_NEW_MESSAGES,
+        bt_row_label(ui, BT_STR_DEMO_WARNING, BT_STR_DEMO_WARNING_SHORT),
+        BT_STR_HOME_ALARM_TOMORROW
+    };
+    const char *times[] = {BT_STR_DEMO_WHEN, NULL, NULL, BT_STR_DEMO_SUNSET};
+    static const uint8_t *const icons[] = {
+        bt_icon_phone_x_22, bt_icon_chat_text_22, bt_icon_cloud_lightning_22, bt_icon_alarm_22
+    };
+    bt_status(ui, true, BT_STR_DEMO_NETWORK, NULL);
+    bt_clock(ui, BT_STR_DEMO_CLOCK, l->small ? BT_STR_DEMO_DATE_SHORT : BT_STR_DEMO_DATE,
+             BT_STR_DEMO_SUNRISE, BT_STR_DEMO_SUNSET);
+    for (int i = 0; i < l->home_rows; ++i) {
+        bt_row(ui, l->status + l->home_clock + i * l->home_row, labels[i], times[i],
+               (bt_icon){icons[i], l->icon}, i < 2, false);
+    }
+    bt_softkeys(ui, BT_STR_KEY_TORCH, BT_STR_KEY_MENU,
+                l->small ? BT_STR_KEY_NAMES : BT_STR_KEY_CONTACTS);
+}
+
+static void bt_menu(bt_ui *ui, int focus) {
+    const bt_layout *l = &ui->l;
+    const char *title = l->small ? (l->tile_label ? BT_STR_KEY_MENU : bt_apps[focus])
+                                  : BT_STR_DEMO_CARRIER;
+    bt_status(ui, false, title, BT_STR_DEMO_CLOCK);
+    for (int i = 0; i < 9; ++i) {
+        bt_tile(ui, i, i == focus, bt_symbol(i, l->tile_icon), bt_apps[i]);
+    }
+    bt_softkeys(ui, l->small ? BT_STR_KEY_MORE : BT_STR_KEY_OPTIONS,
+                BT_STR_KEY_OPEN, BT_STR_KEY_BACK);
+}
+
+void bt_render(bt_core *core) {
+    bt_ui *ui = &core->ui;
+    bt_view v = *bt_top(&core->stack);
+    bt_view old = core->painted;
+    core->painted = v;
+    if (v.screen == BT_MENU && old.screen == BT_MENU) {
+        if (old.focus == v.focus) return;
+        if (ui->l.small && !ui->l.tile_label) {
+            bt_status(ui, false, bt_apps[v.focus], BT_STR_DEMO_CLOCK);
+        }
+        bt_tile(ui, old.focus, false, bt_symbol(old.focus, ui->l.tile_icon), bt_apps[old.focus]);
+        bt_tile(ui, v.focus, true, bt_symbol(v.focus, ui->l.tile_icon), bt_apps[v.focus]);
+        return;
+    }
+    bt_clear_screen(ui);
+    switch (v.screen) {
+    case BT_HOME: bt_home(ui); break;
+    case BT_MENU: bt_menu(ui, v.focus); break;
+    case BT_OPTIONS:
+        bt_menu(ui, v.focus);
+        bt_options(ui, bt_apps, 9, v.focus);
+        bt_softkeys(ui, NULL, BT_STR_KEY_OPEN, BT_STR_KEY_BACK);
+        break;
+    default:
+        bt_status(ui, false, BT_STR_DEMO_CARRIER, BT_STR_DEMO_CLOCK);
+        bt_message(ui, bt_screen_name(core), BT_STR_DEMO_LIMIT);
+        bt_softkeys(ui, NULL, NULL, BT_STR_KEY_BACK);
+        break;
+    }
+}
+
+void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
+    (void)ms;
+    bt_core *core = ctx;
+    bt_stack *s = &core->stack;
+    bt_view *v = bt_top(s);
+    const bt_port *p = core->port;
+    if (v->screen == BT_HOME && ((key == BT_KEY_SOFT_LEFT && action == BT_PRESS) ||
+        (key == BT_KEY_0 && action == BT_HOLD))) {
+        if (!(p->device.caps & BT_CAP_TORCH) || !p->misc.torch ||
+            p->misc.torch(p->ctx, !core->torch) != BT_OK) return;
+        core->torch = !core->torch;
+        bt_push(s, BT_LIGHT_STATE, 0);
+    } else if (action != BT_PRESS && action != BT_REPEAT) return;
+    else if (key == BT_KEY_END) s->depth = 0;
+    else if (v->screen == BT_HOME) {
+        if (key == BT_KEY_CENTRE) bt_push(s, BT_MENU, BT_MAIN_MENU_DEFAULT_KEY - 1);
+        else if (key == BT_KEY_SOFT_RIGHT) bt_push(s, BT_PREVIEW, 2);
+        else if (key == BT_KEY_CALL) bt_push(s, BT_PREVIEW, 0);
+        else return;
+    } else if (key == BT_KEY_SOFT_RIGHT) bt_pop(s);
+    else if (v->screen == BT_MENU || v->screen == BT_OPTIONS) {
+        if (key == BT_KEY_CENTRE) bt_push(s, BT_PREVIEW, v->focus);
+        else if (key >= BT_KEY_1 && key <= BT_KEY_9) {
+            v->focus = key - BT_KEY_1;
+            bt_push(s, BT_PREVIEW, v->focus);
+        } else if (key == BT_KEY_SOFT_LEFT && v->screen == BT_MENU) {
+            bt_push(s, BT_OPTIONS, v->focus);
+        } else {
+            int step = v->screen == BT_MENU ? 3 : 1;
+            int delta = key == BT_KEY_UP ? -step : key == BT_KEY_DOWN ? step :
+                        key == BT_KEY_LEFT ? -1 : key == BT_KEY_RIGHT ? 1 : 0;
+            if (!delta) return;
+            if (action == BT_REPEAT && (v->focus + delta < 0 || v->focus + delta > 8)) return;
+            v->focus = bt_move(v->focus, delta, 9);
+        }
+    } else return;
+    core->redraw = true;
+}

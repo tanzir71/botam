@@ -49,6 +49,14 @@ def bt_tokens():
     lines.append("};")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tokens.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    source = ROOT / "data/strings/en.json"
+    words = json.loads(source.read_text(encoding="utf-8"))["strings"]
+    lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
+    for key, word in words.items():
+        if key.startswith(("key.", "home.", "menu.", "demo.")):
+            text = word.format(name=words["demo.caller"], n=2)
+            define("str_" + key, json.dumps(text, ensure_ascii=False))
+    (OUT / "words.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include "apps/home.h"
+#include <string.h>
+
+size_t bt_core_size(void) { return sizeof(bt_core); }
+
+int bt_core_init(bt_core *core, const bt_port *port, void *heap, size_t len) {
+    if (!core || !port || port->abi != BT_PORT_ABI || port->struct_size < sizeof(*port) ||
+        !port->display.flush || !port->sys.now_ms) return BT_E_INVALID;
+    *core = (bt_core){.port = port, .redraw = true};
+    int w = port->device.width, h = port->device.height;
+    if (!bt_layout_init(&core->ui.l, w, h)) return BT_E_INVALID;
+    if (len > port->device.core_heap_bytes) len = port->device.core_heap_bytes;
+    if (len > (4u << 20)) len = 4u << 20;
+    if (!bt_arena_init(&core->arena, heap, len)) return BT_E_NOMEM;
+    bt_canvas *c = &core->ui.canvas;
+    c->w = w;
+    c->h = h;
+    c->pixels = bt_zero(&core->arena, w * h, sizeof(*c->pixels));
+    if (!c->pixels) return BT_E_NOMEM;
+    c->text = bt_text_init(&core->arena);
+    if (!c->text) {
+        bt_free(c->pixels);
+        c->pixels = NULL;
+        return BT_E_NOMEM;
+    }
+    bt_palette(&core->ui, NULL, false);
+    core->keys = (bt_keys){.emit = bt_handle, .ctx = core};
+    return BT_OK;
+}
+
+static void bt_drain(bt_core *core) {
+    unsigned n = core->count;
+    for (unsigned i = 0; i < n; ++i) {
+        const bt_event *e = &core->queue[i];
+        bt_input(&core->keys, e->at_ms, e->u.key.key, e->u.key.action);
+    }
+    core->count -= n;
+    memmove(core->queue, core->queue + n, core->count * sizeof(bt_event));
+}
+
+void bt_core_post(bt_core *core, const bt_event *ev) {
+    /* The Home/Menu preview consumes key events only. No borrowed strings. */
+    if (!ev || ev->type != BT_EV_KEY) return;
+    if (core->count == sizeof(core->queue) / sizeof(*core->queue)) bt_drain(core);
+    core->queue[core->count++] = *ev;
+}
+
+uint32_t bt_core_step(bt_core *core) {
+    const bt_port *p = core->port;
+    bt_drain(core);
+    uint32_t next = bt_tick(&core->keys, p->sys.now_ms(p->ctx));
+    if (core->redraw) {
+        core->redraw = false;
+        bt_render(core);
+    }
+    if (bt_flush(&core->ui.canvas, p) != BT_OK) return 0;
+    return next;
+}
+
+void bt_core_shutdown(bt_core *core) {
+    bt_text_end(core->ui.canvas.text);
+    bt_free(core->ui.canvas.pixels);
+    memset(core, 0, sizeof(*core));
+}

@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#pragma once
+#include "botam/port.h"
+
+typedef struct {
+    char name[64];
+    uint8_t data[1024];
+    size_t len;
+} bt_record;
+
+typedef struct {
+    bt_port port;
+    bt_core *core;
+    void *heap;
+    uint16_t *screen;
+    uint64_t clock;
+    unsigned pixels;
+    int64_t alarm;
+    uint32_t alarm_id;
+    bt_record files[8], keys[8];
+    bt_call_state call;
+    int mute, torch;
+    bt_route route;
+} bt_sim;
+
+void bt_storage(bt_port *port);
+int bt_sim_key(const char *name);
+bt_sim *bt_sim_open(int w, int h);
+void bt_sim_close(bt_sim *sim);
+uint32_t bt_sim_step(bt_sim *sim, unsigned ms, int key, int up);
+uint16_t *bt_sim_pixels(bt_sim *sim);
+const char *bt_sim_title(bt_sim *sim);

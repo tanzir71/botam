@@ -10,6 +10,48 @@ void bt_palette(bt_ui *ui, const bt_theme *theme, bool night) {
     ui->sky = bt_rgb(night ? BT_SKY_NIGHT : BT_SKY_MORNING);
 }
 
+void bt_clear_screen(bt_ui *ui) {
+    bt_rect(&ui->canvas, 0, 0, ui->l.w, ui->l.h, ui->color[BT_BG_SCREEN]);
+}
+
+void bt_message(bt_ui *ui, const char *title, const char *detail) {
+    const bt_layout *l = &ui->l;
+    int mid = l->status + l->body / 2;
+    bt_label(ui, 0, mid - l->home_row, l->w, l->home_row, l->heading, title,
+             BT_MIDDLE, BT_TEXT_PRIMARY);
+    bt_label(ui, 0, mid, l->w, l->home_row, l->sub, detail, BT_MIDDLE, BT_TEXT_SECONDARY);
+}
+
+void bt_clock(bt_ui *ui, const char *time, const char *date, const char *rise, const char *set) {
+    const bt_layout *l = &ui->l;
+    bt_canvas *c = &ui->canvas;
+    int w = l->w, top = l->status, height = l->home_clock;
+    int middle = top + height / 2;
+    bt_rect(c, 0, top, w, height, ui->sky);
+    bool line = !l->small && height >= l->clock.px + l->status * 2;
+    int clock_y = middle - (line ? l->status - 1 : l->meta.px - 3);
+    bt_label(ui, 0, clock_y - l->clock.px / 2, w, l->clock.px, l->clock, time,
+             BT_MIDDLE, BT_TEXT_ON_STAGE);
+    int date_y = clock_y + l->clock.px / 2 + l->gap;
+    bt_label(ui, 0, date_y - l->status / 2, w, l->status, l->small ? l->meta : l->sub,
+             date, BT_MIDDLE, BT_TEXT_ON_STAGE);
+    /* The fixed preview time is 247 of 640 daylight minutes after sunrise. */
+    int y = top + height - (line ? l->status - 3 : 1);
+    int x = line ? w * 29 / 100 : 0;
+    int span = w - 2 * x, sun = x + span * 247 / 640;
+    if (!line) {
+        bt_rect(c, 0, y - 1, sun, 2, ui->color[BT_ACCENT_MARK]);
+        return;
+    }
+    bt_label(ui, 0, y - l->status / 2, x - l->gap, l->status, l->bar, rise,
+             BT_RIGHT, BT_TEXT_ON_STAGE);
+    bt_label(ui, w - x + l->gap, y - l->status / 2, x - l->gap, l->status, l->bar, set,
+             BT_LEFT, BT_TEXT_ON_STAGE);
+    bt_rect(c, x, y - 1, span, 2, ui->color[BT_TEXT_ON_FOCUS_SOFT]);
+    bt_rect(c, x, y - 1, sun - x, 2, ui->color[BT_TEXT_ON_STAGE]);
+    bt_circle(c, sun - l->dot / 2, y - l->dot / 2, l->dot, ui->color[BT_ACCENT_MARK]);
+}
+
 void bt_label(bt_ui *ui, int x, int y, int w, int h, bt_style style, const char *s,
               bt_align align, int color) {
     if (!s || !s[0] || w <= 0) return;
@@ -25,13 +67,14 @@ void bt_label(bt_ui *ui, int x, int y, int w, int h, bt_style style, const char 
 void bt_status(bt_ui *ui, bool home, const char *title, const char *time) {
     const bt_layout *l = &ui->l;
     int h = l->status, w = l->w, size = l->small ? 12 : 16;
+    int signal = l->small ? 12 : 14;
     int ink = home ? BT_TEXT_ON_STAGE : BT_TEXT_PRIMARY;
     uint16_t color = ui->color[ink];
     bt_canvas *c = &ui->canvas;
     bt_rect(c, 0, 0, w, h, home ? ui->sky : ui->color[BT_BG_SCREEN]);
     int pad = l->edge / 2;
-    bt_mask(c, pad, (h - size) / 2, size, size,
-            l->small ? bt_icon_cell_signal_full_12 : bt_icon_cell_signal_full_16, color);
+    bt_mask(c, pad + 1, (h - signal) / 2, signal, signal,
+            l->small ? bt_icon_cell_signal_full_12 : bt_icon_cell_signal_full_14, color);
     bt_mask(c, w - pad - size, (h - size) / 2, size, size,
             l->small ? bt_icon_battery_high_12 : bt_icon_battery_high_16, color);
     int x = pad + size + l->gap / 2;
@@ -79,14 +122,20 @@ void bt_tile(bt_ui *ui, int index, bool focus, bt_icon icon, const char *label) 
     int dh = l->small ? l->status : l->sub.px + l->gap;
     bt_label(ui, dx, y, w, dh, l->small ? l->meta : l->sub, key, BT_LEFT, digit);
     if (focus) bt_rect(c, dx, y + dh - 3, l->gap, 2, ui->color[digit]);
-    int center = y + (l->tile_label ? h * 5 / 12 : h / 2 + 1);
+    int center = y + (l->tile_label ? h * 5 / 12 + 1 : h / 2 + 1);
     bt_mask(c, x + (w - icon.size) / 2, center - icon.size / 2, icon.size, icon.size,
             icon.mask, ui->color[ink]);
     if (l->tile_label) {
         bt_style style = l->sub;
         if (bt_width(c->text, style, label) > w) style = l->meta;
-        bt_label(ui, x, y + h / 2, w, h / 2, style, label, BT_MIDDLE, ink);
+        bt_label(ui, x, y + h / 2 - 1, w, h / 2, style, label, BT_MIDDLE, ink);
     }
+}
+
+const char *bt_row_label(bt_ui *ui, const char *label, const char *brief) {
+    const bt_layout *l = &ui->l;
+    int space = l->w - 2 * l->edge - (l->icon ? l->icon + l->gap : 0);
+    return bt_width(ui->canvas.text, l->row, label) <= space ? label : brief;
 }
 
 /* Preserve the complete primary value. Reserve space for the time only
@@ -143,8 +192,11 @@ void bt_notice(bt_ui *ui, int y, const char *text) {
 void bt_options(bt_ui *ui, const char *const *items, int count, int focus) {
     const bt_layout *l = &ui->l;
     int visible = l->body / l->home_row;
+    if (visible > 5) visible = 5;
     if (visible > count) visible = count;
     int first = focus < visible ? 0 : focus - visible + 1;
+    bt_rect(&ui->canvas, 0, l->h - l->softkey - visible * l->home_row - 2,
+            l->w, 2, ui->color[BT_LINE_HAIR]);
     for (int i = 0; i < visible; ++i) {
         int y = l->h - l->softkey - (visible - i) * l->home_row;
         bt_row(ui, y, items[first + i], NULL, (bt_icon){0}, false, first + i == focus);

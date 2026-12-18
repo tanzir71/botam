@@ -67,8 +67,18 @@ static bool bt_shape(bt_text *t, bt_style style, const char *s) {
         style.px > 128 || strlen(s) > 4096) return false;
     hb_buffer_t *b = t->buffer;
     hb_buffer_reset(b);
+    /* The process default language outlives a simulator arena. Always supply
+     * the language of this run, including the mixed Latin/Bangla date. */
+    bool bn = false;
+    for (const unsigned char *p = (const unsigned char *)s; *p; ++p) {
+        if (*p == 0xe0 && (p[1] == 0xa6 || p[1] == 0xa7)) bn = true;
+    }
+    hb_language_t language = hb_language_from_string(bn ? "bn" : "en", 2);
+    if (!language) return false;
+    hb_buffer_set_language(b, language);
+    hb_buffer_set_script(b, bn ? HB_SCRIPT_BENGALI : HB_SCRIPT_LATIN);
+    hb_buffer_set_direction(b, HB_DIRECTION_LTR);
     hb_buffer_add_utf8(b, s, -1, 0, -1);
-    hb_buffer_guess_segment_properties(b);
     hb_font_t *font = t->faces[style.weight].font;
     hb_font_set_scale(font, style.px * 64, style.px * 64);
     return hb_shape_full(font, b, NULL, 0, NULL) && hb_buffer_allocation_successful(b);
