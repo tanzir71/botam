@@ -134,23 +134,23 @@
  "ways": {
   "heading": "Three ways to try it first",
   "labels": {"works": "Planned", "missing": "Missing", "today": "Today"},
-  "line": "None is ready today. The first one needs no hardware at all.",
+  "line": "Try the browser demo now. The Nokia build still needs a device test.",
   "items": [
    {
     "name": "In your browser",
     "photo": "fit-browser.jpg",
     "screen": "s128-home",
-    "works": "Every screen, with a pretend network",
+    "works": "Five screen sizes with simulated calls and texts",
     "missing": "The feel of real keys",
-    "today": "Next to be built"
+    "today": "Live in your browser"
    },
    {
-    "name": "On a Nokia you own",
+    "name": "Nokia 110 4G (TA-1543)",
     "photo": "fit-nokia.jpg",
     "screen": "s128-messages",
-    "works": "Screen and keys, until you pull the battery",
+    "works": "A temporary test of the screen, backlight and keys",
     "missing": "Calls, sound and sleep",
-    "today": "Planned. Not tried yet"
+    "today": "ARM build ready. Untested on hardware."
    },
    {
     "name": "On a board",

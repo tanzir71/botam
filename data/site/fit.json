@@ -115,7 +115,7 @@
     ]
    },
    "title": "Its maker has to do it",
-   "text": "The hardware should be enough, but the phone’s software is closed and signed. Send this page to the maker. On a Nokia 110 4G or 3210 4G we plan to show the screen and the keys, without calls.",
+   "text": "The hardware may be enough. Installing Botam needs the maker’s help. The temporary Nokia 110 4G (TA-1543) build has no calls and is untested on hardware.",
    "action": [
     "Tell us the model",
     "issue:phone"
@@ -167,7 +167,7 @@
    "id": "fits",
    "when": {},
    "title": "It should fit",
-   "text": "Start with the screen, the clock and the keys. You can test the port template now. The phone core is still to be built.",
+   "text": "Start with the screen, clock and keys. You can test the port template and build the core now.",
    "action": [
     "Start a port",
     "port/"

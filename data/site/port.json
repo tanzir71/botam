@@ -1,6 +1,6 @@
 {
  "title": "Put it on your phone",
- "intro": "Copy the port template, fill in the screen, the clock and the keys, and run the tests. The template builds today. The phone core is still to be written.",
+ "intro": "Copy the port template, connect the screen, clock and keys, and run the tests. The same core builds for the browser and the Nokia 110 4G (TA-1543). Untested on hardware.",
  "actions": [
   [
    "Open the template",

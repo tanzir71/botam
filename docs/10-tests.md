@@ -42,7 +42,7 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 | Long list timing, clipping across all primitives and extended row contents | Native part tests | Day 17 | Under 5 ms for a focus move on 1,000 rows. No split glyphs or missing digits |
 | Compiler matrix and deliberate CI failures | Actions | Day 17 | Show a warning, bad fixture and oversized phone build each fail. Keep size output in the job log; no automatic comments |
 | Golden images and complete language walks | T016 and T017 | Day 17 | Day 6 walks English and Bangla at both primary sizes, both text sizes, day and night. Compare with the approved designs and check other languages after review |
-| Budget | ARM map and peak heap checks | Day 7 and every phone build; full scenarios Day 10 | 768 KB of code, 4 MB of heap at peak |
+| Budget | ARM map and peak heap checks | Every phone build; full scenarios Day 10 | 768 KB of code, 4 MB of heap at peak. Day 7 checked the ARM allocator limit and host arena peak. Measure the device peak on hardware. |
 | Nokia device verification | Owner's phone and T031 | As soon as the Day 7 build and exact phone are available | Verify startup, recovery, backlight, every key, 100 presses each and latency. Test USB scenarios separately. |
 | Languages: Home and Menu in all 16 at both sizes | The same walk | Before any product turns one on | No cut word. Right to left mirrors rows, not softkeys |
 | Other sizes: 128x128, 176x220, 240x240, 320x240 | The same walk | Before a maker uses one | No cut digit, no overlap, focus always visible |

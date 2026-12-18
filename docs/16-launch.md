@@ -11,7 +11,9 @@ Press Enter, 4, 1 and choose a sample server. The Padma Bridge page is offline.
 For Bangla press Esc, Enter, 9, 3, 2, Esc. Fourteen other languages preview
 Home and Menu only. Switch to [বাংলা](https://tanzir71.github.io/botam/bn/)
 in the site navigation. Native review is still open.
-The next build targets a Nokia in RAM. Untested on hardware.
+Day 7: [build the ARM demo](build.md#nokia-arm-build) for the Nokia 110 4G
+(TA-1543). The computer test covers Home → Menu → Home. Untested on hardware.
+No calls or installation. Keep device photos and performance claims for a real test.
 
 | When | What can be shown | Where |
 |---|---|---|
@@ -19,7 +21,7 @@ The next build targets a Nokia in RAM. Untested on hardware.
 | Day 3, Home and colours in the browser | A link people can press | Show HN, r/dumbphones, r/embedded, and the first letters to makers |
 | Day 5, Bangla by sound in the browser | A short film of typing | Bangla language and open source groups |
 | Day 10, a hobby board, only once it has run on one | A film of a real board, parts and a flash file | Hackaday tip line and a hackaday.io page, r/esp32 |
-| Day 11, the Nokia | Two minutes on a real phone, with "demo, no calls" in the picture | Everywhere again. This is the strongest one |
+| After a successful Nokia device test | Two minutes on a real phone, with "demo, no calls" in the picture | The owner's channels |
 
 One place a day. Stay and answer for two hours after each post. An unanswered question costs more than a missed post.
 

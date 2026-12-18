@@ -4,6 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
+| 2026-12-19 | Day 7 · T030, T031, W09 | [Nokia 110 4G TA-1543 RAM build](ports/handheld/README.md), host adapter test and English/Bangla website switch. | 167.1 KiB ARM | 4,096 KiB cap; device peak unknown | [Checks](#day-7-checks). Untested on hardware. |
 | 2026-12-18 | Day 6 · T013, T016, T017 | Offline Web sample, link navigation, text view, large text, night colours, English and Bangla interface and 14 simulator previews for Home and Menu. | ARM unmeasured | Web tested at five sizes, including calls, storm and alarm. | No network or real pairing. Untested on hardware. Native review pending. |
 | 2026-12-18 | Day 5 · T014, T015, T019 | Clock, Tools, Settings, SOS and storm drills, timed modes, eleven routine previews and next steps in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | 309 KiB native Menu scenario | [Checks](#day-5-checks). Silent simulation. No real alerts, recordings, calls or texts. Untested on hardware. |
 | 2026-12-18 | Day 4 · T011, T012, T018 | Messages, reading marks, key hints, English drafts, a sample scam warning, pretend bKash and Bangla typing in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | | 38 phonetic cases passed. Separate 20,000-word pack. In memory only. No sending, real payments or audio. Untested on hardware. |
@@ -20,6 +21,16 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 Owner approved publishing the Bangla pages on GitHub Pages before native review.
 English remains the default. The switch links the corresponding pages worldwide.
+Verified the live links and canonical URLs on all five pairs. Both GitHub jobs
+passed for `day-06` and `ef948ad`. A live language check during deployment saw
+the previous version. After deployment all 16 choices passed at both sizes.
+
+- T030: checked the upstream TA-1543 listing, ST7735P3 panel, RGB backlight setting, UMS9117 USB route and public-domain licence. [Buying, first test and recovery](ports/handheld/README.md). No device files in Git. The privacy scan rejected a simulated forced addition of a dump under `build/`.
+- T031: built the real C core with ARM GCC 12.2.1, driver startup, display, keypad, clock and backlight. ELF load address `0x80100000`. Code including header 171,064 bytes; RAM image including fonts and data 968,512 bytes; zeroed BSS 14,104 bytes. Checked the map, symbols, allocator call and image header. No flash, protected storage or modem drivers linked. Reviewed the pin and panel initialization. No simulator drafts or preview fonts.
+- The allocator is capped at 4,194,304 bytes including both framebuffers. The host core arena peaked at 195,376 bytes in Home → Menu → Home. This excludes driver overhead and does not measure the ARM peak. The initial clock test exposed a changed Home hint after returning. Fixed the elapsed clock origin and tested counter wrap, display stride, backlight, absent keys, mismatched panel, navigation and the port contract.
+- An incremental rebuild produced identical bytes (SHA-256 `9a0c5d8d8bb2f3480e8f7d641a4bb329437c351391f9ddd7666359d59a737f60`). The handheld fixture passed on the host with and without sanitizers.
+- Native and sanitizer suites passed 6/6 each, including safety checks. All 13 broken ports caught. WebAssembly built; 79 screens plus overlays, 16 walks, zero failures. Bangla pages passed at 390 and 1440 pixels.
+- Device startup, recovery, every physical key, latency, debounce, USB scenarios and full memory measurements remain [deferred](docs/10-tests.md). No calls, audio, sleep, permanent installation or hardware operation. Status stays at `browser`.
 
 ## Day 6 checks
 
@@ -200,6 +211,7 @@ Nobody waits for this. It is a record.
 | Day | Date | What he said |
 |---|---|---|
 | 1 | 2026-12-18 | Confirmed Botam, Apache-2.0, the public `tanzir71/botam` repository, Pages and direct pushes to `main`. No posting. |
+| 7 | 2026-12-19 | Publish the Bangla website with English as the default and a language switch. Keep GitHub Pages. |
 
 ## Contract requests
 
@@ -207,4 +219,6 @@ None.
 
 ## Blocked
 
-None.
+Day 7 device verification: the ARM build and computer fixtures are available.
+The owner's exact phone and private maps are unavailable. Is the spare phone
+a TA-1543? Only the owner can verify USB startup and recovery on that unit.
