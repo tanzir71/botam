@@ -566,7 +566,7 @@
    "id": "web",
    "type": "screens",
    "heading": "Web without a browser",
-   "line": "Your own server opens the page and sends a picture, or just the text.",
+   "line": "A proposal for a server you control. It would open the page and send a picture or just the text.",
    "items": [
     {
      "name": "Pinned pages",
@@ -580,7 +580,7 @@
     },
     {
      "name": "Text only",
-     "text": "2 KB in place of 14.",
+     "text": "The example shows 2 KB in place of 14.",
      "screen": "web-text-only"
     },
     {
@@ -614,7 +614,7 @@
    "id": "safety",
    "type": "screens",
    "heading": "Every day, and the worst day",
-   "line": "Help and warnings get through silent mode.",
+   "line": "The design requires alarms and emergency alerts to sound even in silent mode.",
    "items": [
     {
      "name": "Disaster alert",
@@ -815,7 +815,7 @@
  },
  "status": {
   "heading": "Where it is today",
-  "line": "Being built in the open. Not on a phone yet.",
+  "line": "Current stage: {stage}. Untested on hardware.",
   "from": "status.json",
   "link": [
    "See the road",

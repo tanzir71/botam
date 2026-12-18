@@ -330,3 +330,53 @@ td, tbody th { padding-block: 13px }
     #start .photo { padding: 12px 14px }
     #start .photo img + img { width: 113px }
 }
+.words, #status .content > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 5%;
+    margin-bottom: 40px;
+}
+.words span { font: 500 32px/46px Anek }
+.river { position: relative; margin-bottom: 28px }
+.river picture img { width: 100%; aspect-ratio: 1120/480; object-fit: cover }
+.river > div {
+    position: absolute;
+    inset: 0;
+    padding: 3%;
+    display: flex;
+    gap: 16px;
+    align-items: end;
+}
+.river > div img { border: 5px solid var(--sky-night); box-sizing: content-box; border-radius: 9px }
+.river > div img:first-child { max-width: 28% }
+.river > div img + img { max-width: 15% }
+#for_makers .wrap {
+    display: grid;
+    grid-template-columns: 44% 48%;
+    gap: 0 8%;
+    grid-template-rows: 1fr auto auto auto 1fr;
+}
+#for_makers h2 { grid-row: 2 }
+#for_makers .wrap > p { grid-row: 3 }
+#for_makers .content { display: contents }
+#for_makers .content > div { grid-row: 4; margin-top: 24px }
+#for_makers .content p { display: grid; grid-template-columns: 40% auto; margin-top: 8px }
+#for_makers .content strong { color: var(--text-primary) }
+#for_makers img { grid-area: 1 / 2 / 6 / 3; align-self: center }
+#promises li { border: none; font: 16px/25px Anek; padding-block: 7px }
+#promises .content { margin-top: 20px }
+#status .content { margin-top: 32px }
+@media (max-width: 1199px) {
+    .words, #status .content > div { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 719px) {
+    .words, #status .content > div { gap: 18px; margin-bottom: 28px }
+    .words span { font-size: 25px; line-height: 36px }
+    .river picture img { aspect-ratio: 342/210 }
+    .river > div { position: static; margin-top: 20px; gap: 4%; padding: 0 }
+    .river > div img:first-child { max-width: 56% }
+    .river > div img + img { max-width: 30% }
+    #for_makers .wrap { display: block }
+    #for_makers img { margin-top: 28px }
+    #promises li { font-size: 15px; line-height: 23px }
+}

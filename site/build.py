@@ -46,6 +46,12 @@ def assets():
             )
             css += (f"@font-face{{font-family:Anek;font-weight:{weight};font-display:swap;"
                     f"src:url(fonts/anek-bangla-{script}-{weight}-normal.woff2);{ranges}}}\n")
+    for lang, face in [("hi", "devanagari"), ("ur", "arabic"), ("ar", "arabic"),
+                       ("vi", "vietnamese"), ("ru", "cyrillic"), ("th", "thai"),
+                       ("zh-Hans", "chinese")]:
+        css += (f"@font-face{{font-family:{face};font-display:swap;"
+                f"src:url(fonts/words-{face}.woff2)}}\n"
+                f".words [lang={lang}]{{font-family:{face},Anek,sans-serif}}\n")
     write("site.css", css + (SITE / "site.css").read_text(encoding="utf-8"))
     shutil.copyfile(SITE / "site.js", OUT / "site.js")
 
@@ -168,10 +174,43 @@ class Page:
                     images = "".join(self.image(f"screens/{s}.png", alt) for s in night["screens"])
                     content += (f'<div class="night">{self.row(images, night["name"])}'
                                 f'<h3>{esc(night["name"])}</h3><p>{esc(night["text"])}</p></div>')
+            elif chapter["type"] == "languages":
+                words = ""
+                for word in chapter["words"]:
+                    lang = word["lang"]
+                    rtl = ' dir="rtl"' if lang in ("ur", "ar") else ""
+                    words += (f'<div><span lang="{lang}"{rtl}>{esc(word["word"])}</span>'
+                              f'<p>{esc(word["name"])}</p></div>')
+                content = f'<div class="words">{words}</div>' + self.screens(chapter)
+            elif chapter["type"] == "river":
+                content = self.river(chapter)
             else:
                 content = self.photos(chapter)
             body += self.section(chapter["id"], content, i % 2 == 0, chapter)
+        maker = self.data["for_makers"]
+        pic = self.image(maker["picture"], maker["heading"] + ". " + maker["line"])
+        facts = self.details(maker["facts"])
+        link = self.actions({"actions": [maker["action"]]})
+        body += self.section("for_makers", f"<div>{facts}{link}</div>{pic}", True)
+        body += self.section("promises", self.lines(self.data["promises"]["items"]))
+        status = self.data["status"]
+        status["line"] = status["line"].format(stage=self.here["name"])
+        facts = "".join(f"<div><h3>{esc(k)}</h3><p>{esc(v)}</p></div>"
+                        for k, v in self.status["overview"])
+        body += self.section("status", f'<div>{facts}</div>' + self.link(status["link"]), True)
         return art, extra, body
+
+    def river(self, block):
+        desktop = Path(block["photo"]).stem
+        phone = Path(block["photo_phone"]).stem
+        scene = (f'<picture><source media="(max-width:719px)" srcset="img/photos/{phone}.webp">'
+                 f'<img loading="lazy" src="img/photos/{desktop}.webp" alt=""></picture>')
+        pics = "".join(self.image(f"screens/{s}.png", i["name"] + ". " + i["text"])
+                       for s, i in zip(block["screens"], block["items"]))
+        labels = "".join(f'<div><h3>{esc(i["name"])}</h3><p>{esc(i["text"])}</p></div>'
+                         for i in block["items"])
+        return (f'<div class="river">{scene}<div>{pics}</div></div>'
+                f'<div class="three">{labels}</div>')
 
     def heading(self, block):
         line = esc(block.get("line", ""))
@@ -378,7 +417,7 @@ class Page:
 <main>{body}</main>{self.footer()}</body></html>"""
 
 
-CHAPTERS = read(DATA / "overview.json")["chapters"][:12]
+CHAPTERS = read(DATA / "overview.json")["chapters"]
 
 
 def build():
