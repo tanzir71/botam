@@ -39,13 +39,16 @@ def files():
 
 
 bad, seen = [], 0
+in_git = (ROOT / ".git").exists()
 for p in files():
     rel = p.relative_to(ROOT)
-    if SKIP & set(rel.parts) or not p.is_file():
+    # A forced git add can put a private dump in an otherwise ignored directory.
+    skipped = SKIP.intersection(rel.parts)
+    if (in_git or not skipped) and NAMES.search(p.name):
+        bad.append(f"{rel}: this kind of file is never published")
+    if skipped or not p.is_file():
         continue
     seen += 1
-    if NAMES.search(p.name):
-        bad.append(f"{rel}: this kind of file is never published")
     if p.stat().st_size > 5_000_000:
         bad.append(f"{rel}: {p.stat().st_size // 1_000_000} MB, too big for the repository")
     if rel.as_posix() in OK_FILES:

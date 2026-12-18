@@ -14,6 +14,28 @@ The first command verifies cached downloads too. For an SDK install, set
 `EMSCRIPTEN` to the directory containing `cmake/Modules/Platform/Emscripten.cmake`.
 For the native address and undefined behaviour checks use `sh tools/build.sh test`.
 
+## Nokia ARM build
+
+Run the font and `sim` build above first to generate the shared files. On
+Debian 12 install `gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev`.
+The first build used GCC 12.2.1 for Cortex-A7, Thumb, soft float. No phone
+files are needed to build. The driver archive is pinned by revision and
+SHA-256 in `tools/handheld.py`.
+
+```
+python3 tools/handheld.py
+python3 tools/handheld.py sim
+sh tools/build.sh test
+UBSAN_OPTIONS=halt_on_error=1 python3 tools/handheld.py test
+```
+
+The first command writes `botam.elf`, `botam.map`, `symbols.txt` and the
+fixed-address `botam.bin` under `build/handheld/`. It checks the ARM header,
+load address, sections, allocator, budgets and symbols. The other commands
+exercise the port against host fixtures, including the sanitizer build.
+Keep binaries local. Read the [TA-1543 test and recovery guide](../ports/handheld/README.md)
+before connecting a phone. Untested on hardware.
+
 ## Run Home and Menu
 
 ```

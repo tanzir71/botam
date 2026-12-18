@@ -30,5 +30,11 @@ jobs:
       - run: sh tools/build.sh sim
       - run: build/sim/botam-sim --scenario tests/scenarios/menu.json --shot build/menu.png
       - run: build/sim/sim_test
+      - name: Nokia RAM image and host port test
+        run: |
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev
+          python3 tools/handheld.py
+          python3 tools/handheld.py sim
       - run: sh tools/build.sh wasm
       - run: python3 site/build.py --require-try

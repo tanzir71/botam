@@ -15,13 +15,16 @@ Skip SC6531E and MT6261D phones. They have 4 MB of RAM and no 4G.
 
 ## Handheld port: a real Nokia, no calls
 
+The [TA-1543 RAM build and owner test](../ports/handheld/README.md) target
+the Nokia 110 4G only. Untested on hardware. Other models are research leads.
+
 What it is for: judging text size, contrast, key feel and speed on the real thing, and showing it to people and makers.
 
 - Base: [fpdoom](https://github.com/ilyakurdyukov/fpdoom), public domain, last commit 13 November 2026. Its tested list includes the Nokia 110 4G TA-1543, 106 4G TA-1553, 3210 4G TA-1618 and 215 4G TA-1278, and the HMD 2660 Flip TA-1711.
 - The program loads into memory over USB and runs until the battery is pulled. **The port must not contain any code that writes to flash.**
 - It needs two small files, `pinmap.bin` and `keymap.bin`, taken from the owner's own phone. They come from the maker's firmware, so **never commit them or the firmware dump.**
 - Phones with Secure Boot refuse the SD card route. Expect the same over USB on some units. Buy one of the exact type numbers above and check it before buying a second.
-- Everything else in `port.h` returns `BT_E_UNSUPPORTED` or comes from a scenario file sent over USB, so a "call" can ring on the real screen.
+- The adapter uses the template for unsupported services. USB scenario playback is deferred.
 
 ## Board port: calls
 
