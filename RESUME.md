@@ -11,10 +11,11 @@
 
 ## Continue from here
 
-- Read [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md) and the day file. Record the new start time. Keep `try/` unlinked and বাংলা hidden. The site is at the Website stop.
+- Read [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md) and the day file. Record the new start time. Keep `try/` unlinked and বাংলা hidden.
+- Start from `main`, which includes the W05 correction after `day-01`. In `data/site/status.json`, `here` is `website`. Change only that ID when a new stop is proved. It drives the sun, Today column and Overview together.
 - No phone core, simulator or hardware test yet. Start with `spike/text-proof/README.md` and the frozen contract. The screen images are design targets. The port template passed 67 checks, skipped 8 and caught 13 of 13 broken ports in Actions.
 - Preview: `py -3 site/build.py --serve` at `http://localhost:8000/botam/`. Words and status: `data/site/`. Screenshots and failures: [Day 1 log](PROGRESS.md).
-- Before pushing: `py -3 tools/check_handover.py`, `py -3 tools/check_public.py`, `node tests/site/fit.js` and the checks for what changed. No C compiler on this Windows PATH; Actions ran the C tests. Keep downloaded tools in `build/`.
+- Before pushing: `py -3 tools/check_handover.py`, `py -3 tools/check_public.py`, `node tests/site/fit.js`, `py -3 tests/site/status.py` and the checks for what changed. No C compiler on this Windows PATH; Actions ran the C tests. Keep downloaded tools in `build/`.
 
 ## Owner only
 

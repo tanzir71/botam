@@ -15,6 +15,8 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 Started at 19:13:20 +06:00. The owner confirmed Botam, Apache-2.0 and a public repository. The Website stop and 18 December date in `status.json` were already correct. The browser simulator is still next.
 
+W05 correction after `day-01`: the original build could move the sun while leaving old text on Road and Overview. One `here` ID now determines the sun, the Today column and the four Overview entries. Changed only `here` in an isolated copy from `website` to `browser`. At 1440 and 390 all three displays moved together. The regression check also covers the final stop, with no next stop. The public value remains `website`. Use `main` for this correction; the published tag is unchanged.
+
 | Page | 1440 design | 1440 browser | 390 design | 390 browser |
 |---|---|---|---|---|
 | Overview | [Design](design/landing/landing-desktop.png) | [Screenshot](docs/day-01/overview-desktop.png) | [Design](design/landing/landing-phone.png) | [Screenshot](docs/day-01/overview-phone.png) |
@@ -26,7 +28,7 @@ Started at 19:13:20 +06:00. The owner confirmed Botam, Apache-2.0 and a public r
 - Compared both widths. No page overflow at 360, 390, 768, 1200 or 1440. Tab, arrow keys, the phone menu, Escape and screen rows worked. Without JavaScript the day stays at 1:36 and the requirements remain visible. Some phone tables run longer than the drawings because they retain more text. The first Overview row swipes like the other chapters.
 - Checked all four live pages, links, metadata, share pictures and the nested 404. The first Port it deploy could not find its uploaded artifact. A rerun succeeded; build and deploy now run as separate jobs. Some regulatory sites refused requests, timed out or redirected to a general page. Those links now go to the [cited notes](docs/15-road-to-production.md#what-only-a-maker-can-do). Two GitHub links returned 429 once and 200 on recheck.
 - Native lazy loading fetched photos early and exceeded the first-view budget. Deferring six photos reduced the observed Overview load from 648,210 to 241,311 encoded bytes, with no third-party requests. The no-script version uses regular images. Local checks also caught a missing checker data key and an assertion looking for a deliberately hidden heading. Both were corrected.
-- No phone core, hardware, SIM, Try it or Bangla site today. The [launch copy](docs/16-launch.md) is a draft. The five issue form links reached GitHub sign-in. Signed-in forms and a chat-app preview remain [owner checks](docs/10-tests.md); no message was sent.
+- No phone core, hardware, SIM, Try it or Bangla site today. The [launch copy](docs/16-launch.md) is a draft. The authenticated GitHub API confirmed all five YAML files, but the issue chooser required browser sign-in. WhatsApp Web and Telegram Web also required login. Signed-in forms and an unsent chat preview remain [owner checks](docs/10-tests.md). No message was sent.
 
 ## What the owner has looked at
 

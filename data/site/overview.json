@@ -815,7 +815,7 @@
  },
  "status": {
   "heading": "Where it is today",
-  "line": "Current stage: {stage}. Untested on hardware.",
+  "line": "Current stage: {stage}.",
   "from": "status.json",
   "link": [
    "See the road",

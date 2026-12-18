@@ -56,15 +56,36 @@ def assets():
     shutil.copyfile(SITE / "site.js", OUT / "site.js")
 
 
+def bt_stops(status):
+    """Resolve the ordered milestones from one verified stop."""
+    stops = status["stops"]
+    current = [s["id"] for s in stops].index(status["here"])
+    resolved = []
+    for index, stop in enumerate(stops):
+        if index < current:
+            state = "done"
+        elif index == current:
+            state = "here"
+        elif index == current + 1:
+            state = "next"
+        else:
+            state = "later"
+        today = status["labels"][state]
+        if state == "later":
+            today = stop.get("later", today)
+        resolved.append(dict(stop, state=state, today=today))
+    return resolved, current
+
+
 class Page:
-    def __init__(self, key, pages):
+    def __init__(self, key, pages, status):
         self.key = key
         self.pages = pages
         self.site = read(DATA / "site.json")
         self.meta = self.site["pages"][key]
         self.data = read(DATA / f"{key}.json")
-        self.status = read(DATA / "status.json")
-        self.here = next(s for s in self.status["stops"] if s["state"] == "here")
+        self.status = status
+        self.stops, self.current = bt_stops(status)
         self.base = "../" if self.meta["to"] else ""
 
     def url(self, to):
@@ -191,12 +212,16 @@ class Page:
         link = self.actions({"actions": [maker["action"]]})
         body += self.section("for_makers", f"<div>{facts}{link}</div>{pic}", True)
         body += self.section("promises", self.lines(self.data["promises"]["items"]))
-        status = self.data["status"]
-        status["line"] = status["line"].format(stage=self.here["name"])
-        facts = "".join(f"<div><h3>{esc(k)}</h3><p>{esc(v)}</p></div>"
-                        for k, v in self.status["overview"])
-        body += self.section("status", f'<div>{facts}</div>' + self.link(status["link"]), True)
-        return art, extra, body
+        return art, extra, body + self.overview_status()
+
+    def overview_status(self):
+        block = self.data["status"].copy()
+        block["line"] = block["line"].format(stage=self.stops[self.current]["name"])
+        # Keep the current milestone in view, including at either end of the road.
+        start = max(0, min(self.current - 1, len(self.stops) - 4))
+        facts = "".join(f'<div><h3>{esc(s["name"])}</h3><p>{esc(s["today"])}</p></div>'
+                        for s in self.stops[start:start + 4])
+        return self.section("status", f'<div>{facts}</div>' + self.link(block["link"]), True, block)
 
     def river(self, block):
         desktop = Path(block["photo"]).stem
@@ -356,11 +381,10 @@ class Page:
         ])
 
     def road(self):
-        stops = self.status["stops"]
         track = ""
         rows = []
-        for stop in stops:
-            active = ' aria-current="step"' if stop == self.here else ""
+        for stop in self.stops:
+            active = ' aria-current="step"' if stop["state"] == "here" else ""
             track += f'<div class="{stop["state"]}"{active}>{esc(stop["short"])}</div>'
             rows.append([stop[k] for k in ("name", "proves", "who", "today")])
         art = f'<div class="track">{track}</div>'
@@ -466,10 +490,11 @@ def build():
     shutil.copytree(ART / "share", OUT / "share")
     pages = ["overview", "hardware", "port", "road"]
     site = read(DATA / "site.json")
+    status = read(DATA / "status.json")
     (OUT / "img/previews").mkdir()
     for key in pages:
         shutil.copy(ART / "link-previews" / site["pages"][key]["image"], OUT / "img/previews")
-        page = Page(key, pages)
+        page = Page(key, pages, status)
         write(page.meta["to"] + "index.html", page.render())
     index_site(site, pages)
     print("Built:", ", ".join(pages))

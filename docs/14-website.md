@@ -74,7 +74,7 @@ Take colours from the day column of `design/tokens.json` and the skies from `sky
 
 **Port it.** The terminal shows real output. Run the command again before each release.
 
-**Road.** `status.json` decides everything that can change: the sun, the Today column, the goals, the status row on Overview, and the date in the footer. If `paused` is true, the line under "Nothing is hidden" becomes `paused_line`.
+**Road.** Change only `here` in `data/site/status.json` to the ID of a stop proved in `PROGRESS.md`. The sun, the Today column and the four stops on Overview follow it. Earlier stops are done, the following one is next, and only later stops show their optional `later` notes. The file also supplies goals and the footer date. If `paused` is true, the line under "Nothing is hidden" becomes `paused_line`.
 
 **Try it.** Hidden until `open` in `try.json` is true. Then:
 

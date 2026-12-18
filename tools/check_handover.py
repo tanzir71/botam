@@ -284,8 +284,12 @@ for name, data in site.items():
             check(v.split("#")[0] in places | {"bn/"}, f"data/site/{name}.json: no page {v}")
 for c in site["overview"]["chapters"]:
     check(bool(c["heading"] and c["line"]), f"chapter {c['id']} has no heading or line")
-states = [x["state"] for x in site["status"]["stops"]]
-check(states.count("here") == 1 and all(x == "done" for x in states[:states.index("here")]) and "done" not in states[states.index("here"):], f"status.json: stops must be done, then one here, then the rest: {states}")
+status = site["status"]
+stop_ids = [s["id"] for s in status["stops"]]
+check(len(stop_ids) == len(set(stop_ids)), "status.json: duplicate stop ID")
+check(status.get("here") in stop_ids, "status.json: here must name an existing stop")
+check(all(status["labels"].get(k) for k in ("done", "here", "next", "later")),
+      "status.json: missing progress label")
 check(all(0 <= g["count"] <= g["of"] for g in site["status"]["goals"]), "status.json: a goal is past its end")
 for page in ("overview", "hardware", "port", "road", "try"):
     check((ROOT / f"design/site/link-previews/{page}.png").exists(), f"no link preview for {page}")
