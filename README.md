@@ -4,7 +4,7 @@
 
 Botam (বোতাম, "button") is an open source system for **button phones**. The designs cover scam warnings, guided mobile money, quiet modes, typing Bangla by sound, reading aloud and web pages. No store, no account, no adverts.
 
-**[Try it in your browser](https://tanzir71.github.io/botam/try/).** Press Enter for the menu or C for the call log. Simulate an incoming call, switch between five screen sizes or try your own colours and logo. Untested on hardware. [RESUME.md](RESUME.md) says where it stands today.
+**[Try it in your browser](https://tanzir71.github.io/botam/try/).** Press Enter, 2, Q, 1 to start a message. Press # for বাংলা, then 2 6 4 for আমি. You can also simulate a call, check a pretend bKash transfer or try your own colours and logo. Use made-up digits only. Untested on hardware. [RESUME.md](RESUME.md) says where it stands today.
 
 **Website:** https://tanzir71.github.io/botam/
 

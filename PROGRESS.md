@@ -14,6 +14,46 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
 
+## Day 4 checks
+
+Started at 21:04:51 +06:00. The site remains at “In your browser”. The date in
+`data/site/status.json` was already 18 December. Untested on hardware.
+
+- [Messages](https://github.com/tanzir71/botam/actions/runs/50323482179): sample inbox,
+  previous and next hints, the last-message notice, reading marks, block and unblock,
+  replies, English multi-tap and symbols. A call restores the draft. Deleting a
+  Bangla conjunct takes one press. The warning opens a fixed example. No live
+  scam classification, speech or SMS. Drafts reset on reload or size change.
+- [Money](https://github.com/tanzir71/botam/actions/runs/50324352429): editable sample
+  number and amount, note choices, confirmation, pretend PIN, changed-menu stop
+  and two sample ledger entries. The PIN screen counts presses, displays dots
+  and reports “PIN field, not read” to accessibility tools. No PIN string or
+  USSD request is made. The synthetic marker was absent from the core, heap,
+  simulator, display and stores after a run. Zero log calls. A call interrupted
+  PIN entry without submitting it. No real provider menus were assumed.
+- All 38 phonetic cases passed in C (20 spelling, 9 choices, 9 one-press).
+  The separate CC BY-SA 4.0 pack is 118,640 bytes for 20,000 words. The
+  [keypad test](tests/core/sim.c) entered “আমি বাসে। ৮টায় পৌঁছাব” at both main
+  sizes, checked learning and clearing, then entered the first 50 words using the
+  manual picker without the pack. Slowest key in one native run: 3.63 ms CPU.
+  Spelling still worked with a deliberately corrupted browser pack.
+- Native and ASan/UBSan suites passed 5/5 each. Port template: 67 passed,
+  8 skipped, 13/13 broken ports caught. Simulator: 43 passed and 2 skipped
+  per size. The Windows checker skips C; Docker and Actions cover those checks.
+- [Live deployment](https://github.com/tanzir71/botam/actions/runs/50325984757)
+  and [C checks](https://github.com/tanzir71/botam/actions/runs/50325984731):
+  opened Try it from the public menu and clicked the phone keys to type
+  “আমি বাসে”. Chromium exercised Messages, Money and typing at all five sizes.
+  An emulated touch run returned to the same Bangla draft after a call. First
+  load: 693,238 bytes. The live word pack matched the local SHA-256, the credit
+  was readable, and all five pages, links and nine preview/share images passed.
+  [Launch copy](docs/16-launch.md#day-4-typing-demo) is unsent.
+- Emscripten rejected pointer arithmetic on a string literal; array indexing
+  fixed it. Early browser checks reached the preceding Pages builds. One request
+  for `site.css` failed transiently; the stylesheet and the repeated checks passed.
+  [Deferred tests](docs/10-tests.md) include restart recovery, Hindi and French
+  typing, the 2,000-word walk and native review of the subtitle suggestions.
+
 ## Day 3 checks
 
 Started at 20:44:29 +06:00. Chromium opened Try it from the desktop and mobile

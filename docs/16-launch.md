@@ -32,7 +32,7 @@ Say plainly that the planning and the code were made with AI tools, if anyone as
 
 ## Repository front page
 
-- **Description:** Open source button phone interface in C. Try simulated calls and your own colours on five screen sizes in the browser. Untested on hardware.
+- **Description:** Open source button phone interface in C. Type Bangla by sound, try a simulated call or check a pretend bKash transfer in your browser. Untested on hardware.
 - **Topics:** `feature-phone`, `button-phone`, `dumbphone`, `embedded`, `firmware`, `c`, `open-source-hardware`, `bangla`, `bangladesh`, `ussd`, `unisoc`, `accessibility`
 - **Social picture:** `design/site/link-previews/overview.png`. GitHub takes it only by hand, under Settings. This is a job for the owner.
 
@@ -87,6 +87,14 @@ Calls are simulated. The older posts describe designs. Untested on hardware.
 >
 > Source: https://github.com/tanzir71/botam
 
+### Day 4 typing demo
+
+> Can you type আমি বাসে on twelve keys? Try https://tanzir71.github.io/botam/try/
+>
+> Press the centre key, 2 for Messages, the left softkey and 1 to write. Press # for বাংলা. Now press 2 6 4. That’s a-m-i. Press 0 for a space, then 2 2 7 3. Press Right three times to pick বাসে and the centre key to keep it.
+>
+> The words come from a separate 20,000-word Bangla list based on film subtitles. I’d like to know which words you expected to see first. Please use made-up examples. Messages stay in the simulator. Untested on hardware.
+
 **Hackaday tip, Day 10 at the earliest.** Wait for a board test. Include the board and screen model, parts, wiring, flash file, tested interactions and limitations.
 
 ### A letter to a maker
@@ -134,7 +142,7 @@ agreed to participate.
 | Why not Android or KaiOS? | Most 4G button phones have 16 to 64 MB of memory. KaiOS asks for 512 MB on 4G, and Android needs more |
 | Why would a maker use it? | Their own name and colours, nothing to pay, and menus for 4G models they have to build anyway |
 | Does it do WhatsApp? | No, and it is not promised. There is no official way on these phones |
-| Is the money part safe? | It is a design for the provider's USSD menu. The rules forbid storing, logging or reading a PIN aloud. It has not been tested on a real network |
+| Is the money part safe? | Use made-up numbers only. The pretend bKash screen counts keypresses to show dots. It cannot send money. No real provider session has been tested. |
 | Who is behind it? | One designer, Tanzir. The work so far was done with AI tools, and the log says what was done each day |
 
 ## What to count

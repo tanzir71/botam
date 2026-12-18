@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Last worked on | 18 December 2026 |
-| Last finished day | Day 3, T007, T008, T010, T064 preparation. Try it is public. Untested on hardware |
-| Next | [Day 4](days/day-04.md). Start only on the next instruction |
+| Last finished day | Day 4, T011, T012, T018. Messages, pretend bKash and Bangla typing. Untested on hardware |
+| Next | [Day 5](days/day-05.md). Start only on the next instruction |
 | Started at | Day 4, 2026-12-18 21:04:51 +06:00 |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Try it](https://tanzir71.github.io/botam/try/) · [Road](https://tanzir71.github.io/botam/road/) |
 | Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
@@ -12,16 +12,17 @@
 ## Continue from here
 
 - Read [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md) and the day file. Record the new start time.
-- `data/site/try.json` is `open: true`. Header, footer and sitemap include Try it. `status.json` is at `browser`. Keep বাংলা hidden. Enable events and tips only after testing them. Leave “7 2 4” hidden until real smart dial.
-- Enter opens Menu; 1, 3 and 9 open Calls, a sample contact and About. C opens the log. E goes back or clears one digit. Esc ends a call or goes Home. The two incoming events end after eight seconds. Five sizes and maker settings work; [pack instructions](docs/12-maker-guide.md#make-it-yours).
-- Start at `core/src/apps/home.c` and `calls.c`. The call overlay preserves the stack. `core/src/core.c` accepts keys and simulated call states only. No SMS text or borrowed pointers are kept. Repeat interruption checks once Messages and Web replace placeholders. No network, audio or persistence. Release the current core before initializing another one.
+- `data/site/try.json` is public. `status.json` stays at `browser`. Bangla typing is live. Keep the Bangla website translation hidden pending owner review. Enable events and tips only after testing them.
+- Enter opens Menu. 1 Calls, 2 Messages, 3 a sample contact, 5 pretend bKash, 9 About. Esc ends a call or goes Home. In Messages use Q, 1, #, 264 for আমি. [Typing and pack instructions](docs/build.md#messages-money-and-bangla-typing). Drafts and learned words reset on resize or reload.
+- See `core/src/apps/`, `ports/sim/` and `site/try/keys.js`. The two incoming calls interrupt drafts and PIN entry. The scam button opens a fixed message. Money counts presses only. No real SMS, USSD, network, audio or persistence. Keep the PIN scan in `tests/core/sim.c`. Release the current core before initializing another one.
 - [Build guide](docs/build.md): use Debian or Ubuntu with CMake and Emscripten. Windows has Docker but no native compiler on PATH. Build the WebAssembly target before `py -3 site/build.py --require-try --serve`. Local URL: `http://localhost:8000/botam/try/`.
-- Before pushing run `py -3 tools/check_handover.py`, `py -3 tools/check_public.py`, `node tests/site/fit.js`, `py -3 tests/site/status.py`, native tests and the WebAssembly build. [Day 3 results](PROGRESS.md#day-3-checks) and [deferred tests](docs/10-tests.md).
+- Before pushing run `py -3 tools/check_handover.py`, `py -3 tools/check_public.py`, `node tests/site/fit.js`, `py -3 tests/site/status.py`, native tests and the WebAssembly build. [Day 4 results](PROGRESS.md#day-4-checks) and [deferred tests](docs/10-tests.md).
 
 ## Owner only
 
 | What | When |
 |---|---|
+| Review the [typing demo](docs/16-launch.md#day-4-typing-demo) and word suggestions. The automated filters may miss names or offensive words. | Before sharing or shipping |
 | Decide whether to use the [Show HN draft](docs/16-launch.md#show-hn) or [maker letter and five companies](docs/16-launch.md#a-letter-to-a-maker). Record decisions and replies in `PROGRESS.md` | Optional. Nothing sent |
 | Set Settings → Social preview to `design/site/link-previews/overview.png` | After Day 1 |
 | Check the signed-in issue forms and chat preview. Read the Bangla draft before using it. [Launch drafts](docs/16-launch.md) remain unsent | Before sharing |
