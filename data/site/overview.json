@@ -402,7 +402,7 @@
    "id": "quiet",
    "type": "screens",
    "heading": "Quiet that ends by itself",
-   "line": "Every mode has an end time. Alarms, alerts and SOS still sound.",
+   "line": "Every mode needs an end time. Alarms, alerts and SOS must still sound.",
    "items": [
     {
      "name": "Quiet until",
@@ -431,7 +431,7 @@
     },
     {
      "name": "Text to callers",
-     "text": "Contacts only, once in two hours.",
+     "text": "Off by default. Contacts only, once in two hours per person, ten replies a day at most.",
      "screen": "reply-text"
     },
     {
@@ -498,7 +498,7 @@
    "id": "sky",
    "type": "screens",
    "heading": "The screen follows the sun",
-   "line": "Sunrise and sunset are worked out on the phone, with no network.",
+   "line": "The sky clock calculates sunrise and sunset without a network.",
    "items": [
     {
      "name": "Dawn",

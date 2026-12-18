@@ -162,6 +162,12 @@ class Page:
         for i, chapter in enumerate(CHAPTERS):
             if chapter["type"] == "screens":
                 content = self.screens(chapter)
+                if "night" in chapter:
+                    night = chapter["night"]
+                    alt = night["name"] + ". " + night["text"]
+                    images = "".join(self.image(f"screens/{s}.png", alt) for s in night["screens"])
+                    content += (f'<div class="night">{self.row(images, night["name"])}'
+                                f'<h3>{esc(night["name"])}</h3><p>{esc(night["text"])}</p></div>')
             else:
                 content = self.photos(chapter)
             body += self.section(chapter["id"], content, i % 2 == 0, chapter)
@@ -372,7 +378,7 @@ class Page:
 <main>{body}</main>{self.footer()}</body></html>"""
 
 
-CHAPTERS = read(DATA / "overview.json")["chapters"][:8]
+CHAPTERS = read(DATA / "overview.json")["chapters"][:12]
 
 
 def build():

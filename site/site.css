@@ -312,12 +312,20 @@ td, tbody th { padding-block: 13px }
 .day [aria-pressed=true]::after { left: calc(50% - 4px) }
 .day p { margin-top: 10px }
 .overview .row { row-gap: 48px }
+.night { margin-top: 40px }
+.night .row { grid-template-columns: repeat(6, 1fr); gap: 32px }
+.night h3 { margin-top: 16px }
+@media (min-width: 720px) and (max-width: 1199px) {
+    .night .row { grid-template-columns: repeat(3, 160px) }
+}
 #start .photo { padding: 15px 16px }
 #start .photo img + img { width: 135px }
 @media (max-width: 719px) {
     .day { margin-top: 35px }
     .overview .row > figure { flex-basis: 192px }
     .overview .row { gap: 16px }
+    .night { margin-top: 26px }
+    .night .row img { flex-basis: 120px; width: 120px }
     .overview figure h3 { margin: 12px 0 0 }
     #start .photo { padding: 12px 14px }
     #start .photo img + img { width: 113px }
