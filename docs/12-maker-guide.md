@@ -103,7 +103,7 @@ Use a plain one-colour SVG made of shapes, with a viewBox, under 64 KiB. Run
 `python3 tools/pack.py preview` (or `py -3 tools/pack.py preview` on Windows) with
 the same `jsonschema` package as the checker. For the supplied example use `example`.
 Choose `build/system.btp` in the maker panel to see that model. The preview reads
-the size, two colours, short model name and logo locally. Press Centre then 9 for
+the size, two colours, short model name and logo locally. Press Centre, 9, 1 for
 About. No settings survive a reload.
 
 The preview format begins with `BTP` and version byte 1, then SHA-256 of the

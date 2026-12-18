@@ -77,6 +77,13 @@ static int bt_check_messages(bt_sim *s) {
     if (!c->messages.hint_until) return 1;
     bt_sim_step(s, s->clock+6000, 0, 0);
     if (c->messages.hint_until) return 1;
+    for (int visit = 2; visit <= 4; ++visit) {
+        bt_press(s, BT_KEY_SOFT_RIGHT);
+        bt_press(s, BT_KEY_1);
+        if (!!c->messages.hint_until != (visit <= 3)) return 1;
+    }
+    if (c->messages.taught != 3) return 1;
+    puts("First three visits teach; fourth uses names: OK");
     for (int i = 0; i < 6; ++i) bt_press(s, BT_KEY_RIGHT);
     if (c->messages.edge != 1) return 1;
     bt_press(s, BT_KEY_SOFT_LEFT);
@@ -312,6 +319,63 @@ static int bt_check_safety(bt_sim *s) {
     return 0;
 }
 
+static int bt_check_modes(bt_sim *s) {
+    bt_core *c = s->core;
+    bt_flow *f = &c->flow;
+    bt_press(s, BT_KEY_END);
+    bt_hold_key(s, BT_KEY_HASH, 650);
+    if (bt_top(&c->stack)->screen != BT_QUIET) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (c->stack.depth || f->mode != 5 || f->end != s->clock+3600000) return 1;
+    bt_sim_step(s, f->end, 0, 0);
+    if (f->mode || f->end) return 1;
+    for (int i = 1; i < 7; ++i) {
+        bt_push(&c->stack, BT_MODES, i);
+        bt_press(s, BT_KEY_CENTRE);
+        if (f->mode != i || f->end <= s->clock) return 1;
+        bt_sim_demo(s, 1);
+        bt_press(s, BT_KEY_CENTRE);
+        if (c->day.ringing) return 1;
+        bt_hold_key(s, BT_KEY_5, 3000);
+        if (!c->safe.sos) return 1;
+        bt_sim_demo(s, 2);
+        if (strcmp(bt_sim_title(s), BT_STR_SAFE_ALERT)) return 1;
+        bt_press(s, BT_KEY_CENTRE);
+        bt_press(s, BT_KEY_SOFT_RIGHT);
+        if (c->safe.sos || f->mode != i) return 1;
+        bt_sim_step(s, f->end, 0, 0);
+        if (f->mode || f->end) return 1;
+    }
+    bt_push(&c->stack, BT_ROUTINES, 0);
+    for (int i = 0; i < 11; ++i) {
+        if (f->enabled[i]) return 1;
+        bt_press(s, BT_KEY_CENTRE);
+        bt_press(s, BT_KEY_RIGHT);
+        bt_press(s, BT_KEY_SOFT_LEFT);
+        if (i == 1 || i == 6) {
+            if (f->enabled[i] || bt_top(&c->stack)->screen != BT_COST) return 1;
+            bt_press(s, BT_KEY_CENTRE);
+        }
+        if (f->rule != i || f->days[i] != 1 || !f->enabled[i]) return 1;
+        bt_press(s, BT_KEY_SOFT_LEFT);
+        if (f->enabled[i]) return 1;
+        bt_press(s, BT_KEY_SOFT_RIGHT);
+        bt_press(s, BT_KEY_DOWN);
+    }
+    bt_press(s, BT_KEY_END);
+    bt_sim_demo(s, 4);
+    if (c->torch || f->runs) return 1;
+    bt_sim_step(s, s->clock+8000, 0, 0);
+    if (c->stack.depth) return 1;
+    f->enabled[2] = true;
+    bt_sim_demo(s, 4);
+    if (!c->torch || !f->light || f->runs != 1) return 1;
+    bt_sim_step(s, f->light, 0, 0);
+    if (c->torch || c->stack.depth) return 1;
+    puts("One quiet hour, 6 mode expiries with alarm/SOS/alert, 11 routines, torch timeout: OK");
+    return 0;
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -348,6 +412,7 @@ int main(void) {
         if (bt_check_typing(s)) return 1;
         if (bt_check_clock(s)) return 1;
         if (bt_check_safety(s)) return 1;
+        if (bt_check_modes(s)) return 1;
         bt_sim_close(s);
     }
     return 0;

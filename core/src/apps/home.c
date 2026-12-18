@@ -31,6 +31,7 @@ const char *bt_screen_name(bt_core *core) {
     if (core->day.ringing) return bt_day_name(core, v.screen);
     if (core->calls.state || v.screen >= BT_LOG) return bt_call_name(core, v);
     if (v.screen >= BT_CLOCK) return bt_day_name(core, v.screen);
+    if (v.screen >= BT_QUIET) return bt_flow_name(core, v);
     if (v.screen >= BT_INBOX && v.screen <= BT_SENT) return bt_msg_name(core, v);
     if (v.screen >= BT_MONEY && v.screen <= BT_FINISHED) return bt_money_name(v);
     switch (v.screen) {
@@ -58,12 +59,20 @@ static void bt_home(bt_core *core) {
         bt_icon_phone_x_22, bt_icon_chat_text_22, bt_icon_cloud_lightning_22, bt_icon_alarm_22
     };
     bt_status(ui, true, BT_STR_DEMO_NETWORK, NULL);
-    bt_clock(ui, BT_STR_DEMO_CLOCK, l->small ? BT_STR_DEMO_DATE_SHORT : BT_STR_DEMO_DATE,
+    char time[16];
+    bt_time_text(time, (642+core->day.now/60000)%1440);
+    bt_clock(ui, time, l->small ? BT_STR_DEMO_DATE_SHORT : BT_STR_DEMO_DATE,
              BT_STR_DEMO_SUNRISE, BT_STR_DEMO_SUNSET);
-    for (int i = 0; i < l->home_rows; ++i) {
+    if (core->flow.mode) { bt_flow_home(core); return; }
+    if (core->flow.arrived && core->calls.missed && core->calls.recent == 0)
+        labels[0] = BT_STR_FLOW_ARRIVED;
+    for (int i = 0; i < l->home_rows-1; ++i) {
         bt_row(ui, l->status + l->home_clock + i * l->home_row, labels[i], times[i],
                (bt_icon){icons[i], l->icon}, i < 2, false);
     }
+    int y = l->h-l->softkey-l->home_row;
+    if (core->flow.hint) bt_notice(ui, y, BT_STR_FLOW_HOME);
+    else bt_row(ui, y, BT_STR_FLOW_SHORT, BT_STR_SAFE_QUICK, (bt_icon){0}, false, false);
     bt_softkeys(ui, BT_STR_KEY_TORCH, BT_STR_KEY_MENU,
                 l->small ? BT_STR_KEY_NAMES : BT_STR_KEY_CONTACTS);
 }
@@ -117,6 +126,10 @@ void bt_render(bt_core *core) {
         return;
     }
     bt_clear_screen(ui);
+    if (v.screen >= BT_QUIET && v.screen <= BT_MEANING) {
+        bt_flow_draw(core, v);
+        return;
+    }
     if (v.screen >= BT_INBOX && v.screen <= BT_SENT) {
         bt_msg_draw(core, v);
         return;
@@ -152,6 +165,13 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
         core->redraw = true;
         return;
     }
+    if (!core->calls.state && ((v->screen >= BT_QUIET && v->screen <= BT_MEANING) ||
+        (v->screen == BT_HOME && ((key == BT_KEY_HASH && action == BT_HOLD) ||
+         (core->flow.mode && key == BT_KEY_SOFT_RIGHT && action == BT_PRESS))))) {
+        bt_flow_key(core, v, key, action, ms);
+        core->redraw = true;
+        return;
+    }
     if (core->calls.state || v->screen >= BT_LOG ||
         (v->screen == BT_HOME && action == BT_PRESS &&
          (key == BT_KEY_CALL || key == BT_KEY_SOFT_RIGHT ||
@@ -175,6 +195,7 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
         if (!(p->device.caps & BT_CAP_TORCH) || !p->misc.torch ||
             p->misc.torch(p->ctx, !core->torch) != BT_OK) return;
         core->torch = !core->torch;
+        core->flow.light = 0;
         bt_push(s, BT_LIGHT_STATE, 0);
     } else if (action != BT_PRESS && action != BT_REPEAT) return;
     else if (key == BT_KEY_END) s->depth = 0;

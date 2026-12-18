@@ -43,14 +43,20 @@ void bt_call_update(bt_core *core, const bt_event *event) {
         if (state == BT_CALL_INCOMING) c->person = id == 2 ? 3 : 0;
     } else if (!c->state || id != c->id) return;
     if (state == BT_CALL_ENDED) {
+        bool offer = c->state == BT_CALL_ACTIVE && c->person == 3 &&
+                     event->at_ms >= c->since+20000 && !core->stack.depth;
         if (c->person >= 0) {
             c->recent = c->person;
             c->missed = c->state == BT_CALL_INCOMING;
+            if (c->missed && core->flow.mode) ++core->flow.missed;
         }
         c->quiet = c->speaker = c->mute = c->options = false;
         c->state = 0;
+        if (offer) bt_offer(core, BT_AFTER, 0);
     } else {
         c->state = state;
+        if (state == BT_CALL_INCOMING && core->flow.mode && core->flow.mode != 6)
+            c->quiet = true;
         c->since = event->at_ms;
     }
     /* A key pressed before the call must never answer it on release. */
@@ -209,9 +215,13 @@ static void bt_list(bt_core *core, bt_view v) {
                 x += l->icon + l->gap;
             }
             int w = l->w - x - l->edge;
-            bt_style font = bt_width(ui->canvas.text, l->row, bt_people[p]) > w ? l->sub : l->row;
-            bt_label(ui, x, y, w, h, font, bt_people[p], BT_LEFT, color);
-            if (bt_width(ui->canvas.text, font, bt_people[p]) + l->gap +
+            const char *name = bt_people[p];
+            const char *saved = core->day.name.text;
+            if (p == 3 && *saved && bt_width(ui->canvas.text, l->sub, saved) <= w)
+                name = saved;
+            bt_style font = bt_width(ui->canvas.text, l->row, name) > w ? l->sub : l->row;
+            bt_label(ui, x, y, w, h, font, name, BT_LEFT, color);
+            if (bt_width(ui->canvas.text, font, name) + l->gap +
                 bt_width(ui->canvas.text, l->meta, time) <= w)
                 bt_label(ui, x, y, w, h, l->meta, time, BT_RIGHT, faint);
         } else {

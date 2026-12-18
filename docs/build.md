@@ -31,10 +31,42 @@ The default size is 240x320.
 Open `http://localhost:8000/botam/try/` after the WebAssembly build. Press Enter, use
 the arrows, then E to go back. The browser forwards key down/up events to the same
 core. Home has a fixed sample date and notifications. Try C for Calls, E for
-Contacts or Enter then 9 for About. The two incoming events can also be used in
+Contacts or Enter, 9, 1 for About. The two incoming events can also be used in
 a headless scenario: `[0,"ring","known"]` or `[0,"ring","unknown"]`. Both end
 after eight seconds. The dial suggestions are fixed samples. Choosing a size
 resets the simulated phone, including drafts and learned words.
+
+## Clock, Tools and Settings
+
+- Enter, 6 opens Music. Enter, 7 opens Clock. On an alarm, 0 advances the
+  hour and Left or Right changes minutes. Centre saves. When it rings, Centre
+  stops it and another short press snoozes for ten minutes. Time starts at
+  10:42 on the sample day. Keep the browser open. There is no sound.
+- Enter, 8 opens Tools. Use Up and Down to reach other pages of a list;
+  digits select the rows you see. Voice notes, hotspot and radio are mock
+  controls. The calculator adds and subtracts. Notes holds one short draft.
+- Enter, 9 opens Settings. The first item is About. Use its left softkey for
+  licences. Up from the first item opens the last row, First setup. The
+  language choice sets input for empty messages. The interface stays in
+  English. The demo lock is an extra Open prompt and provides no security.
+- Hold 5 for three seconds outside calls and text or number entry. Cancel
+  with E during the countdown. This cannot contact anyone. A storm covers
+  the call, alarm or SOS. Enter dismisses it. In Messages press # to reread.
+
+## Quiet and routines
+
+Hold # at Home, then Enter. Starting at 10:42, Home shows Silent to 11:42.
+Hold # again or use the right softkey to return to Ring. Hold 2 for Money
+unless you changed that quick key. All six alternatives to Ring have an end.
+
+Enter, 8, 2 opens Routines. All eleven start off. Open one, use Left or
+Right to change the days and Q to toggle. The two SMS examples require a
+second confirmation. The simulator cannot send texts. Q on the list pauses
+or resumes all. The example date is a Friday. Prayer, loss of charging and
+stopping the alarm can demonstrate their matching routines. The other
+eight are editable previews. Up from the first Tools row reaches the run
+log; Up again reaches Next steps. The eight-second offers include playing
+a voice note later and setting a reminder from the second sample message.
 
 ## Messages, Money and Bangla typing
 

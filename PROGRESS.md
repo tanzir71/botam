@@ -4,7 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
-| 2026-12-18 | Day 5 · T014, T015 | Clock, in-memory alarms, reminders and timer, sample radio and music controls, tools, Settings, SOS and storm drills. | Unmeasured | | Silent simulation. Untested on hardware. |
+| 2026-12-18 | Day 5 · T014, T015, T019 | Clock, Tools, Settings, SOS and storm drills, timed modes, eleven routine previews and next steps in [Try it](https://tanzir71.github.io/botam/try/). | Unmeasured | | Silent simulation. No real alerts, recordings, calls or texts. Untested on hardware. |
 | 2026-12-18 | Day 4 · T011, T012, T018 | Messages, reading marks, key hints, English drafts, a sample scam warning, pretend bKash and Bangla typing in [Try it](https://tanzir71.github.io/botam/try/). | ARM unmeasured | | 38 phonetic cases passed. Separate 20,000-word pack. In memory only. No sending, real payments or audio. Untested on hardware. |
 | 2026-12-18 | Day 3 · T007, T008, T010, T064 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay, About and simulated calls. Five maker contacts and unsent drafts. | ARM unmeasured | 319 KiB native call scenario | [Day 3 checks](#day-3-checks). Untested on hardware. |
 | 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |

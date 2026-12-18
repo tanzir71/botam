@@ -66,9 +66,10 @@ def bt_tokens():
     lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
     for key, word in words.items():
         if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.",
-                           "msg.", "hint.", "write.", "money.", "day.", "sos.", "safe.", "look.")):
+                           "msg.", "hint.", "write.", "money.", "day.", "sos.", "safe.", "look.",
+                           "flow.", "quiet.", "modes.", "reply.", "routines.", "next.")):
             text = word.format(name=words["demo.caller"], n=2, sim=words["demo.carrier"],
-                               provider=words["msg.provider"])
+                               provider=words["msg.provider"], mode="%s", end="%s", time="4:30")
             define("str_" + key, json.dumps(text, ensure_ascii=False))
     latin = json.loads((ROOT / "data/keymaps/latin.json").read_text(encoding="utf-8"))
     lines.append("static const char *const bt_latin[] = {" +
@@ -79,6 +80,12 @@ def bt_tokens():
     lines.append("static const char *const bt_alphabet[] = {" +
                  ", ".join(json.dumps(c, ensure_ascii=False) for c in chars) + "};")
     pairs = json.loads((ROOT / "data/themes.json").read_text(encoding="utf8"))["themes"]
+    for group, field, symbol in (("modes", "name", "mode_names"),
+                                 ("routines", "name", "routine_names"),
+                                 ("routines", "say", "sentences")):
+        data = json.loads((ROOT / f"data/{group}.json").read_text(encoding="utf8"))[group]
+        lines.append("static const char *const bt_" + symbol + "[] = {" +
+                     ",".join(json.dumps(r[field]["en"]) for r in data) + "};")
     lines.append("static const unsigned bt_pairs[][2] = {" + ",".join(
         "{0x%s,0x%s}" % (p["ink"][1:], p["mark"][1:]) for p in pairs) + "};")
     lines.append("static const char *const bt_pair_names[] = {" +

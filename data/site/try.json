@@ -10,7 +10,9 @@
    "In Messages, press the left softkey, then 1 to write to Amma. Try 4 twice for h, pause, then press 4 three times for i. Use * for symbols.",
    "Press # for বাংলা. Type 2 6 4 for আমি, then 0 for a space. Use the arrows to choose a word. Press the left softkey, then 1 for Spell it.",
    "Press the red key to end a call. Press it again to return Home.",
-   "Try 6 for sample music and FM radio, 7 for Clock or 8 for Tools. Audio, recording and hotspot controls are silent simulations. Timers reset on reload."
+   "Try 6 for sample music and FM radio, 7 for Clock or 8 for Tools. Audio, recording and hotspot controls are silent simulations. Timers reset on reload.",
+   "At Home, hold # and press the centre key for one quiet hour. Hold # again to ring. Hold 2 for Money.",
+   "In Tools, press 2 for Routines. Open a routine. Use the arrows to change days and the left softkey to turn it on or off. Try Prayer or Charging stopped. No automatic texts are sent."
   ],
   "size": "Screen size",
   "screen_label": "Botam screen",
@@ -49,12 +51,12 @@
    {
     "text": "Prayer starts",
     "scenario": "prayer",
-    "ready": false
+    "ready": true
    },
    {
     "text": "The power goes out after dark",
     "scenario": "power-cut",
-    "ready": false
+    "ready": true
    },
    {
     "text": "The alarm rings at 5:15",
@@ -189,7 +191,7 @@
     "press": "Hold #, then the centre key",
     "happens": "The phone goes quiet for an hour, and says until when",
     "why": "Nobody leaves it silent by mistake",
-    "ready": false
+    "ready": true
    },
    {
     "press": "7 2 4",
@@ -227,7 +229,7 @@
    ],
    [
     "Pretend",
-    "Calls, contacts, messages and the scam warning are samples. Nothing is sent. Drafts disappear when you reload or change size."
+     "Calls, messages, Money, SOS, alerts and the app lock are demonstrations. Routines are previews. Only the prayer, charging and alarm buttons can run a sample routine. Nothing is sent. Reloading or changing size resets the phone."
    ],
    [
     "Missing",

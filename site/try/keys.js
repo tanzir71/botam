@@ -177,7 +177,7 @@ async function bt_preview() {
         // Home is already available. Replace the first frame at the next paint.
         replay(true);
         for (const button of root.querySelectorAll("[data-event]")) {
-            const demo = ["alarm", "storm"].indexOf(button.dataset.event) + 1;
+            const demo = ["alarm", "storm", "prayer", "power-cut"].indexOf(button.dataset.event) + 1;
             if (!demo && !["missed-call", "unknown", "scam-text"].includes(button.dataset.event)) continue;
             button.onclick = () => {
                 step();

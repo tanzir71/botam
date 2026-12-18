@@ -7,7 +7,8 @@
 static const char *const bt_settings[] = {
     BT_STR_DEMO_ABOUT, BT_STR_SAFE_COLOURS, BT_STR_SAFE_LANGUAGE, BT_STR_SAFE_GUARD,
     BT_STR_SAFE_PEOPLE, BT_STR_SAFE_SIZE, BT_STR_LOOK_NIGHT, BT_STR_SAFE_QUICK,
-    BT_STR_SAFE_LOCK, BT_STR_SAFE_LICENCES, BT_STR_LOOK_SKY
+    BT_STR_SAFE_LOCK, BT_STR_SAFE_LICENCES, BT_STR_LOOK_SKY, BT_STR_MODES_TITLE,
+    BT_STR_ROUTINES_TITLE, BT_STR_FLOW_INTRO
 };
 static const char *const bt_licences[] = {
     BT_STR_SAFE_CORE, BT_STR_SAFE_SHAPE, BT_STR_SAFE_FONT, BT_STR_SAFE_ART,
@@ -28,6 +29,7 @@ const char *bt_safe_name(bt_core *c, int screen) {
     if (c->safe.alert) return BT_STR_SAFE_ALERT;
     if (c->safe.sos || c->safe.hint) return BT_STR_SAFE_SOS;
     if (screen == BT_SETTINGS) return BT_STR_MENU_SETTINGS;
+    if (screen == BT_SETUP) return BT_STR_FLOW_INTRO;
     if (screen == BT_UNLOCK) return BT_STR_SAFE_LOCK;
     return bt_settings[screen-BT_COLOURS+1];
 }
@@ -103,7 +105,13 @@ void bt_safe_draw(bt_core *c, bt_view v) {
     bt_clear_screen(&copy);
     bt_page_title(&copy, title, NULL);
     const char *key = BT_STR_KEY_SAVE;
-    if (page == BT_SETTINGS || page == BT_LICENCES) {
+    if (page == BT_SETUP) {
+        const char *languages[] = {BT_STR_SAFE_ENGLISH, BT_STR_WRITE_LANGUAGE};
+        bt_list_draw(&copy, languages, 2, i, 0);
+        bt_label(&copy, 0, l->h-l->softkey-l->home_row, l->w, l->home_row, l->sub,
+                 BT_STR_SAFE_INPUT, BT_MIDDLE, BT_TEXT_SECONDARY);
+        key = BT_STR_KEY_CHOOSE;
+    } else if (page == BT_SETTINGS || page == BT_LICENCES) {
         bt_list_draw(&copy, page == BT_SETTINGS ? bt_settings : bt_licences,
                      bt_length(page), i, 0);
         key = page == BT_SETTINGS ? BT_STR_KEY_OPEN : NULL;
@@ -160,7 +168,7 @@ bool bt_safe_key(bt_core *c, bt_view *v, bt_key key, bt_action action, uint64_t 
     bt_safe *s = &c->safe;
     int page = v->screen;
     bool typing = page == BT_WRITE || page == BT_FORM || page == BT_PIN ||
-                  page == BT_NOTES || page == BT_CALC || page == BT_DIAL;
+                  page == BT_NOTES || page == BT_SAVE_NAME || page == BT_CALC || page == BT_DIAL;
     bool ok = key == BT_KEY_CENTRE && action == BT_PRESS;
     bool back = action == BT_PRESS && (key == BT_KEY_SOFT_RIGHT || key == BT_KEY_END);
     if (s->alert) {
@@ -197,13 +205,18 @@ bool bt_safe_key(bt_core *c, bt_view *v, bt_key key, bt_action action, uint64_t 
         if (page == BT_SETTINGS || page == BT_LICENCES) {
             int i = bt_pick(&c->ui, v, bt_length(page), 0, key, action);
             if (i < 0 || page == BT_LICENCES) return true;
-            int id = i ? BT_COLOURS+i-1 : BT_ABOUT;
-            bt_push(&c->stack, id, s->value[id]);
+            if (i == 11 || i == 12) bt_push(&c->stack, i == 11 ? BT_MODES : BT_ROUTINES, 0);
+            else {
+                int id = i == 13 ? BT_SETUP : i ? BT_COLOURS+i-1 : BT_ABOUT;
+                bt_push(&c->stack, id, s->value[id == BT_SETUP ? BT_LANGUAGE : id]);
+            }
         } else if (page == BT_UNLOCK) {
             if (ok) *v = (bt_view){v->focus, 0};
-        } else if (key == BT_KEY_LEFT || key == BT_KEY_RIGHT)
+        } else if (page == BT_SETUP && bt_choice(v, key, 2, action) < 0) return true;
+        else if (key == BT_KEY_LEFT || key == BT_KEY_RIGHT)
             v->focus = bt_move(v->focus, key == BT_KEY_RIGHT ? 1 : -1, bt_length(page));
-        else if (ok) {
+        else if (ok || page == BT_SETUP) {
+            if (page == BT_SETUP) page = BT_LANGUAGE;
             s->value[page] = v->focus;
             if (page == BT_COLOURS) s->chosen = true;
             if (page == BT_COLOURS || page == BT_NIGHT_VIEW || page == BT_SKY_VIEW)

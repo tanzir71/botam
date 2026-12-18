@@ -199,6 +199,10 @@ int bt_sim_demo(bt_sim *s, int kind) {
             c->day.show_time = 315;
         }
     } else if (kind == 2) c->safe.alert = c->safe.saved = true;
+    else if (kind == 3 || kind == 4) {
+        if (c->calls.state) return -1;
+        bt_flow_event(c, kind == 3 ? BT_PRAYER : BT_POWER_CUT);
+    }
     else return -1;
     memset(c->keys.held, 0, sizeof(c->keys.held));
     c->redraw = true;

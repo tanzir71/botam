@@ -197,8 +197,14 @@ void bt_msg_draw(bt_core *core, bt_view v) {
     if (page.screen == BT_INBOX) bt_inbox(ui, i, core->safe.saved);
     else bt_reader(core, i);
     if (menu) {
-        const char *items[] = {BT_STR_MSG_NEW, BT_STR_MSG_SHOW, BT_STR_KEY_REPLY};
+        const char *items[] = {BT_STR_MSG_NEW, BT_STR_MSG_SHOW, BT_STR_KEY_REPLY,
+                               BT_STR_FLOW_SET};
         int count = bt_mail[i].contact < 0 ? 2 : 3;
+        if (i == 1) count = 4;
+        if (i == 2) {
+            items[2] = BT_STR_MONEY_LEDGER;
+            count = 3;
+        }
         if (page.screen == BT_INBOX) {
             int y = ui->l.status + ui->l.title;
             bt_rect(&ui->canvas, 0, y, ui->l.w, ui->l.list, ui->color[BT_BG_SCREEN]);
@@ -242,10 +248,13 @@ void bt_msg_key(bt_core *core, uint64_t ms, bt_action action, bt_key key) {
     } else if (v->screen == BT_MSG_OPTIONS) {
         int index = s->views[s->depth-1].focus;
         int contact = bt_mail[index].contact;
-        int which = bt_choice(v, key, contact < 0 ? 2 : 3, action);
+        int count = index == 1 ? 4 : index == 2 || contact >= 0 ? 3 : 2;
+        int which = bt_choice(v, key, count, action);
         if (which < 0) return;
         bt_pop(s);
-        if (which == 1) {
+        if (which == 3) bt_offer(core, BT_REMIND_AT, 0);
+        else if (which == 2 && index == 2) bt_push(s, BT_LEDGER, 0);
+        else if (which == 1) {
             bt_read(core, index, ms);
             m->reading = true;
         } else bt_compose(core, which ? contact : 0);

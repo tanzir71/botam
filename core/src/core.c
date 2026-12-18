@@ -31,6 +31,8 @@ int bt_core_init(bt_core *core, const bt_port *port, void *heap, size_t len) {
     core->day = (bt_day){.minute = {315, 990, 10}, .station = 892};
     core->safe.value[BT_SKY_VIEW] = BT_MORNING;
     core->safe.value[BT_GUARD_VIEW] = 1;
+    core->flow = (bt_flow){.duration = {0,20,480,438,60,60,120}, .hint = BT_HINT_S*1000,
+                           .visits = 1, .home = true};
     return BT_OK;
 }
 
@@ -61,6 +63,7 @@ uint32_t bt_core_step(bt_core *core) {
     next = bt_msg_tick(core, p->sys.now_ms(p->ctx), next);
     next = bt_day_tick(core, p->sys.now_ms(p->ctx), next);
     next = bt_safe_tick(core, p->sys.now_ms(p->ctx), next);
+    next = bt_flow_tick(core, p->sys.now_ms(p->ctx), next);
     if (core->calls.state == BT_CALL_ACTIVE) {
         uint32_t second = 1000 - (p->sys.now_ms(p->ctx) - core->calls.since) % 1000;
         if (second < next) next = second;
