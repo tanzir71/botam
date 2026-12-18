@@ -87,6 +87,11 @@ def bt_localize(value, strings):
     return strings.get(value, value)
 
 
+def bt_bangla_open():
+    data = read(DATA / "bn.json")
+    return data["reviewed"] is True or data.get("publish") is True
+
+
 class Page:
     def __init__(self, key, pages, status, bn=None):
         self.key = key
@@ -138,9 +143,11 @@ class Page:
         for item in self.site["nav"]:
             if item["id"] == "bn":
                 if self.bn:
-                    links += f'<a href="{self.base}{self.meta["to"]}">{esc(self.bn["return"])}</a>'
-                elif read(DATA / "bn.json")["reviewed"] is True:
-                    links += self.link((item["label"], "bn/" + self.meta["to"]))
+                    links += (f'<a lang="en" hreflang="en" href="{self.base}{self.meta["to"]}">'
+                              f'{esc(self.bn["return"])}</a>')
+                elif bt_bangla_open():
+                    links += self.link((item["label"], "bn/" + self.meta["to"]),
+                                       ' lang="bn" hreflang="bn"')
                 continue
             if item["id"] not in (*self.pages, "github"):
                 continue
@@ -487,8 +494,9 @@ CHAPTERS = read(DATA / "overview.json")["chapters"]
 
 def index_site(site, pages):
     url = site["url"]
-    entries = "".join(f'<url><loc>{esc(url + site["pages"][k]["to"])}</loc></url>\n'
-                      for k in pages)
+    prefixes = ("", "bn/") if bt_bangla_open() else ("",)
+    entries = "".join(f'<url><loc>{esc(url + prefix + site["pages"][k]["to"])}</loc></url>\n'
+                      for prefix in prefixes for k in pages)
     write("sitemap.xml", '<?xml version="1.0" encoding="utf-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + entries + "</urlset>\n")
@@ -628,7 +636,7 @@ def build(require_try=False, preview_bn=False):
     index_site(site, pages)
     bt_preview(site, pages, status, require_try)
     bn = read(DATA / "bn.json")
-    if preview_bn or bn["reviewed"] is True:
+    if preview_bn or bt_bangla_open():
         for key in pages:
             if key != "try":
                 page = Page(key, pages, status, bn)

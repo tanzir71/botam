@@ -51,7 +51,7 @@
    "id": "bn",
    "label": "বাংলা",
    "to": "bn/",
-   "when": "bn.json reviewed"
+   "when": "bn.json reviewed or publish"
   }
  ],
  "pages": {

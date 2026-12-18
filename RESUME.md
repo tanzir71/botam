@@ -5,7 +5,7 @@
 | Last worked on | 19 December 2026 |
 | Last finished day | Day 6. Offline Web, text sizes, night, language previews, screen walk and hidden Bangla site. Untested on hardware |
 | Next | [Day 7: Nokia ARM build](days/day-07.md). Start only on the next instruction |
-| Started at | Day 6, 2026-12-18 23:24:11 +06:00 |
+| Started at | Day 7, 2026-12-19 00:03:32 +06:00 |
 | Live site | [Overview](https://tanzir71.github.io/botam/) · [Try it](https://tanzir71.github.io/botam/try/) · [Road](https://tanzir71.github.io/botam/road/) |
 | Repository | [tanzir71/botam](https://github.com/tanzir71/botam), public. Push straight to `main`. Pages uses Actions |
 
@@ -22,7 +22,7 @@
 
 | What | When |
 |---|---|
-| Run `py -3 site/build.py --preview-bn --serve`, open `http://localhost:8000/botam/bn/`, review `data/site/bn.json` and `data/strings/bn.json`. Only the owner sets `reviewed` true. | When available |
+| Bangla publication approved separately from language review. English stays default and the switch is available worldwide. | Native review optional |
 | Review the [typing demo](docs/16-launch.md#day-4-typing-demo) and word suggestions. The automated filters may miss names or offensive words. | Before sharing or shipping |
 | Decide whether to use the [Show HN draft](docs/16-launch.md#show-hn) or [maker letter and five companies](docs/16-launch.md#a-letter-to-a-maker). Record decisions and replies in `PROGRESS.md` | Optional. Nothing sent |
 | Set Settings → Social preview to `design/site/link-previews/overview.png` | After Day 1 |

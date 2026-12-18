@@ -92,7 +92,7 @@ preview. See [build instructions](build.md).
 |---|---|
 | Try it, in the header, the footer and the sitemap | `open` in `try.json` is true |
 | Each event and each thing to try | Its own `ready` |
-| বাংলা | `bn.json` exists and `reviewed` is true |
+| বাংলা | `bn.json` has `reviewed` or the owner's explicit `publish` approval. English is the default. The switch stays on the same page. No IP lookup. |
 
 Do not show "coming soon". The Road page already says what is next.
 

@@ -73,9 +73,9 @@ checks the downloads and subsets Anek and Noto for the simulator. Run
 
 For local website review run `python3 site/build.py --preview-bn --serve`
 and open `http://localhost:8000/botam/bn/`. This writes `build/review/`,
-separate from the Pages output. Only the owner can approve `data/site/bn.json`
-after reading it and `data/strings/bn.json`. The regular build leaves out
-the Bangla pages and navigation until `reviewed` is true.
+separate from the Pages output. The owner approved publication before native
+review. `publish` in `data/site/bn.json` records that choice separately from
+`reviewed`. English is the default and `/bn/` opens Bangla.
 
 ## Quiet and routines
 

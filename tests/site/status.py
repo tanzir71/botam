@@ -41,9 +41,14 @@ def bt_test_menu():
     status = build["read"](ROOT / "data/site/status.json")
     public = build["read"](ROOT / "data/site/try.json")["open"]
     pages = build["bt_pages"]()
+    bn = build["read"](ROOT / "data/site/bn.json")
     assert ("try" in pages) == public
     for key in pages:
         page = build["Page"](key, pages, status)
+        target = page.meta["to"]
+        assert (f'href="{page.relative}bn/{target}"' in page.header()) == build["bt_bangla_open"]()
+        translated = build["Page"](key, pages, status, bn)
+        assert f'href="{translated.base}{target}"' in translated.header()
         link = f'href="{page.url("try/")}"'
         for html in (page.header(), page.footer()):
             assert (link in html) == public, key

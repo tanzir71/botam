@@ -16,6 +16,11 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
 
+## Day 7 checks
+
+Owner approved publishing the Bangla pages on GitHub Pages before native review.
+English remains the default. The switch links the corresponding pages worldwide.
+
 ## Day 6 checks
 
 Started 18 December 2026, finished 19 December in Dhaka.
