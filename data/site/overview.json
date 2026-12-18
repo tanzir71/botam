@@ -12,6 +12,7 @@
   ]
  ],
  "day": {
+  "label": "A day with Botam",
   "opens_at": "the visitor's own hour: the last moment that has passed",
   "moments": [
    {
@@ -81,11 +82,11 @@
    "id": "useful",
    "type": "screens",
    "heading": "Useful from the first day",
-   "line": "No store, no account, nothing to install.",
+   "line": "These screens show the design. The phone software is still to be built.",
    "items": [
     {
      "name": "Money, one step at a time",
-     "text": "Choose the person and the amount. It works through the bKash menu and never keeps your PIN.",
+     "text": "A proposed flow through the bKash menu. Choose the person and the amount, then check both.",
      "screen": "money-confirm"
     },
     {
@@ -109,7 +110,7 @@
    "id": "routines-photo",
    "type": "routines",
    "heading": "It acts, then it tells you why",
-   "line": "Routines are data files. A maker can add one without writing C.",
+   "line": "Routines are data files. Each one starts off until you turn it on.",
    "items": [
     {
      "name": "Good morning",

@@ -68,6 +68,33 @@ function bt_check(form) {
     restore();
 }
 
+function bt_day(day) {
+    const times = [...day.querySelectorAll("button")];
+    const screen = document.querySelector(".phone img:last-child");
+    const sentence = day.querySelector("p");
+    function show(button) {
+        times.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        const {skyName, text, screen: src} = button.dataset;
+        day.closest(".hero").dataset.sky = skyName;
+        screen.src = src;
+        screen.alt = text;
+        sentence.textContent = text;
+    }
+    times.forEach((button, i) => {
+        button.disabled = false;
+        button.onfocus = button.onclick = () => show(button);
+        button.onkeydown = event => {
+            if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+            event.preventDefault();
+            const step = event.key === "ArrowLeft" ? -1 : 1;
+            times[(i + step + times.length) % times.length].focus();
+        };
+    });
+    const now = new Date();
+    const minute = 60 * now.getHours() + now.getMinutes();
+    show(times.filter(t => Number(t.dataset.minute) <= minute).pop() || times[times.length - 1]);
+}
+
 async function bt_copy(event) {
     event.preventDefault();
     const link = event.currentTarget;
@@ -83,6 +110,8 @@ if (typeof document === "undefined") {
     module.exports = bt_rule;
 } else {
     bt_menu();
+    const day = document.querySelector(".day");
+    if (day) bt_day(day);
     document.querySelectorAll("[data-copied]").forEach(link => { link.onclick = bt_copy; });
     const form = document.querySelector("[data-fit]");
     if (form) bt_check(form);

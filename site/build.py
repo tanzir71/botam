@@ -112,7 +112,7 @@ class Page:
             items = ""
             for label, to in links:
                 if to.startswith("#"):
-                    if to[1:] not in CHAPTERS:
+                    if to[1:] not in {chapter["id"] for chapter in CHAPTERS}:
                         continue
                     to = "./" + to
                 elif to.endswith("/") and to.strip("/") not in self.pages:
@@ -146,8 +146,26 @@ class Page:
                 f'{self.image("screens/" + screen + ".png", alt, False)}</div>')
 
     def overview(self):
-        moment = self.data["day"]["moments"][3]
-        return self.phone(moment["screen"], moment["text"]), "", ""
+        day = self.data["day"]
+        moments = day["moments"]
+        moment = moments[3]
+        art = self.phone(moment["screen"], moment["text"])
+        times = ""
+        for i, m in enumerate(moments):
+            minute = 60 * m["at"][0] + m["at"][1]
+            times += (f'<button disabled data-minute="{minute}" data-sky-name="{m["sky"]}" '
+                      f'data-screen="img/screens/{m["screen"]}.png" data-text="{esc(m["text"])}" '
+                      f'aria-pressed="{str(i == 3).lower()}">{esc(m["time"])}</button>')
+        extra = (f'<div class="day" role="group" aria-label="{esc(day["label"])}">'
+                 f'<div>{times}</div><p aria-live="polite">{esc(moment["text"])}</p></div>')
+        body = ""
+        for i, chapter in enumerate(CHAPTERS):
+            if chapter["type"] == "screens":
+                content = self.screens(chapter)
+            else:
+                content = self.photos(chapter)
+            body += self.section(chapter["id"], content, i % 2 == 0, chapter)
+        return art, extra, body
 
     def heading(self, block):
         line = esc(block.get("line", ""))
@@ -207,6 +225,22 @@ class Page:
         return (f'<div class="photo"><img loading="lazy" src="{self.base}img/photos/'
                 f'{photo}.webp" alt="">{screen}</div>')
 
+    def photos(self, chapter):
+        items = ""
+        for item in chapter["items"]:
+            if "rows" in item:
+                sentence = ". ".join(value for _, value in item["rows"])
+                caption = self.details(item["rows"])
+            else:
+                sentence = item["text"]
+                caption = f'<p>{esc(sentence)}</p>'
+            pic = self.photo(item, item["name"] + ". " + sentence)
+            items += f'<figure>{pic}<h3>{esc(item["name"])}</h3>{caption}</figure>'
+        return self.row(items, chapter["heading"])
+
+    def details(self, rows):
+        return "".join(f'<p><strong>{esc(k)}</strong>{esc(v)}</p>' for k, v in rows)
+
     def checker(self):
         fit = read(DATA / "fit.json")
         groups = ""
@@ -236,8 +270,7 @@ class Page:
         items = ""
         for item in ways["items"]:
             photo = self.photo(item, item["name"] + ". " + item["works"])
-            lines = "".join(f'<p><strong>{esc(label)}</strong>{esc(item[key])}</p>'
-                            for key, label in ways["labels"].items())
+            lines = self.details((label, item[key]) for key, label in ways["labels"].items())
             items += f'<figure>{photo}<h3>{esc(item["name"])}</h3>{lines}</figure>'
         return art, "", "".join([
             self.checker(),
@@ -339,7 +372,7 @@ class Page:
 <main>{body}</main>{self.footer()}</body></html>"""
 
 
-CHAPTERS = ()
+CHAPTERS = read(DATA / "overview.json")["chapters"][:4]
 
 
 def build():
