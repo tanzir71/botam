@@ -1,0 +1,25 @@
+name: Ask a port question
+description: You are putting Botam on hardware and something is unclear, missing or wrong.
+title: "Port: "
+labels: [port]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste files or text from a chip kit. If your kit is under an agreement, write in private."
+  - type: input
+    id: hardware
+    attributes:
+      label: Chip or board, and its operating system if it has one
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do, and where does it stop?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What the port tests print
+      render: text

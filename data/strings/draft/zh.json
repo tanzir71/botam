@@ -1,0 +1,27 @@
+{
+ "lang": "zh",
+ "name": "中文",
+ "direction": "ltr",
+ "font": "Noto Sans SC",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "选项",
+  "key.open": "打开",
+  "key.back": "返回",
+  "key.torch": "手电筒",
+  "key.menu": "菜单",
+  "key.contacts": "通讯录",
+  "menu.calls": "通话",
+  "menu.messages": "信息",
+  "menu.contacts": "通讯录",
+  "menu.web": "网页",
+  "menu.money": "钱",
+  "menu.music": "音乐",
+  "menu.clock": "时钟",
+  "menu.tools": "工具",
+  "menu.settings": "设置",
+  "home.missed": "{name} 未接来电",
+  "home.new_messages": "{n} 条新信息",
+  "home.alarm_tomorrow": "明天的闹钟"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "lang": "de",
+ "name": "Deutsch",
+ "direction": "ltr",
+ "font": "Anek Bangla",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Optionen",
+  "key.open": "Öffnen",
+  "key.back": "Zurück",
+  "key.torch": "Lampe",
+  "key.menu": "Menü",
+  "key.contacts": "Kontakte",
+  "menu.calls": "Anrufe",
+  "menu.messages": "Nachrichten",
+  "menu.contacts": "Kontakte",
+  "menu.web": "Web",
+  "menu.money": "Geld",
+  "menu.music": "Musik",
+  "menu.clock": "Uhr",
+  "menu.tools": "Extras",
+  "menu.settings": "Einstellungen",
+  "home.missed": "{name}, verpasst",
+  "home.new_messages": "{n} neue Nachrichten",
+  "home.alarm_tomorrow": "Wecker morgen",
+  "home.new_messages_short": "{n} neue SMS",
+  "key.names": "Namen"
+ }
+}

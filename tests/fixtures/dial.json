@@ -1,0 +1,129 @@
+{
+ "keymaps": [
+  "data/keymaps/latin.json",
+  "data/keymaps/bn.json"
+ ],
+ "contacts": [
+  {
+   "name": "Rahim Uddin",
+   "number": "01712000118",
+   "last": 90
+  },
+  {
+   "name": "Rahima Khala",
+   "number": "01819000402",
+   "last": 50
+  },
+  {
+   "name": "Saima Apa",
+   "number": "01911000377",
+   "last": 40
+  },
+  {
+   "name": "Courier",
+   "number": "01724000010",
+   "last": 80
+  },
+  {
+   "name": "রহিমা বেগম",
+   "number": "01555000120",
+   "last": 10
+  },
+  {
+   "name": "Karim Rahman",
+   "number": "01633000900",
+   "last": 95
+  },
+  {
+   "name": "ঢাকা অফিস",
+   "number": "01600000111",
+   "last": 5
+  }
+ ],
+ "cases": [
+  {
+   "query": "724",
+   "names": [
+    "Rahim Uddin",
+    "Rahima Khala",
+    "Saima Apa",
+    "রহিমা বেগম",
+    "Karim Rahman",
+    "Courier"
+   ],
+   "spans": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     6,
+     9
+    ],
+    null
+   ]
+  },
+  {
+   "query": "0171",
+   "names": [
+    "Rahim Uddin"
+   ],
+   "spans": [
+    null
+   ]
+  },
+  {
+   "query": "7644",
+   "names": [
+    "রহিমা বেগম"
+   ],
+   "spans": [
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "query": "9999",
+   "names": [],
+   "spans": []
+  },
+  {
+   "query": "342",
+   "names": [
+    "ঢাকা অফিস"
+   ],
+   "spans": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "query": "34252",
+   "names": [
+    "ঢাকা অফিস"
+   ],
+   "spans": [
+    [
+     0,
+     4
+    ]
+   ]
+  }
+ ]
+}

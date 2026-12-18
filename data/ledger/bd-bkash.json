@@ -1,0 +1,5 @@
+{"provider": "bKash", "country": "BD", "currency": "BDT", "status": "unverified, replace with patterns from real messages", "senders": ["bKash"],
+ "patterns": [
+  {"id": "received", "direction": "in", "regex": "received (?:deposit |payment )?(?:of )?Tk ?(?P<amount>[\\d,.]*\\d) from (?P<party>[^.]+?)\\..*?(?:Fee Tk ?(?P<fee>[\\d,.]*\\d)\\. ?)?Balance Tk ?(?P<balance>[\\d,.]*\\d)\\. ?TrxID (?P<txid>\\w+)"},
+  {"id": "sent", "direction": "out", "regex": "Send Money Tk ?(?P<amount>[\\d,.]*\\d) to (?P<party>\\d+) successful.*?Fee Tk ?(?P<fee>[\\d,.]*\\d)\\. ?Balance Tk ?(?P<balance>[\\d,.]*\\d)\\. ?TrxID (?P<txid>\\w+)"},
+  {"id": "cash_out", "direction": "out", "regex": "Cash Out Tk ?(?P<amount>[\\d,.]*\\d) to (?P<party>\\d+) successful.*?Fee Tk ?(?P<fee>[\\d,.]*\\d)\\. ?Balance Tk ?(?P<balance>[\\d,.]*\\d)\\. ?TrxID (?P<txid>\\w+)"}]}

@@ -1,0 +1,42 @@
+name: Add your phone or board
+description: Tell us what is inside it. The chip name alone is enough.
+title: "Phone: "
+labels: [phone]
+body:
+  - type: markdown
+    attributes:
+      value: "Cover the IMEI in every photo. It is the 15 digit number on the label."
+  - type: input
+    id: model
+    attributes:
+      label: Maker and exact model
+      placeholder: Symphony Evo 10, or Nokia 110 4G TA-1543
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip, if you know it
+      placeholder: Unisoc T107
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Screen
+      options: ["240 × 320", "128 × 160", "Another size", "Not sure"]
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network
+      options: ["4G", "2G only", "Not sure"]
+  - type: dropdown
+    id: have
+    attributes:
+      label: What do you have?
+      options: ["Only the phone", "A board", "The chip maker’s kit", "I make or sell this phone"]
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: The label under the battery, the menu that shows the software version, where you bought it and for how much.

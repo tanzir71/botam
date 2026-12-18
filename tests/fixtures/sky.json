@@ -1,0 +1,294 @@
+{
+ "sun": [
+  {
+   "place": "Dhaka",
+   "lat": 23.8103,
+   "lon": 90.4125,
+   "utc_offset_h": 6,
+   "date": [
+    2026,
+    12,
+    18
+   ],
+   "want": [
+    395,
+    1035
+   ]
+  },
+  {
+   "place": "Dhaka",
+   "lat": 23.8103,
+   "lon": 90.4125,
+   "utc_offset_h": 6,
+   "date": [
+    2026,
+    6,
+    21
+   ],
+   "want": [
+    312,
+    1128
+   ]
+  },
+  {
+   "place": "Cox's Bazar",
+   "lat": 21.4272,
+   "lon": 92.0058,
+   "utc_offset_h": 6,
+   "date": [
+    2026,
+    12,
+    18
+   ],
+   "want": [
+    384,
+    1034
+   ]
+  },
+  {
+   "place": "Karachi",
+   "lat": 24.8607,
+   "lon": 67.0011,
+   "utc_offset_h": 5,
+   "date": [
+    2026,
+    12,
+    18
+   ],
+   "want": [
+    431,
+    1067
+   ]
+  },
+  {
+   "place": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "utc_offset_h": 7,
+   "date": [
+    2026,
+    12,
+    18
+   ],
+   "want": [
+    335,
+    1084
+   ]
+  },
+  {
+   "place": "Hanoi",
+   "lat": 21.0285,
+   "lon": 105.8542,
+   "utc_offset_h": 7,
+   "date": [
+    2026,
+    3,
+    20
+   ],
+   "want": [
+    361,
+    1088
+   ]
+  },
+  {
+   "place": "Nairobi",
+   "lat": -1.2864,
+   "lon": 36.8172,
+   "utc_offset_h": 3,
+   "date": [
+    2026,
+    9,
+    1
+   ],
+   "want": [
+    390,
+    1116
+   ]
+  }
+ ],
+ "sky": [
+  {
+   "minute": 300,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "night",
+    null
+   ]
+  },
+  {
+   "minute": 360,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "dawn",
+    0.0
+   ]
+  },
+  {
+   "minute": 410,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "dawn",
+    0.023
+   ]
+  },
+  {
+   "minute": 510,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "morning",
+    0.18
+   ]
+  },
+  {
+   "minute": 642,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "morning",
+    0.386
+   ]
+  },
+  {
+   "minute": 816,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "day",
+    0.658
+   ]
+  },
+  {
+   "minute": 1025,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "dusk",
+    0.984
+   ]
+  },
+  {
+   "minute": 1060,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "dusk",
+    1.0
+   ]
+  },
+  {
+   "minute": 1188,
+   "rise": 395,
+   "set": 1035,
+   "want": [
+    "night",
+    null
+   ]
+  }
+ ],
+ "colours": [
+  {
+   "setting": "sun",
+   "minute": 816,
+   "rise": 395,
+   "set": 1035,
+   "mode": null,
+   "want": "day"
+  },
+  {
+   "setting": "sun",
+   "minute": 1188,
+   "rise": 395,
+   "set": 1035,
+   "mode": null,
+   "want": "night"
+  },
+  {
+   "setting": "day",
+   "minute": 1188,
+   "rise": 395,
+   "set": 1035,
+   "mode": null,
+   "want": "day"
+  },
+  {
+   "setting": [
+    1320,
+    360
+   ],
+   "minute": 1350,
+   "rise": 395,
+   "set": 1035,
+   "mode": null,
+   "want": "night"
+  },
+  {
+   "setting": [
+    1320,
+    360
+   ],
+   "minute": 700,
+   "rise": 395,
+   "set": 1035,
+   "mode": null,
+   "want": "day"
+  },
+  {
+   "setting": "day",
+   "minute": 700,
+   "rise": 395,
+   "set": 1035,
+   "mode": "sleep",
+   "want": "night"
+  }
+ ],
+ "tints": [
+  {
+   "ink": "#07323B",
+   "mark": "#FFB000",
+   "want": {
+    "night": "#041C20",
+    "dawn": "#503E53",
+    "morning": "#0C5E6B",
+    "day": "#0A4D68",
+    "dusk": "#3F4A6F"
+   }
+  },
+  {
+   "ink": "#1B2559",
+   "mark": "#FFC53D",
+   "want": {
+    "night": "#0F1431",
+    "dawn": "#5B3763",
+    "morning": "#16577A",
+    "day": "#154678",
+    "dusk": "#48447D"
+   }
+  },
+  {
+   "ink": "#0C3B2A",
+   "mark": "#FFD34D",
+   "want": {
+    "night": "#072017",
+    "dawn": "#53424B",
+    "morning": "#0F6262",
+    "day": "#0D525E",
+    "dusk": "#414E68"
+   }
+  },
+  {
+   "ink": "#2B2B33",
+   "mark": "#7FE3C1",
+   "want": {
+    "night": "#18181C",
+    "dawn": "#633A4F",
+    "morning": "#1E5A67",
+    "day": "#1E4A63",
+    "dusk": "#50476C"
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Botam USSD recipe", "type": "object", "additionalProperties": false,
+ "required": ["id", "provider", "country", "label", "code", "evidence", "slots", "steps"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^[a-z0-9_.]+$"},
+  "provider": {"type": "string"}, "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+  "label": {"type": "object", "required": ["en"], "additionalProperties": {"type": "string"}},
+  "code": {"type": "string", "pattern": "^[*#][0-9*#]+#$"},
+  "evidence": {"type": "object", "required": ["code", "steps"], "additionalProperties": false,
+   "properties": {"code": {"enum": ["official_page", "real_sim", "unverified"]}, "code_source": {"type": "string"},
+                  "steps": {"enum": ["real_sim", "unverified"]}, "checked_on": {"type": "string", "format": "date"}}},
+  "slots": {"type": "array", "items": {"type": "object", "required": ["id", "type", "label"], "additionalProperties": false,
+   "properties": {"id": {"type": "string"}, "type": {"enum": ["phone", "amount", "text"]}, "label": {"type": "object", "required": ["en"]},
+                  "optional": {"type": "boolean"}, "pattern": {"type": "string"}}}},
+  "steps": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["when"], "additionalProperties": false,
+   "properties": {"when": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "optional": {"type": "boolean"},
+                  "pick": {"type": "array", "items": {"type": "string"}}, "slot": {"type": "string"}, "digits": {"type": "boolean"}, "empty": {"type": "string"},
+                  "secret": {"type": "string"}, "echo": {"type": "array", "items": {"type": "string"}}, "finish": {"type": "boolean"}},
+   "oneOf": [{"required": ["pick"]}, {"required": ["slot"]}, {"required": ["secret"]}, {"required": ["finish"]}]}}}}

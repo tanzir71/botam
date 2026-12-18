@@ -1,0 +1,117 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Botam device file",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "names",
+  "port",
+  "soc",
+  "ram_mb",
+  "screen",
+  "keys",
+  "tier",
+  "tested"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "names": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "port": {
+   "enum": [
+    "sim",
+    "handheld",
+    "quecopen",
+    "maker"
+   ]
+  },
+  "soc": {
+   "type": "string"
+  },
+  "ram_mb": {
+   "type": "number"
+  },
+  "screen": {
+   "type": "object",
+   "required": [
+    "width",
+    "height",
+    "ppi"
+   ],
+   "properties": {
+    "width": {
+     "enum": [
+      240,
+      128
+     ]
+    },
+    "height": {
+     "enum": [
+      320,
+      160
+     ]
+    },
+    "ppi": {
+     "type": "integer"
+    },
+    "touch": {
+     "type": "boolean"
+    }
+   }
+  },
+  "keys": {
+   "type": "object",
+   "description": "platform scan code to Botam key name",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "missing_keys": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "tier": {
+   "enum": [
+    "release",
+    "works",
+    "experiment",
+    "planned"
+   ]
+  },
+  "tested": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "pass",
+     "fail",
+     "untested"
+    ]
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "missing_caps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

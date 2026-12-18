@@ -1,0 +1,96 @@
+{
+ "note": "After something happens, the phone offers the one thing people usually do next, from another app. Never more than three. Left alone, it goes away in 8 seconds. It never acts by itself.",
+ "steps": [
+  {
+   "after": "call_ended",
+   "if": "number not saved and the call lasted 20 seconds",
+   "offer": [
+    "save_by_voice",
+    "save",
+    "block"
+   ]
+  },
+  {
+   "after": "missed_call",
+   "if": "any",
+   "offer": [
+    "call",
+    "text",
+    "remind_later"
+   ]
+  },
+  {
+   "after": "mode_ended",
+   "if": "someone called",
+   "offer": [
+    "call_list"
+   ]
+  },
+  {
+   "after": "sms",
+   "if": "has a time or a day",
+   "offer": [
+    "remind"
+   ]
+  },
+  {
+   "after": "sms",
+   "if": "has a phone number",
+   "offer": [
+    "call",
+    "save"
+   ]
+  },
+  {
+   "after": "sms",
+   "if": "has a one time code",
+   "offer": [
+    "show_large"
+   ]
+  },
+  {
+   "after": "sms",
+   "if": "matches a ledger pattern",
+   "offer": [
+    "open_ledger"
+   ]
+  },
+  {
+   "after": "calculator",
+   "if": "shows a result",
+   "offer": [
+    "send_money",
+    "add_to_ledger"
+   ]
+  },
+  {
+   "after": "voice_note",
+   "if": "saved",
+   "offer": [
+    "play_at_a_time",
+    "save_as_contact_name"
+   ]
+  },
+  {
+   "after": "charger_off",
+   "if": "after dark",
+   "offer": [
+    "torch"
+   ]
+  },
+  {
+   "after": "torch_on",
+   "if": "left on for 10 minutes",
+   "offer": [
+    "turn_off"
+   ]
+  },
+  {
+   "after": "alarm_stopped",
+   "if": "morning",
+   "offer": [
+    "today"
+   ]
+  }
+ ]
+}

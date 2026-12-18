@@ -1,0 +1,28 @@
+{
+ "id": "sim-128x160",
+ "names": [
+  "Small simulator"
+ ],
+ "port": "sim",
+ "soc": "host",
+ "ram_mb": 4,
+ "screen": {
+  "width": 128,
+  "height": 160,
+  "ppi": 114
+ },
+ "keys": {},
+ "tier": "planned",
+ "tested": {
+  "calls": "untested",
+  "volte": "untested",
+  "sms": "untested",
+  "ussd_one": "untested",
+  "ussd_menu": "untested",
+  "alarm_from_sleep": "untested",
+  "emergency_call": "untested",
+  "idle_current": "untested",
+  "keys_all": "untested",
+  "web": "untested"
+ }
+}

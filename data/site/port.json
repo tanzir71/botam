@@ -1,0 +1,135 @@
+{
+ "title": "Put it on your phone",
+ "intro": "Copy the template, fill in the screen, the clock and the keys, and run the tests. It builds from the first minute, because every feature starts switched off.",
+ "actions": [
+  [
+   "Open the template",
+   "repo:ports/template"
+  ],
+  [
+   "Read the full guide",
+   "repo:docs/12-maker-guide.md"
+  ]
+ ],
+ "terminal": {
+  "command": "cc -std=c11 -Icore/include \\\n   ports/template/*.c tests/port/*.c \\\n   -o porttest && ./porttest -v",
+  "middle": "pass  flush takes every line\npass  key reads back\npass  a path with .. is refused\nskip  messages are off\nskip  alarms from sleep are off",
+  "end": "passed 67, failed 0, skipped 8\nbroken ports caught: 13 of 13",
+  "note": "Real output. Run the same command again before each release and paste what it prints.",
+  "command_phone": "cc -std=c11 -Icore/include \\\n  ports/template/*.c \\\n  tests/port/*.c \\\n  -o porttest && ./porttest -v",
+  "middle_phone": "pass  flush takes every line\npass  key reads back\nskip  messages are off"
+ },
+ "steps": {
+  "heading": "Five steps",
+  "line": "44 functions in all. Leave out what you do not have, and Botam hides that feature.",
+  "columns": [
+   "Step",
+   "You fill in",
+   "You can then",
+   "How you know"
+  ],
+  "rows": [
+   [
+    "1  Screen and keys",
+    "Draw a rectangle, tell the time, report a key",
+    "See and use every screen",
+    "Every key is seen once"
+   ],
+   [
+    "2  Storage",
+    "Save a setting and a file",
+    "Restart and lose nothing",
+    "Pull the battery while it saves"
+   ],
+   [
+    "3  Calls and texts",
+    "Dial, answer, hang up and send",
+    "Use it as a phone",
+    "Call and text on each local network"
+   ],
+   [
+    "4  Alarms, sound and USSD",
+    "Wake, play a file, answer a menu",
+    "Wake up, hear it, send money",
+    "100 alarms out of 100, from sleep"
+   ],
+   [
+    "5  The extras",
+    "Torch, radio, vibration, hotspot, data",
+    "Use what your hardware has",
+    "Open each one in Tools"
+   ]
+  ]
+ },
+ "loop": {
+  "heading": "The main loop",
+  "line": "This is all that runs. You do not need an operating system. The modem, the keypad and your interrupts put events in a queue, and one thread reads them.",
+  "code": "bt_port port;\nmy_port_init(&port, &my_state);\nbt_core *core = my_alloc(bt_core_size());\nbt_core_init(core, &port, my_heap, port.device.core_heap_bytes);\n\nfor (;;) {\n    uint32_t wait = bt_core_step(core);   /* draws what changed */\n    bt_event ev;\n    while (my_queue_get(&ev, wait)) {     /* sleeps until an event */\n        bt_core_post(core, &ev);\n        wait = 0;\n    }\n}",
+  "code_phone": "bt_core_init(core, &port,\n    my_heap, heap_bytes);\n\nfor (;;) {\n  uint32_t wait = bt_core_step(core);\n  bt_event ev;\n  while (my_queue_get(&ev, wait)) {\n    bt_core_post(core, &ev);\n    wait = 0;\n  }\n}"
+ },
+ "owns": {
+  "heading": "What stays yours",
+  "line": "Nothing here needs your modem source or your keys.",
+  "lists": [
+   {
+    "name": "Yours, and it can stay private",
+    "items": [
+     "The port",
+     "Modem software and drivers",
+     "Calibration and signing keys",
+     "Your name, logo and packaging"
+    ]
+   },
+   {
+    "name": "Shared, and open",
+    "items": [
+     "The core",
+     "The contract between core and port",
+     "Scam rules and money recipes",
+     "The words, in every language"
+    ]
+   },
+   {
+    "name": "The licence, in short",
+    "items": [
+     "Apache 2.0. You may change it and sell phones with it.",
+     "Keep the licence text, and list it in About.",
+     "You do not have to publish your changes."
+    ]
+   }
+  ]
+ },
+ "yours": {
+  "heading": "Two colours and a name",
+  "line": "One small file for each phone. Botam works out the other colours, and refuses a pair that is hard to read.",
+  "file": "{\n  \"maker\": \"Shobuj\",\n  \"model\": \"S1 4G\",\n  \"theme\": {\n    \"ink\": \"#0C3B2A\",\n    \"mark\": \"#FFD34D\"\n  },\n  \"languages\": [\"bn\", \"en\"]\n}",
+  "picture": "shobuj-screens.png",
+  "file_phone": "{\n  \"maker\": \"Shobuj\",\n  \"model\": \"S1 4G\",\n  \"theme\": { \"ink\": \"#0C3B2A\",\n             \"mark\": \"#FFD34D\" },\n  \"languages\": [\"bn\", \"en\"]\n}"
+ },
+ "fixed": {
+  "heading": "Not settings, on purpose",
+  "line": "A product file cannot switch these off. The Botam name stands for them.",
+  "items": [
+   "Emergency calls",
+   "Alarms and disaster alerts",
+   "Scam warnings",
+   "The check before money is sent",
+   "PIN rules",
+   "Read aloud"
+  ]
+ },
+ "stuck": {
+  "heading": "Stuck on something?",
+  "line": "Ask in the open, so the next maker finds the answer. Write in private if your kit is under an agreement. Never post files from a chip kit.",
+  "actions": [
+   [
+    "Ask a port question",
+    "issue:port"
+   ],
+   [
+    "Write in private",
+    "private"
+   ]
+  ]
+ }
+}

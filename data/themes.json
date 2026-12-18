@@ -1,0 +1,59 @@
+{
+ "note": "Colour pairs a person can pick. A maker's own pair comes first. Every other colour is worked out from these two by theme() and sky_colours().",
+ "themes": [
+  {
+   "id": "petrol",
+   "name": {
+    "en": "Petrol",
+    "bn": "পেট্রোল"
+   },
+   "ink": "#07323B",
+   "mark": "#FFB000"
+  },
+  {
+   "id": "neel",
+   "name": {
+    "en": "Neel",
+    "bn": "নীল"
+   },
+   "ink": "#1B2559",
+   "mark": "#FFC53D"
+  },
+  {
+   "id": "shobuj",
+   "name": {
+    "en": "Shobuj",
+    "bn": "সবুজ"
+   },
+   "ink": "#0C3B2A",
+   "mark": "#FFD34D"
+  },
+  {
+   "id": "dhushor",
+   "name": {
+    "en": "Dhushor",
+    "bn": "ধূসর"
+   },
+   "ink": "#2B2B33",
+   "mark": "#7FE3C1"
+  },
+  {
+   "id": "begun",
+   "name": {
+    "en": "Begun",
+    "bn": "বেগুনি"
+   },
+   "ink": "#3A1C3F",
+   "mark": "#FFC94D"
+  },
+  {
+   "id": "dhan",
+   "name": {
+    "en": "Dhan",
+    "bn": "ধান"
+   },
+   "ink": "#2F3312",
+   "mark": "#FFD84A"
+  }
+ ]
+}

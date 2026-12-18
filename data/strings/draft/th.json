@@ -1,0 +1,27 @@
+{
+ "lang": "th",
+ "name": "ไทย",
+ "direction": "ltr",
+ "font": "Noto Sans Thai",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "ตัวเลือก",
+  "key.open": "เปิด",
+  "key.back": "กลับ",
+  "key.torch": "ไฟฉาย",
+  "key.menu": "เมนู",
+  "key.contacts": "รายชื่อ",
+  "menu.calls": "โทร",
+  "menu.messages": "ข้อความ",
+  "menu.contacts": "รายชื่อ",
+  "menu.web": "เว็บ",
+  "menu.money": "เงิน",
+  "menu.music": "เพลง",
+  "menu.clock": "นาฬิกา",
+  "menu.tools": "เครื่องมือ",
+  "menu.settings": "ตั้งค่า",
+  "home.missed": "{name} ไม่ได้รับสาย",
+  "home.new_messages": "ข้อความใหม่ {n}",
+  "home.alarm_tomorrow": "ปลุกพรุ่งนี้"
+ }
+}

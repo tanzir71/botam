@@ -1,0 +1,178 @@
+{
+ "title": "Will it run on your phone?",
+ "intro": "Botam needs a button phone with a colour screen, number keys and 4 MB of memory to spare. Most 4G button phones should have that. None has been tried yet.",
+ "actions": [
+  [
+   "Check your phone",
+   "#check"
+  ],
+  [
+   "See the chips",
+   "#chips"
+  ]
+ ],
+ "hero_phones": [
+  "home",
+  "s128-home"
+ ],
+ "check": {
+  "heading": "Check yours",
+  "line": "Four questions. Nothing you choose leaves this page.",
+  "logic": "fit.json"
+ },
+ "needs": {
+  "heading": "What it needs",
+  "line": "The least a phone can have. An operating system is not on the list.",
+  "rows": [
+   [
+    "Screen",
+    "Colour, 128 to 320 wide and 128 to 400 high",
+    "Botam works out the layout. You write none."
+   ],
+   [
+    "Memory",
+    "4 MB free for Botam",
+    "The picture buffer is inside that."
+   ],
+   [
+    "Code space",
+    "768 KB",
+    "Our own limit for every phone build."
+   ],
+   [
+    "Storage",
+    "About 1 MB, and room for messages",
+    "Fonts for Bangla with Latin take 435 KB."
+   ],
+   [
+    "Keys",
+    "0 to 9, *, #, up, down, centre, two softkeys, call and end",
+    "Left, right, SOS, torch, camera and volume are used if they are there."
+   ],
+   [
+    "Modem",
+    "Calls and SMS",
+    "Guided money also needs to answer a USSD menu."
+   ],
+   [
+    "Compiler",
+    "C11, and C++ for the text library",
+    "One thread that waits on a queue is enough."
+   ]
+  ]
+ },
+ "chips": {
+  "heading": "What is inside 4G button phones",
+  "line": "From 52 models listed for India, Bangladesh, Pakistan and Vietnam. Models, not sales.",
+  "columns": [
+   "Chip",
+   "Found in",
+   "Memory",
+   "Does it suit?"
+  ],
+  "rows": [
+   [
+    "Unisoc T107, T117 and T127",
+    "27 of the 52. Nokia 110 4G, Symphony Evo 10",
+    "48 to 64 MB",
+    "Should fit. Needs the maker’s kit"
+   ],
+   [
+    "ASR 3602 and 3603",
+    "25 of the 52, mostly small Indian brands",
+    "16 MB in one published design",
+    "Should fit, with less to spare"
+   ],
+   [
+    "Unisoc UIS8910",
+    "The HMD 101 4G, and Quectel boards that anyone can buy",
+    "4 to 6.5 MB for your program",
+    "Our first choice for testing calls"
+   ],
+   [
+    "ESP32-S3 with 8 MB",
+    "Hobby boards",
+    "8 MB",
+    "Screen and keys. It cannot call"
+   ],
+   [
+    "Unisoc SC6531E, MediaTek MT6261",
+    "Most 2G phones",
+    "4 MB",
+    "No. Too little memory, and no 4G"
+   ]
+  ],
+  "source": "docs/research-notes/hardware_market.md"
+ },
+ "sizes": {
+  "heading": "One set of rules, any screen",
+  "line": "Shown pixel for pixel. The main designs are 240 × 320 and 128 × 160, and every other size follows from them.",
+  "line_phone": "The main designs are 240 × 320 and 128 × 160, and every other size follows from them.",
+  "items": [
+   {
+    "screen": "s128-home",
+    "name": "128 × 160",
+    "text": "The cheapest phones"
+   },
+   {
+    "screen": "s176x220-home",
+    "name": "176 × 220",
+    "text": "One more row"
+   },
+   {
+    "screen": "s240x240-home",
+    "name": "240 × 240",
+    "text": "Square phones"
+   },
+   {
+    "screen": "s320x240-home",
+    "name": "320 × 240",
+    "text": "Wide phones"
+   }
+  ]
+ },
+ "ways": {
+  "heading": "Three ways to try it first",
+  "line": "None is ready today. The first one needs no hardware at all.",
+  "items": [
+   {
+    "name": "In your browser",
+    "photo": "fit-browser.jpg",
+    "screen": "s128-home",
+    "works": "Every screen, with a pretend network",
+    "missing": "The feel of real keys",
+    "today": "Next to be built"
+   },
+   {
+    "name": "On a Nokia you own",
+    "photo": "fit-nokia.jpg",
+    "screen": "s128-messages",
+    "works": "Screen and keys, until you pull the battery",
+    "missing": "Calls, sound and sleep",
+    "today": "Planned. Not tried yet"
+   },
+   {
+    "name": "On a board",
+    "photo": "fit-board.jpg",
+    "screen": "s128-incoming-call",
+    "works": "Calls and texts, going by its manual",
+    "missing": "A case, a battery and approval",
+    "today": "Needs a licence answer first"
+   }
+  ]
+ },
+ "tell": {
+  "heading": "Tell us what you have",
+  "line": "The name of the chip is enough to start, or a photo of the label under the battery. Cover the IMEI first.",
+  "actions": [
+   [
+    "Add your phone",
+    "issue:phone"
+   ],
+   [
+    "Write in private",
+    "private"
+   ]
+  ]
+ }
+}

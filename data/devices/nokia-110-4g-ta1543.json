@@ -1,0 +1,32 @@
+{
+ "id": "nokia-110-4g-ta1543",
+ "names": [
+  "Nokia 110 4G"
+ ],
+ "port": "handheld",
+ "soc": "UMS9117 family, T107",
+ "ram_mb": 48,
+ "screen": {
+  "width": 128,
+  "height": 160,
+  "ppi": 114
+ },
+ "keys": {},
+ "tier": "planned",
+ "tested": {
+  "calls": "untested",
+  "volte": "untested",
+  "sms": "untested",
+  "ussd_one": "untested",
+  "ussd_menu": "untested",
+  "alarm_from_sleep": "untested",
+  "emergency_call": "untested",
+  "idle_current": "untested",
+  "keys_all": "untested",
+  "web": "untested"
+ },
+ "sources": [
+  "https://github.com/ilyakurdyukov/fpdoom"
+ ],
+ "notes": "On fpdoom's tested list with screen ST7735P3. ram_mb is a guess, read it with the probe. Screen, keys and USB only: no calls."
+}

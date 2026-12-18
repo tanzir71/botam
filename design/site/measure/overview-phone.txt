@@ -1,0 +1,609 @@
+overview-phone, Figma 49:2522. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[hero]  0,0 390x716  sky/day
+  [text]  24,84 342x213
+    "A button phone with good habits"  24,84 342x74  32/37 SemiBold  text/on-stage
+    "An open source system that phone makers can put on their own button phones. It goes quiet for prayer, spots scams and helps with mobile money."  24,170 342x69  15/23 Regular  text/on-stage
+    [actions]  24,261 288x36
+      [button]  24,261 160x36  bg/screen radius 4
+        "Read the maker guide"  40,269 128x20  14/20 Medium  text/primary
+      "Check your phone"  208,269 104x20  14/20 Medium  text/on-stage
+  [one day on the sun line]  24,332 342x66
+    [Rectangle]  24,366 342x1  text/on-stage
+    [Rectangle]  24,366 198x1  text/on-stage
+    "5:15"  24,332 23x21  14/21 Regular  text/on-stage
+    "9:58"  86,332 26x21  14/21 Regular  text/on-stage
+    "1:15"  148,332 20x21  14/21 Regular  text/on-stage
+    "1:36"  211,332 22x21  14/21 Regular  text/on-stage
+    "5:05"  273,332 26x21  14/21 Regular  text/on-stage
+    "10:30"  335,332 31x21  14/21 Regular  text/on-stage
+    [Ellipse]  218,362 9x9  accent/mark
+    "Texts back the people who called"  24,377 190x21  14/21 Regular  text/on-stage
+  PHONE (Phone and keys)  53,440 284.1x685.9
+  SITE HEADER, PHONE  0,0 390x64
+[useful from the first day]  0,716 390x861  bg/raised
+  [heading]  24,776 342x56
+    "Useful from the first day"  24,776 342x29  23/29 SemiBold  text/primary
+    "No store, no account, nothing to install."  24,809 342x23  15/23 Regular  text/secondary
+  [two by two]  24,860 342x657
+    [row]  24,860 342x324
+      [Money, one step at a time]  24,860 162x324
+        SCREEN money-confirm.png  24,860 162x216
+        "Money, one step at a time"  24,1088 162x20  14/20 SemiBold  text/primary
+        "Choose the person and the amount. It works through the bKash menu and never keeps your PIN."  24,1108 162x76  13/19 Regular  text/secondary
+      [It spots the trick]  204,860 162x324
+        SCREEN message-scam.png  204,860 162x216
+        "It spots the trick"  204,1088 162x20  14/20 SemiBold  text/primary
+        "Scam texts and first calls from strangers get a warning, with the reason in plain words."  204,1108 162x76  13/19 Regular  text/secondary
+    [row]  24,1212 342x305
+      [Save a name by saying it]  24,1212 162x305
+        SCREEN say-name.png  24,1212 162x216
+        "Save a name by saying it"  24,1440 162x20  14/20 SemiBold  text/primary
+        "After a new call, speak the name. You hear it the next time they ring."  24,1460 162x57  13/19 Regular  text/secondary
+      [Type Bangla by sound]  204,1212 162x305
+        SCREEN message-write.png  204,1212 162x216
+        "Type Bangla by sound"  204,1440 162x20  14/20 SemiBold  text/primary
+        "Press the sounds b a r i and it writes বাড়ি. One press for each."  204,1460 162x57  13/19 Regular  text/secondary
+[it acts, then it tells you why]  0,1577 390x527  bg/screen
+  [heading]  24,1633 342x79
+    "It acts, then it tells you why"  24,1633 342x29  23/29 SemiBold  text/primary
+    "Routines are data files. A maker can add one without writing C."  24,1666 342x46  15/23 Regular  text/secondary
+  [three routines, swipe]  24,1738 902x310
+    [Good morning]  24,1738 290x310
+      [photo, morning]  24,1738 290x184   PHOTO
+        [screen]  40,1748 138x170  sky/night radius 8
+          SCREEN s128-good-morning.png  45,1753 128x160
+      "Good morning"  24,1930 85x20  14/20 SemiBold  text/primary
+      [rows]  24,1958 290x90
+        [When]  24,1958 290x30
+          "When"  24,1964 52x19  13/19 Medium  text/primary
+          "You stop the alarm"  88,1964 226x19  13/19 Regular  text/secondary
+        [Does]  24,1988 290x30
+          "Does"  24,1994 52x19  13/19 Medium  text/primary
+          "Reads out the time and what is due today"  88,1994 226x19  13/19 Regular  text/secondary
+        [Ends]  24,2018 290x30
+          "Ends"  24,2024 52x19  13/19 Medium  text/primary
+          "At the end, or when you hold *"  88,2024 226x19  13/19 Regular  text/secondary
+    [Text back missed calls]  330,1738 290x310
+      [photo, doorway]  330,1738 290x184   PHOTO
+        [screen]  346,1748 138x170  sky/night radius 8
+          SCREEN s128-routine-text-back.png  351,1753 128x160
+      "Text back missed calls"  330,1930 132x20  14/20 SemiBold  text/primary
+      [rows]  330,1958 290x90
+        [When]  330,1958 290x30
+          "When"  330,1964 52x19  13/19 Medium  text/primary
+          "A contact rings for 10 seconds or more"  394,1964 226x19  13/19 Regular  text/secondary
+        [Does]  330,1988 290x30
+          "Does"  330,1994 52x19  13/19 Medium  text/primary
+          "Texts them, at most once in two hours"  394,1994 226x19  13/19 Regular  text/secondary
+        [Ends]  330,2018 290x30
+          "Ends"  330,2024 52x19  13/19 Medium  text/primary
+          "When you switch it off"  394,2024 226x19  13/19 Regular  text/secondary
+    [Charging stops after dark]  636,1738 290x310
+      [photo, night]  636,1738 290x184   PHOTO
+        [screen]  652,1748 138x170  sky/night radius 8
+          SCREEN s128-power-cut.png  657,1753 128x160
+      "Charging stops after dark"  636,1930 153x20  14/20 SemiBold  text/primary
+      [rows]  636,1958 290x90
+        [When]  636,1958 290x30
+          "When"  636,1964 52x19  13/19 Medium  text/primary
+          "Charging stops between 6 pm and 6 am"  700,1964 226x19  13/19 Regular  text/secondary
+        [Does]  636,1988 290x30
+          "Does"  636,1994 52x19  13/19 Medium  text/primary
+          "Offers the torch, or lights it by itself"  700,1994 226x19  13/19 Regular  text/secondary
+        [Ends]  636,2018 290x30
+          "Ends"  636,2024 52x19  13/19 Medium  text/primary
+          "After 2 minutes"  700,2024 226x19  13/19 Regular  text/secondary
+[start]  0,2104 390x458  bg/raised
+  [heading]  24,2160 342x79
+    "It starts with a key"  24,2160 342x29  23/29 SemiBold  text/primary
+    "The key, the ring, and the sun at the real hour. The colour is that hour’s sky."  24,2193 342x46  15/23 Regular  text/secondary
+  [three hours]  24,2265 902x241
+    [Dawn]  24,2265 290x241
+      [photo, dawn]  24,2265 290x190   PHOTO
+        [screen]  38,2280.3 123x160.7  sky/night radius 8
+          SCREEN start-dawn.png  43,2285.3 113x150.7
+      "Dawn"  24,2467 290x20  14/20 SemiBold  text/primary
+      "The sun has just come up, so it sits on the left."  24,2487 290x19  13/19 Regular  text/secondary
+    [Dusk]  330,2265 290x241
+      [photo, dusk]  330,2265 290x190   PHOTO
+        [screen]  344,2280.3 123x160.7  sky/night radius 8
+          SCREEN start-dusk.png  349,2285.3 113x150.7
+      "Dusk"  330,2467 290x20  14/20 SemiBold  text/primary
+      "By evening it has crossed over to the right."  330,2487 290x19  13/19 Regular  text/secondary
+    [Night]  636,2265 290x241
+      [photo, night]  636,2265 290x190   PHOTO
+        [screen]  650,2280.3 123x160.7  sky/night radius 8
+          SCREEN start-night.png  655,2285.3 113x150.7
+      "Night"  636,2467 290x20  14/20 SemiBold  text/primary
+      "Towards midnight it nears the bottom."  636,2487 290x19  13/19 Regular  text/secondary
+[home]  0,2562 390x520  bg/screen
+  [heading]  24,2618 342x56
+    "The keypad is the interface"  24,2618 342x29  23/29 SemiBold  text/primary
+    "Every row and every tile shows the key that opens it."  24,2651 342x23  15/23 Regular  text/secondary
+  [swipe]  24,2700 816x326
+    [Language first]  24,2700 192x307
+      SCREEN first-run-language.png  24,2700 192x256
+      "Language first"  24,2968 192x20  14/20 SemiBold  text/primary
+      "Every name in its own script."  24,2988 192x19  13/19 Regular  text/secondary
+    [Home]  232,2700 192x326
+      SCREEN home.png  232,2700 192x256
+      "Home"  232,2968 192x20  14/20 SemiBold  text/primary
+      "The time, the sun and the things that need you."  232,2988 192x38  13/19 Regular  text/secondary
+    [Menu]  440,2700 192x326
+      SCREEN menu.png  440,2700 192x256
+      "Menu"  440,2968 192x20  14/20 SemiBold  text/primary
+      "Nine tiles in the places of keys 1 to 9."  440,2988 192x38  13/19 Regular  text/secondary
+    [Hints]  648,2700 192x326
+      SCREEN home-hint.png  648,2700 192x256
+      "Hints"  648,2968 192x20  14/20 SemiBold  text/primary
+      "The phone says what a key can do, then steps back."  648,2988 192x38  13/19 Regular  text/secondary
+[calls]  0,3082 390x543  bg/raised
+  [heading]  24,3138 342x79
+    "Calls that make sense"  24,3138 342x29  23/29 SemiBold  text/primary
+    "Who is calling, what they may want, and what to do next."  24,3171 342x46  15/23 Regular  text/secondary
+  [swipe]  24,3243 1648x326
+    [Someone you know]  24,3243 192x326
+      SCREEN incoming-call.png  24,3243 192x256
+      "Someone you know"  24,3511 192x20  14/20 SemiBold  text/primary
+      "The name first, then the number and the SIM they called."  24,3531 192x38  13/19 Regular  text/secondary
+    [Someone you do not]  232,3243 192x326
+      SCREEN unknown-caller.png  232,3243 192x256
+      "Someone you do not"  232,3511 192x20  14/20 SemiBold  text/primary
+      "A first call gets a warning, and what never to give."  232,3531 192x38  13/19 Regular  text/secondary
+    [During a call]  440,3243 192x307
+      SCREEN in-call.png  440,3243 192x256
+      "During a call"  440,3511 192x20  14/20 SemiBold  text/primary
+      "The speaker is one press away."  440,3531 192x19  13/19 Regular  text/secondary
+    [The call log]  648,3243 192x326
+      SCREEN calls.png  648,3243 192x256
+      "The call log"  648,3511 192x20  14/20 SemiBold  text/primary
+      "Press a digit to open a row, or Call to ring back."  648,3531 192x38  13/19 Regular  text/secondary
+    [A person]  856,3243 192x326
+      SCREEN contact.png  856,3243 192x256
+      "A person"  856,3511 192x20  14/20 SemiBold  text/primary
+      "Call, text and send money from one place."  856,3531 192x38  13/19 Regular  text/secondary
+    [Smart dial]  1064,3243 192x326
+      SCREEN dial.png  1064,3243 192x256
+      "Smart dial"  1064,3511 192x20  14/20 SemiBold  text/primary
+      "Press 7 2 4 to find Rahim, Saima or a number."  1064,3531 192x38  13/19 Regular  text/secondary
+    [A new number]  1272,3243 192x326
+      SCREEN after-call.png  1272,3243 192x256
+      "A new number"  1272,3511 192x20  14/20 SemiBold  text/primary
+      "After the call, the phone offers to save it."  1272,3531 192x38  13/19 Regular  text/secondary
+    [Say the name]  1480,3243 192x307
+      SCREEN say-name.png  1480,3243 192x256
+      "Say the name"  1480,3511 192x20  14/20 SemiBold  text/primary
+      "You hear it the next time they ring."  1480,3531 192x19  13/19 Regular  text/secondary
+[messages]  0,3625 390x520  bg/screen
+  [heading]  24,3681 342x56
+    "Messages, one at a time"  24,3681 342x29  23/29 SemiBold  text/primary
+    "One job for each key, and a voice when reading is hard."  24,3714 342x23  15/23 Regular  text/secondary
+  [swipe]  24,3763 1648x326
+    [The list]  24,3763 192x307
+      SCREEN messages.png  24,3763 192x256
+      "The list"  24,4031 192x20  14/20 SemiBold  text/primary
+      "Likely scams carry a shield."  24,4051 192x19  13/19 Regular  text/secondary
+    [Options]  232,3763 192x326
+      SCREEN options.png  232,3763 192x256
+      "Options"  232,4031 192x20  14/20 SemiBold  text/primary
+      "Five at most, and the list stays in view."  232,4051 192x38  13/19 Regular  text/secondary
+    [A reply]  440,3763 192x307
+      SCREEN message-write.png  440,3763 192x256
+      "A reply"  440,4031 192x20  14/20 SemiBold  text/primary
+      "Words are offered while you type."  440,4051 192x19  13/19 Regular  text/secondary
+    [Large text]  648,3763 192x307
+      SCREEN large-messages.png  648,3763 192x256
+      "Large text"  648,4031 192x20  14/20 SemiBold  text/primary
+      "One setting, for every screen."  648,4051 192x19  13/19 Regular  text/secondary
+    [The next message]  856,3763 192x326
+      SCREEN key-hint-first.png  856,3763 192x256
+      "The next message"  856,4031 192x20  14/20 SemiBold  text/primary
+      "The right key moves on, and the phone says so."  856,4051 192x38  13/19 Regular  text/secondary
+    [After a few times]  1064,3763 192x326
+      SCREEN key-hint.png  1064,3763 192x256
+      "After a few times"  1064,4031 192x20  14/20 SemiBold  text/primary
+      "The hint becomes two names, left and right."  1064,4051 192x38  13/19 Regular  text/secondary
+    [Read aloud]  1272,3763 192x307
+      SCREEN message-read-aloud.png  1272,3763 192x256
+      "Read aloud"  1272,4031 192x20  14/20 SemiBold  text/primary
+      "Hold the star key on any screen."  1272,4051 192x19  13/19 Regular  text/secondary
+    [A time in a text]  1480,3763 192x326
+      SCREEN message-remind.png  1480,3763 192x256
+      "A time in a text"  1480,4031 192x20  14/20 SemiBold  text/primary
+      "It offers a reminder, half an hour before."  1480,4051 192x38  13/19 Regular  text/secondary
+[typing]  0,4145 390x543  bg/raised
+  [heading]  24,4201 342x79
+    "Typed by sound"  24,4201 342x29  23/29 SemiBold  text/primary
+    "One press for each sound, on the letters already printed on the keys."  24,4234 342x46  15/23 Regular  text/secondary
+  [swipe]  24,4306 816x326
+    [A word]  24,4306 192x307
+      SCREEN write-bangla.png  24,4306 192x256
+      "A word"  24,4574 192x20  14/20 SemiBold  text/primary
+      "The sounds a m i write আমি."  24,4594 192x19  13/19 Regular  text/secondary
+    [The next one]  232,4306 192x326
+      SCREEN write-bangla-next.png  232,4306 192x256
+      "The next one"  232,4574 192x20  14/20 SemiBold  text/primary
+      "Left and right choose between words."  232,4594 192x38  13/19 Regular  text/secondary
+    [A name it does not know]  440,4306 192x326
+      SCREEN write-bangla-spell.png  440,4306 192x256
+      "A name it does not know"  440,4574 192x20  14/20 SemiBold  text/primary
+      "Spell it once. The right key changes the last sound."  440,4594 192x38  13/19 Regular  text/secondary
+    [English]  648,4306 192x307
+      SCREEN write-en.png  648,4306 192x256
+      "English"  648,4574 192x20  14/20 SemiBold  text/primary
+      "The same keys and the same habit."  648,4594 192x19  13/19 Regular  text/secondary
+[money]  0,4688 390x543  bg/screen
+  [heading]  24,4744 342x79
+    "Money and scams"  24,4744 342x29  23/29 SemiBold  text/primary
+    "It works through the bKash menu, with no app. The PIN is never saved."  24,4777 342x46  15/23 Regular  text/secondary
+  [swipe]  24,4849 1648x326
+    [One place]  24,4849 192x307
+      SCREEN money.png  24,4849 192x256
+      "One place"  24,5117 192x20  14/20 SemiBold  text/primary
+      "Left and right change the provider."  24,5137 192x19  13/19 Regular  text/secondary
+    [Who, and how much]  232,4849 192x326
+      SCREEN money-send.png  232,4849 192x256
+      "Who, and how much"  232,5117 192x20  14/20 SemiBold  text/primary
+      "Saved people, and a note for your own records."  232,5137 192x38  13/19 Regular  text/secondary
+    [A check]  440,4849 192x326
+      SCREEN money-confirm.png  440,4849 192x256
+      "A check"  440,5117 192x20  14/20 SemiBold  text/primary
+      "The whole number and the amount, before anything is sent."  440,5137 192x38  13/19 Regular  text/secondary
+    [The PIN]  648,4849 192x326
+      SCREEN money-session-pin.png  648,4849 192x256
+      "The PIN"  648,5117 192x20  14/20 SemiBold  text/primary
+      "It goes to bKash only. It is not saved or read aloud."  648,5137 192x38  13/19 Regular  text/secondary
+    [A surprise]  856,4849 192x326
+      SCREEN money-menu-changed.png  856,4849 192x256
+      "A surprise"  856,5117 192x20  14/20 SemiBold  text/primary
+      "If the menu has changed, the phone stops."  856,5137 192x38  13/19 Regular  text/secondary
+    [The ledger]  1064,4849 192x326
+      SCREEN money-ledger.png  1064,4849 192x256
+      "The ledger"  1064,5117 192x20  14/20 SemiBold  text/primary
+      "Built on the phone from payment texts."  1064,5137 192x38  13/19 Regular  text/secondary
+    [A likely scam]  1272,4849 192x326
+      SCREEN message-scam.png  1272,4849 192x256
+      "A likely scam"  1272,5117 192x20  14/20 SemiBold  text/primary
+      "The warning gives its reason in plain words."  1272,5137 192x38  13/19 Regular  text/secondary
+    [The guard]  1480,4849 192x326
+      SCREEN settings-guard.png  1480,4849 192x256
+      "The guard"  1480,5117 192x20  14/20 SemiBold  text/primary
+      "Each rule can be switched. Emergency numbers always ring."  1480,5137 192x38  13/19 Regular  text/secondary
+[quiet]  0,5231 390x543  bg/raised
+  [heading]  24,5287 342x79
+    "Quiet that ends by itself"  24,5287 342x29  23/29 SemiBold  text/primary
+    "Every mode has an end time. Alarms, alerts and SOS still sound."  24,5320 342x46  15/23 Regular  text/secondary
+  [swipe]  24,5392 1648x326
+    [Quiet until]  24,5392 192x326
+      SCREEN quiet-until.png  24,5392 192x256
+      "Quiet until"  24,5660 192x20  14/20 SemiBold  text/primary
+      "Hold # on Home, and choose the end first."  24,5680 192x38  13/19 Regular  text/secondary
+    [While it lasts]  232,5392 192x326
+      SCREEN home-quiet.png  232,5392 192x256
+      "While it lasts"  232,5660 192x20  14/20 SemiBold  text/primary
+      "Home says which mode is on, and until when."  232,5680 192x38  13/19 Regular  text/secondary
+    [Afterwards]  440,5392 192x307
+      SCREEN while-quiet.png  440,5392 192x256
+      "Afterwards"  440,5660 192x20  14/20 SemiBold  text/primary
+      "Who called, and who got a text."  440,5680 192x19  13/19 Regular  text/secondary
+    [Modes]  648,5392 192x326
+      SCREEN modes.png  648,5392 192x256
+      "Modes"  648,5660 192x20  14/20 SemiBold  text/primary
+      "Ring, prayer, sleep, work and on the road."  648,5680 192x38  13/19 Regular  text/secondary
+    [Sleep]  856,5392 192x326
+      SCREEN mode-sleep.png  856,5392 192x256
+      "Sleep"  856,5660 192x20  14/20 SemiBold  text/primary
+      "Ends at your alarm. Favourites can still ring."  856,5680 192x38  13/19 Regular  text/secondary
+    [Text to callers]  1064,5392 192x307
+      SCREEN reply-text.png  1064,5392 192x256
+      "Text to callers"  1064,5660 192x20  14/20 SemiBold  text/primary
+      "Contacts only, once in two hours."  1064,5680 192x19  13/19 Regular  text/secondary
+    [Missed calls]  1272,5392 192x326
+      SCREEN routine-text-back.png  1272,5392 192x256
+      "Missed calls"  1272,5660 192x20  14/20 SemiBold  text/primary
+      "The same outside a mode. Off until you turn it on."  1272,5680 192x38  13/19 Regular  text/secondary
+    [What a missed call means]  1480,5392 192x326
+      SCREEN missed-call-means.png  1480,5392 192x256
+      "What a missed call means"  1480,5660 192x20  14/20 SemiBold  text/primary
+      "A short ring from Amma can say “I have arrived”."  1480,5680 192x38  13/19 Regular  text/secondary
+[routines list]  0,5774 390x520  bg/screen
+  [heading]  24,5830 342x56
+    "Routines, one sentence each"  24,5830 342x29  23/29 SemiBold  text/primary
+    "One trigger, up to three actions, and always an end."  24,5863 342x23  15/23 Regular  text/secondary
+  [swipe]  24,5912 1648x326
+    [The list]  24,5912 192x307
+      SCREEN routines.png  24,5912 192x256
+      "The list"  24,6180 192x20  14/20 SemiBold  text/primary
+      "Ready made, and all off at first."  24,6200 192x19  13/19 Regular  text/secondary
+    [When]  232,5912 192x307
+      SCREEN routine-when.png  232,5912 192x256
+      "When"  232,6180 192x20  14/20 SemiBold  text/primary
+      "Nine things can start one."  232,6200 192x19  13/19 Regular  text/secondary
+    [A suggestion]  440,5912 192x307
+      SCREEN routine-suggest.png  440,5912 192x256
+      "A suggestion"  440,6180 192x20  14/20 SemiBold  text/primary
+      "Asked once. Never means never."  440,6200 192x19  13/19 Regular  text/secondary
+    [What ran today]  648,5912 192x307
+      SCREEN routine-log.png  648,5912 192x256
+      "What ran today"  648,6180 192x20  14/20 SemiBold  text/primary
+      "Each run, and when."  648,6200 192x19  13/19 Regular  text/secondary
+    [Charging stopped]  856,5912 192x307
+      SCREEN power-cut.png  856,5912 192x256
+      "Charging stopped"  856,6180 192x20  14/20 SemiBold  text/primary
+      "The torch is one press away."  856,6200 192x19  13/19 Regular  text/secondary
+    [Good morning]  1064,5912 192x326
+      SCREEN good-morning.png  1064,5912 192x256
+      "Good morning"  1064,6180 192x20  14/20 SemiBold  text/primary
+      "The day, read aloud when the alarm stops."  1064,6200 192x38  13/19 Regular  text/secondary
+    [Your own voice]  1272,5912 192x307
+      SCREEN voice-reminder.png  1272,5912 192x256
+      "Your own voice"  1272,6180 192x20  14/20 SemiBold  text/primary
+      "A recorded note plays at its time."  1272,6200 192x19  13/19 Regular  text/secondary
+    [The alarm]  1480,5912 192x326
+      SCREEN alarm-ringing.png  1480,5912 192x256
+      "The alarm"  1480,6180 192x20  14/20 SemiBold  text/primary
+      "Centre stops it. Any other key snoozes."  1480,6200 192x38  13/19 Regular  text/secondary
+[sky]  0,6294 390x775  bg/raised
+  [heading]  24,6350 342x79
+    "The screen follows the sun"  24,6350 342x29  23/29 SemiBold  text/primary
+    "Sunrise and sunset are worked out on the phone, with no network."  24,6383 342x46  15/23 Regular  text/secondary
+  [swipe]  24,6455 816x307
+    [Dawn]  24,6455 192x307
+      SCREEN sky-dawn.png  24,6455 192x256
+      "Dawn"  24,6723 192x20  14/20 SemiBold  text/primary
+      "6:50 am"  24,6743 192x19  13/19 Regular  text/secondary
+    [Morning]  232,6455 192x307
+      SCREEN sky-morning.png  232,6455 192x256
+      "Morning"  232,6723 192x20  14/20 SemiBold  text/primary
+      "8:30 am"  232,6743 192x19  13/19 Regular  text/secondary
+    [Dusk]  440,6455 192x307
+      SCREEN sky-dusk.png  440,6455 192x256
+      "Dusk"  440,6723 192x20  14/20 SemiBold  text/primary
+      "5:05 pm"  440,6743 192x19  13/19 Regular  text/secondary
+    [Night]  648,6455 192x307
+      SCREEN sky-night.png  648,6455 192x256
+      "Night"  648,6723 192x20  14/20 SemiBold  text/primary
+      "9:48 pm"  648,6743 192x19  13/19 Regular  text/secondary
+  [swipe]  24,6788 780x160
+    SCREEN night-home.png  24,6788 120x160
+    SCREEN night-menu.png  156,6788 120x160
+    SCREEN night-messages.png  288,6788 120x160
+    SCREEN night-money-confirm.png  420,6788 120x160
+    SCREEN night-web-page.png  552,6788 120x160
+    SCREEN night-unknown-caller.png  684,6788 120x160
+  [text]  24,6974 342x39
+    "Night colours"  24,6974 80x20  14/20 SemiBold  text/primary
+    "For every screen, from sunset or whenever you like."  24,6994 342x19  13/19 Regular  text/secondary
+[yours]  0,7069 390x543  bg/screen
+  [heading]  24,7125 342x79
+    "Make it yours"  24,7125 342x29  23/29 SemiBold  text/primary
+    "Six colour pairs, and every one keeps its text easy to read."  24,7158 342x46  15/23 Regular  text/secondary
+  [swipe]  24,7230 816x326
+    [Settings]  24,7230 192x307
+      SCREEN settings.png  24,7230 192x256
+      "Settings"  24,7498 192x20  14/20 SemiBold  text/primary
+      "Eight rows, in plain words."  24,7518 192x19  13/19 Regular  text/secondary
+    [Colours]  232,7230 192x326
+      SCREEN colours.png  232,7230 192x256
+      "Colours"  232,7498 192x20  14/20 SemiBold  text/primary
+      "Night from sunset, and lower light after it."  232,7518 192x38  13/19 Regular  text/secondary
+    [Try a pair]  440,7230 192x326
+      SCREEN colours-try.png  440,7230 192x256
+      "Try a pair"  440,7498 192x20  14/20 SemiBold  text/primary
+      "See it on a real list before you choose."  440,7518 192x38  13/19 Regular  text/secondary
+    [About]  648,7230 192x326
+      SCREEN about.png  648,7230 192x256
+      "About"  648,7498 192x20  14/20 SemiBold  text/primary
+      "The model, the licences and where to get help."  648,7518 192x38  13/19 Regular  text/secondary
+[web]  0,7612 390x543  bg/raised
+  [heading]  24,7668 342x79
+    "Web without a browser"  24,7668 342x29  23/29 SemiBold  text/primary
+    "Your own server opens the page and sends a picture, or just the text."  24,7701 342x46  15/23 Regular  text/secondary
+  [swipe]  24,7773 1648x326
+    [Pinned pages]  24,7773 192x307
+      SCREEN web.png  24,7773 192x256
+      "Pinned pages"  24,8041 192x20  14/20 SemiBold  text/primary
+      "A digit opens each one."  24,8061 192x19  13/19 Regular  text/secondary
+    [A page]  232,7773 192x326
+      SCREEN web-page.png  232,7773 192x256
+      "A page"  232,8041 192x20  14/20 SemiBold  text/primary
+      "Arrows move between links. The data used is always shown."  232,8061 192x38  13/19 Regular  text/secondary
+    [Text only]  440,7773 192x307
+      SCREEN web-text-only.png  440,7773 192x256
+      "Text only"  440,8041 192x20  14/20 SemiBold  text/primary
+      "2 KB in place of 14."  440,8061 192x19  13/19 Regular  text/secondary
+    [Opening]  648,7773 192x307
+      SCREEN web-loading.png  648,7773 192x256
+      "Opening"  648,8041 192x20  14/20 SemiBold  text/primary
+      "It counts the data while you wait."  648,8061 192x19  13/19 Regular  text/secondary
+    [When it fails]  856,7773 192x326
+      SCREEN web-error.png  856,7773 192x256
+      "When it fails"  856,8041 192x20  14/20 SemiBold  text/primary
+      "What happened, and what to do next."  856,8061 192x38  13/19 Regular  text/secondary
+    [Whose server]  1064,7773 192x326
+      SCREEN web-server-choice.png  1064,7773 192x256
+      "Whose server"  1064,8041 192x20  14/20 SemiBold  text/primary
+      "It says what a server can see before you choose."  1064,8061 192x38  13/19 Regular  text/secondary
+    [Pairing]  1272,7773 192x307
+      SCREEN web-pair.png  1272,7773 192x256
+      "Pairing"  1272,8041 192x20  14/20 SemiBold  text/primary
+      "A code that works once."  1272,8061 192x19  13/19 Regular  text/secondary
+    [Radio]  1480,7773 192x307
+      SCREEN radio.png  1480,7773 192x256
+      "Radio"  1480,8041 192x20  14/20 SemiBold  text/primary
+      "For when there is no network at all."  1480,8061 192x19  13/19 Regular  text/secondary
+[safety]  0,8155 390x520  bg/screen
+  [heading]  24,8211 342x56
+    "Every day, and the worst day"  24,8211 342x29  23/29 SemiBold  text/primary
+    "Help and warnings get through silent mode."  24,8244 342x23  15/23 Regular  text/secondary
+  [swipe]  24,8293 816x326
+    [Disaster alert]  24,8293 192x326
+      SCREEN alert.png  24,8293 192x256
+      "Disaster alert"  24,8561 192x20  14/20 SemiBold  text/primary
+      "Fills the screen, and is kept for 24 hours."  24,8581 192x38  13/19 Regular  text/secondary
+    [SOS]  232,8293 192x326
+      SCREEN sos.png  232,8293 192x256
+      "SOS"  232,8561 192x20  14/20 SemiBold  text/primary
+      "Hold 5. It texts your people, then calls them one by one."  232,8581 192x38  13/19 Regular  text/secondary
+    [Clock]  440,8293 192x326
+      SCREEN clock.png  440,8293 192x256
+      "Clock"  440,8561 192x20  14/20 SemiBold  text/primary
+      "Alarms, reminders, timer and prayer times."  440,8581 192x38  13/19 Regular  text/secondary
+    [Tools]  648,8293 192x326
+      SCREEN tools.png  648,8293 192x256
+      "Tools"  648,8561 192x20  14/20 SemiBold  text/primary
+      "Torch, routines, voice notes, calculator and more."  648,8581 192x38  13/19 Regular  text/secondary
+[languages]  0,8675 390x1151  bg/raised
+  [heading]  24,8731 342x79
+    "Sixteen languages"  24,8731 342x29  23/29 SemiBold  text/primary
+    "One word from the menu, in each. Fourteen are drafts that still need a native reader."  24,8764 342x46  15/23 Regular  text/secondary
+  [one word, sixteen languages]  24,8836 342x582
+    [row]  24,8836 342x57
+      [English]  24,8836 162x57
+        "Money"  24,8836 162x36  25/36 Medium  text/primary
+        "English"  24,8874 162x19  13/19 Regular  text/secondary
+      [Bangla]  204,8836 162x57
+        "টাকা"  204,8836 162x36  25/36 Medium  text/primary
+        "Bangla"  204,8874 162x19  13/19 Regular  text/secondary
+    [row]  24,8911 342x57
+      [Hindi]  24,8911 162x57
+        [word]  24,8911 162x36
+          "पैसे"  24,8911 32x50  25/50 Medium  text/primary
+        "Hindi"  24,8949 162x19  13/19 Regular  text/secondary
+      [Urdu]  204,8911 162x57
+        "رقم"  204,8911 162x36  25/36 Medium  text/primary
+        "Urdu"  204,8949 162x19  13/19 Regular  text/secondary
+    [row]  24,8986 342x57
+      [Arabic]  24,8986 162x57
+        "المال"  24,8986 162x36  25/36 Medium  text/primary
+        "Arabic"  24,9024 162x19  13/19 Regular  text/secondary
+      [French]  204,8986 162x57
+        "Argent"  204,8986 162x36  25/36 Medium  text/primary
+        "French"  204,9024 162x19  13/19 Regular  text/secondary
+    [row]  24,9061 342x57
+      [Spanish]  24,9061 162x57
+        "Dinero"  24,9061 162x36  25/36 Medium  text/primary
+        "Spanish"  24,9099 162x19  13/19 Regular  text/secondary
+      [Portuguese]  204,9061 162x57
+        "Dinheiro"  204,9061 162x36  25/36 Medium  text/primary
+        "Portuguese"  204,9099 162x19  13/19 Regular  text/secondary
+    [row]  24,9136 342x57
+      [German]  24,9136 162x57
+        "Geld"  24,9136 162x36  25/36 Medium  text/primary
+        "German"  24,9174 162x19  13/19 Regular  text/secondary
+      [Italian]  204,9136 162x57
+        "Denaro"  204,9136 162x36  25/36 Medium  text/primary
+        "Italian"  204,9174 162x19  13/19 Regular  text/secondary
+    [row]  24,9211 342x57
+      [Russian]  24,9211 162x57
+        "Деньги"  24,9211 162x36  25/36 Medium  text/primary
+        "Russian"  24,9249 162x19  13/19 Regular  text/secondary
+      [Indonesian]  204,9211 162x57
+        "Uang"  204,9211 162x36  25/36 Medium  text/primary
+        "Indonesian"  204,9249 162x19  13/19 Regular  text/secondary
+    [row]  24,9286 342x57
+      [Vietnamese]  24,9286 162x57
+        "Tiền"  24,9286 162x36  25/36 Medium  text/primary
+        "Vietnamese"  24,9324 162x19  13/19 Regular  text/secondary
+      [Thai]  204,9286 162x57
+        "เงิน"  204,9286 162x36  25/36 Medium  text/primary
+        "Thai"  204,9324 162x19  13/19 Regular  text/secondary
+    [row]  24,9361 342x57
+      [Chinese]  24,9361 162x57
+        "钱"  24,9361 162x36  25/36 Medium  text/primary
+        "Chinese"  24,9399 162x19  13/19 Regular  text/secondary
+      [Swahili]  204,9361 162x57
+        "Pesa"  204,9361 162x36  25/36 Medium  text/primary
+        "Swahili"  204,9399 162x19  13/19 Regular  text/secondary
+  [swipe]  24,9444 816x326
+    [Typing changes]  24,9444 192x307
+      SCREEN write-hi.png  24,9444 192x256
+      "Typing changes"  24,9712 192x20  14/20 SemiBold  text/primary
+      "In Hindi, the sounds h a m write हम."  24,9732 192x19  13/19 None  text/secondary
+    [Accents come along]  232,9444 192x326
+      SCREEN write-fr.png  232,9444 192x256
+      "Accents come along"  232,9712 192x20  14/20 SemiBold  text/primary
+      "Type cote, and choose côté, côte or cote."  232,9732 192x38  13/19 Regular  text/secondary
+    [Rows turn around]  440,9444 192x326
+      SCREEN lang-ur-messages.png  440,9444 192x256
+      "Rows turn around"  440,9712 192x20  14/20 SemiBold  text/primary
+      "Urdu reads from the right. The softkeys stay above their keys."  440,9732 192x38  13/19 Regular  text/secondary
+    [Every label is its own]  648,9444 192x326
+      SCREEN lang-bn-money.png  648,9444 192x256
+      "Every label is its own"  648,9712 192x20  14/20 SemiBold  text/primary
+      "Money in Bangla, in everyday words."  648,9732 192x38  13/19 Regular  text/secondary
+[every screen, twice]  0,9826 390x884  bg/screen
+  [heading]  24,9882 342x87
+    "Every screen, twice"  24,9882 342x29  23/29 SemiBold  text/primary
+    "The cheapest phones have the smallest screens, so all of them are drawn again at 128 × 160."  24,9915 342x46  15/23 Regular  text/secondary
+  [photo, the river]  24,9989 342x210   PHOTO
+  [two sizes]  24,10219 331.7x270
+    [screen]  24,10219 205.2x270  sky/night radius 9.449999809265137
+      SCREEN home.png  29.4,10224.4 194.4x259.2
+    [screen]  241.2,10348.6 114.5x140.4  sky/night radius 8.100000381469727
+      SCREEN s128-home.png  246.6,10354 103.7x129.6
+  [what changes]  24,10509 342x145
+    [240 × 320]  24,10509 342x39
+      "240 × 320"  24,10509 342x20  14/20 SemiBold  text/primary
+      "Icons, four rows on Home, and three words while you type."  24,10529 342x19  13/19 Regular  text/secondary
+    [128 × 160]  24,10562 342x39
+      "128 × 160"  24,10562 342x20  14/20 SemiBold  text/primary
+      "No icons, three rows and two words. A number is never cut."  24,10582 342x19  13/19 Regular  text/secondary
+    [Any size between]  24,10615 342x39
+      "Any size between"  24,10615 342x20  14/20 SemiBold  text/primary
+      "The same rules lay out 176 × 220, 240 × 240 and 320 × 240."  24,10635 342x19  13/19 Regular  text/secondary
+[for makers]  0,10710 390x718.1  bg/raised
+  "Your phone, your name"  24,10770 226x29  23/29 SemiBold  text/primary
+  "Give it two colours and a logo. Botam works out the rest. Write one file that connects it to your hardware, and keep that file private if you like."  24,10805 342x69  15/23 Regular  text/secondary
+  [needs]  24,10894 275x114
+    [Screen]  24,10894 254x21
+      "Screen"  24,10894 130x21  14/21 Regular  text/secondary
+      "128 × 128 to 320 × 400"  154,10894 124x21  14/21 Regular  text/primary
+    [Memory]  24,10925 159x21
+      "Memory"  24,10925 130x21  14/21 Regular  text/secondary
+      "4 MB"  154,10925 29x21  14/21 Regular  text/primary
+    [Modem software]  24,10956 275x21
+      "Modem software"  24,10956 130x21  14/21 Regular  text/secondary
+      "Yours, and it stays closed"  154,10956 145x21  14/21 Regular  text/primary
+    [Licence]  24,10987 260x21
+      "Licence"  24,10987 130x21  14/21 Regular  text/secondary
+      "Apache 2.0, free to sell"  154,10987 130x21  14/21 Regular  text/primary
+  [button]  24,11032 160x36  bg/focus radius 4
+    "Read the maker guide"  40,11040 128x20  14/20 Medium  text/on-focus
+  [three brands]  24,11104 344.6x264.1
+    PHONE (Phone and keys)  24,11104 109.4x264.1
+    PHONE (Small phone)  151.4,11156.8 89.8x211.3
+    PHONE (Phone and keys)  259.2,11104 109.4x264.1
+[promises]  0,11428.1 390x355  bg/screen
+  [heading]  24,11488.1 342x29
+    "What it will never do"  24,11488.1 342x29  23/29 SemiBold  text/primary
+  [six]  24,11535.1 342x188
+    "Show an advert"  24,11535.1 342x23  15/23 Regular  text/primary
+    "Ask for an account"  24,11568.1 342x23  15/23 Regular  text/primary
+    "Keep your PIN"  24,11601.1 342x23  15/23 Regular  text/primary
+    "Let a text switch on the microphone"  24,11634.1 342x23  15/23 Regular  text/primary
+    "Get in the way of an emergency call"  24,11667.1 342x23  15/23 Regular  text/primary
+    "Leave your phone silent by mistake"  24,11700.1 342x23  15/23 Regular  text/primary
+[status]  0,11783.1 390x340  bg/raised
+  [heading]  24,11843.1 342x56
+    "Where it is today"  24,11843.1 342x29  23/29 SemiBold  text/primary
+    "Being built in the open. Not on a phone yet."  24,11876.1 342x23  15/23 Regular  text/secondary
+  [two by two]  24,11923.1 342x96
+    [row]  24,11923.1 342x39
+      [Design]  24,11923.1 162x39
+        "Design"  24,11923.1 162x20  14/20 SemiBold  text/primary
+        "Every screen, at two sizes."  24,11943.1 162x19  13/19 Regular  text/secondary
+      [Port kit]  204,11923.1 162x39
+        "Port kit"  204,11923.1 162x20  14/20 SemiBold  text/primary
+        "Template and tests, working."  204,11943.1 162x19  13/19 Regular  text/secondary
+    [row]  24,11980.1 342x39
+      [In your browser]  24,11980.1 162x39
+        "In your browser"  24,11980.1 162x20  14/20 SemiBold  text/primary
+        "Next to be built."  24,12000.1 162x19  13/19 Regular  text/secondary
+      [On a phone]  204,11980.1 162x39
+        "On a phone"  204,11980.1 162x20  14/20 SemiBold  text/primary
+        "After that, a real Nokia."  204,12000.1 162x19  13/19 Regular  text/secondary
+  "See the road"  24,12043.1 74x20  14/20 Medium  text/primary
+SITE FOOTER, PHONE  0,12123.1 390x662

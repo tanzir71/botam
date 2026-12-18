@@ -1,0 +1,27 @@
+{
+ "lang": "ar",
+ "name": "العربية",
+ "direction": "rtl",
+ "font": "Noto Sans Arabic",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "خيارات",
+  "key.open": "فتح",
+  "key.back": "رجوع",
+  "key.torch": "مصباح",
+  "key.menu": "القائمة",
+  "key.contacts": "الأسماء",
+  "menu.calls": "المكالمات",
+  "menu.messages": "الرسائل",
+  "menu.contacts": "الأسماء",
+  "menu.web": "الويب",
+  "menu.money": "المال",
+  "menu.music": "الموسيقى",
+  "menu.clock": "الساعة",
+  "menu.tools": "الأدوات",
+  "menu.settings": "الإعدادات",
+  "home.missed": "{name}، مكالمة فائتة",
+  "home.new_messages": "رسائل جديدة: {n}",
+  "home.alarm_tomorrow": "منبه الغد"
+ }
+}

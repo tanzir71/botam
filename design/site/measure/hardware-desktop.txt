@@ -1,0 +1,258 @@
+hardware-desktop, Figma 65:1105. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[hero]  0,0 1440x460  sky/morning
+  SITE HEADER, DESKTOP  0,0 1440x80
+  [current page]  907,54 59x2  text/on-stage
+  [text]  160,142 560x141
+    "Will it run on your phone?"  160,142 560x50  44/50 SemiBold  text/on-stage
+    "Botam needs a button phone with a colour screen, number keys and 4 MB of memory to spare. Most 4G button phones should have that. None has been tried yet."  160,208 440x75  16/25 Regular  text/on-stage
+  [actions]  160,311 238x36
+    [button]  160,311 136x36  bg/screen radius 4
+      "Check your phone"  176,319 104x20  14/20 Medium  text/primary
+    "See the chips"  320,319 78x20  14/20 Medium  text/on-stage
+  PHONE (Phone and keys)  996,112 284x685.5
+  PHONE (Small phone)  714.8,188 233.2x548.8
+[check yours]  0,460 1440x641  bg/screen
+  [heading]  160,548 720x65
+    "Check yours"  160,548 145x34  28/34 SemiBold  text/primary
+    "Four questions. Nothing you choose leaves this page."  160,588 720x25  16/25 Regular  text/secondary
+  [check]  160,657 1120x356
+    [questions]  160,657 352x356
+      [Memory in the phone]  160,657 249x68
+        "Memory in the phone"  160,657 137x22  15/22 SemiBold  text/primary
+        [choices]  160,689 249x36
+          [choice]  160,689 57x36   radius 4
+            "4 MB"  174,697 29x20  14/20 Medium  text/primary
+          [choice]  225,689 62x36   radius 4
+            "16 MB"  239,697 34x20  14/20 Medium  text/primary
+          [chosen]  295,689 114x36  bg/focus radius 4
+            "48 MB or more"  309,697 86x20  14/20 Medium  text/on-focus
+      [Screen]  160,753 281x68
+        "Screen"  160,753 45x22  15/22 SemiBold  text/primary
+        [choices]  160,785 281x36
+          [choice]  160,785 80x36   radius 4
+            "128 × 160"  174,793 52x20  14/20 Medium  text/primary
+          [chosen]  248,785 83x36  bg/focus radius 4
+            "240 × 320"  262,793 55x20  14/20 Medium  text/on-focus
+          [choice]  339,785 102x36   radius 4
+            "Another size"  353,793 74x20  14/20 Medium  text/primary
+      [Network]  160,849 223x68
+        "Network"  160,849 57x22  15/22 SemiBold  text/primary
+        [choices]  160,881 223x36
+          [choice]  160,881 71x36   radius 4
+            "2G only"  174,889 43x20  14/20 Medium  text/primary
+          [chosen]  239,881 44x36  bg/focus radius 4
+            "4G"  253,889 16x20  14/20 Medium  text/on-focus
+          [choice]  291,881 92x36   radius 4
+            "No modem"  305,889 64x20  14/20 Medium  text/primary
+      [What you have]  160,945 352x68
+        "What you have"  160,945 95x22  15/22 SemiBold  text/primary
+        [choices]  160,977 352x36
+          [chosen]  160,977 145x36  bg/focus radius 4
+            "The chip maker’s kit"  174,985 117x20  14/20 Medium  text/on-focus
+          [choice]  313,977 74x36   radius 4
+            "A board"  327,985 46x20  14/20 Medium  text/primary
+          [choice]  395,977 117x36   radius 4
+            "Only the phone"  409,985 89x20  14/20 Medium  text/primary
+    [result]  720,657 560x320
+      SCREEN home.png  720,657 240x320
+      [answer]  1000,657 280x267
+        "It should fit"  1000,657 280x34  28/34 SemiBold  text/primary
+        "Start with the screen, the clock and the keys. You will then see every Botam screen on your own hardware."  1000,703 280x69  15/23 Regular  text/secondary
+        [button]  1000,802 101x36  bg/focus radius 4
+          "Start a port"  1016,810 69x20  14/20 Medium  text/on-focus
+        "This reads the numbers. It is not a test. Nobody has run Botam on a phone yet."  1000,882 280x42  14/21 Regular  text/secondary
+[what it needs]  0,1101 1440x621  bg/raised
+  [heading]  160,1189 720x65
+    "What it needs"  160,1189 166x34  28/34 SemiBold  text/primary
+    "The least a phone can have. An operating system is not on the list."  160,1229 720x25  16/25 Regular  text/secondary
+  [needs]  160,1298 1120x336
+    [Screen]  160,1298 1120x48
+      [cell]  160,1312 180x21
+        "Screen"  160,1312 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1312 460x21
+        "Colour, 128 to 320 wide and 128 to 400 high"  340,1312 436x21  14/21 Regular  text/secondary
+      [cell]  800,1312 480x21
+        "Botam works out the layout. You write none."  800,1312 456x21  14/21 Regular  text/secondary
+    [Memory]  160,1346 1120x48
+      [cell]  160,1360 180x21
+        "Memory"  160,1360 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1360 460x21
+        "4 MB free for Botam"  340,1360 436x21  14/21 Regular  text/secondary
+      [cell]  800,1360 480x21
+        "The picture buffer is inside that."  800,1360 456x21  14/21 Regular  text/secondary
+    [Code space]  160,1394 1120x48
+      [cell]  160,1408 180x21
+        "Code space"  160,1408 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1408 460x21
+        "768 KB"  340,1408 436x21  14/21 Regular  text/secondary
+      [cell]  800,1408 480x21
+        "Our own limit for every phone build."  800,1408 456x21  14/21 Regular  text/secondary
+    [Storage]  160,1442 1120x48
+      [cell]  160,1456 180x21
+        "Storage"  160,1456 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1456 460x21
+        "About 1 MB, and room for messages"  340,1456 436x21  14/21 Regular  text/secondary
+      [cell]  800,1456 480x21
+        "Fonts for Bangla with Latin take 435 KB."  800,1456 456x21  14/21 Regular  text/secondary
+    [Keys]  160,1490 1120x48
+      [cell]  160,1504 180x21
+        "Keys"  160,1504 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1504 460x21
+        "0 to 9, *, #, up, down, centre, two softkeys, call and end"  340,1504 436x21  14/21 Regular  text/secondary
+      [cell]  800,1504 480x21
+        "Left, right, SOS, torch, camera and volume are used if they are there."  800,1504 456x21  14/21 Regular  text/secondary
+    [Modem]  160,1538 1120x48
+      [cell]  160,1552 180x21
+        "Modem"  160,1552 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1552 460x21
+        "Calls and SMS"  340,1552 436x21  14/21 Regular  text/secondary
+      [cell]  800,1552 480x21
+        "Guided money also needs to answer a USSD menu."  800,1552 456x21  14/21 Regular  text/secondary
+    [Compiler]  160,1586 1120x48
+      [cell]  160,1600 180x21
+        "Compiler"  160,1600 156x21  14/21 SemiBold  text/primary
+      [cell]  340,1600 460x21
+        "C11, and C++ for the text library"  340,1600 436x21  14/21 Regular  text/secondary
+      [cell]  800,1600 480x21
+        "One thread that waits on a queue is enough."  800,1600 456x21  14/21 Regular  text/secondary
+[chips]  0,1722 1440x577  bg/screen
+  [heading]  160,1810 720x65
+    "What is inside 4G button phones"  160,1810 385x34  28/34 SemiBold  text/primary
+    "From 52 models listed for India, Bangladesh, Pakistan and Vietnam. Models, not sales."  160,1850 720x25  16/25 Regular  text/secondary
+  [chips]  160,1919 1120x292
+    [header]  160,1919 1120x31
+      [cell]  160,1919 270x21
+        "Chip"  160,1919 246x21  14/21 Regular  text/secondary
+      [cell]  430,1919 340x21
+        "Found in"  430,1919 316x21  14/21 Regular  text/secondary
+      [cell]  770,1919 230x21
+        "Memory"  770,1919 206x21  14/21 Regular  text/secondary
+      [cell]  1000,1919 280x21
+        "Does it suit?"  1000,1919 256x21  14/21 Regular  text/secondary
+    [Unisoc T107, T117 and T127]  160,1950 1120x48
+      [cell]  160,1964 270x21
+        "Unisoc T107, T117 and T127"  160,1964 246x21  14/21 SemiBold  text/primary
+      [cell]  430,1964 340x21
+        "27 of the 52. Nokia 110 4G, Symphony Evo 10"  430,1964 316x21  14/21 Regular  text/secondary
+      [cell]  770,1964 230x21
+        "48 to 64 MB"  770,1964 206x21  14/21 Regular  text/secondary
+      [cell]  1000,1964 280x21
+        "Should fit. Needs the maker’s kit"  1000,1964 256x21  14/21 Regular  text/primary
+    [ASR 3602 and 3603]  160,1998 1120x48
+      [cell]  160,2012 270x21
+        "ASR 3602 and 3603"  160,2012 246x21  14/21 SemiBold  text/primary
+      [cell]  430,2012 340x21
+        "25 of the 52, mostly small Indian brands"  430,2012 316x21  14/21 Regular  text/secondary
+      [cell]  770,2012 230x21
+        "16 MB in one published design"  770,2012 206x21  14/21 Regular  text/secondary
+      [cell]  1000,2012 280x21
+        "Should fit, with less to spare"  1000,2012 256x21  14/21 Regular  text/primary
+    [Unisoc UIS8910]  160,2046 1120x69
+      [cell]  160,2060 270x21
+        "Unisoc UIS8910"  160,2060 246x21  14/21 SemiBold  text/primary
+      [cell]  430,2060 340x42
+        "The HMD 101 4G, and Quectel boards that anyone can buy"  430,2060 316x42  14/21 Regular  text/secondary
+      [cell]  770,2060 230x21
+        "4 to 6.5 MB for your program"  770,2060 206x21  14/21 Regular  text/secondary
+      [cell]  1000,2060 280x21
+        "Our first choice for testing calls"  1000,2060 256x21  14/21 Regular  text/primary
+    [ESP32-S3 with 8 MB]  160,2115 1120x48
+      [cell]  160,2129 270x21
+        "ESP32-S3 with 8 MB"  160,2129 246x21  14/21 SemiBold  text/primary
+      [cell]  430,2129 340x21
+        "Hobby boards"  430,2129 316x21  14/21 Regular  text/secondary
+      [cell]  770,2129 230x21
+        "8 MB"  770,2129 206x21  14/21 Regular  text/secondary
+      [cell]  1000,2129 280x21
+        "Screen and keys. It cannot call"  1000,2129 256x21  14/21 Regular  text/primary
+    [Unisoc SC6531E, MediaTek MT6261]  160,2163 1120x48
+      [cell]  160,2177 270x21
+        "Unisoc SC6531E, MediaTek MT6261"  160,2177 246x21  14/21 SemiBold  text/primary
+      [cell]  430,2177 340x21
+        "Most 2G phones"  430,2177 316x21  14/21 Regular  text/secondary
+      [cell]  770,2177 230x21
+        "4 MB"  770,2177 206x21  14/21 Regular  text/secondary
+      [cell]  1000,2177 280x21
+        "No. Too little memory, and no 4G"  1000,2177 256x21  14/21 Regular  text/primary
+[sizes]  0,2299 1440x584  bg/raised
+  [heading]  160,2387 720x65
+    "One set of rules, any screen"  160,2387 327x34  28/34 SemiBold  text/primary
+    "Shown pixel for pixel. The main designs are 240 × 320 and 128 × 160, and every other size follows from them."  160,2427 720x25  16/25 Regular  text/secondary
+  [sizes]  160,2496 1120x299
+    [128 × 160]  160,2576 160x219
+      SCREEN s128-home.png  160,2576 128x160
+      "128 × 160"  160,2752 57x22  15/22 SemiBold  text/primary
+      "The cheapest phones"  160,2774 160x21  14/21 Regular  text/secondary
+    [176 × 220]  394.7,2516 176x279
+      SCREEN s176x220-home.png  394.7,2516 176x220
+      "176 × 220"  394.7,2752 57x22  15/22 SemiBold  text/primary
+      "One more row"  394.7,2774 176x21  14/21 Regular  text/secondary
+    [240 × 240]  645.3,2496 240x299
+      SCREEN s240x240-home.png  645.3,2496 240x240
+      "240 × 240"  645.3,2752 61x22  15/22 SemiBold  text/primary
+      "Square phones"  645.3,2774 240x21  14/21 Regular  text/secondary
+    [320 × 240]  960,2496 320x299
+      SCREEN s320x240-home.png  960,2496 320x240
+      "320 × 240"  960,2752 61x22  15/22 SemiBold  text/primary
+      "Wide phones"  960,2774 320x21  14/21 Regular  text/secondary
+[three ways]  0,2883 1440x622  bg/screen
+  [heading]  160,2971 720x65
+    "Three ways to try it first"  160,2971 290x34  28/34 SemiBold  text/primary
+    "None is ready today. The first one needs no hardware at all."  160,3011 720x25  16/25 Regular  text/secondary
+  [three ways]  160,3080 1120x337
+    [In your browser]  160,3080 360x337
+      [photo, mist]  160,3080 360x190   PHOTO
+        [screen]  174,3090 138x170  sky/night radius 5
+          SCREEN s128-home.png  179,3095 128x160
+      "In your browser"  160,3280 101x22  15/22 SemiBold  text/primary
+      [rows]  160,3312 360x105
+        [Works]  160,3312 360x35
+          "Works"  160,3320 72x21  14/21 Medium  text/primary
+          "Every screen, with a pretend network"  232,3320 284x21  14/21 Regular  text/secondary
+        [Missing]  160,3347 360x35
+          "Missing"  160,3355 72x21  14/21 Medium  text/primary
+          "The feel of real keys"  232,3355 284x21  14/21 Regular  text/secondary
+        [Today]  160,3382 360x35
+          "Today"  160,3390 72x21  14/21 Medium  text/primary
+          "Next to be built"  232,3390 284x21  14/21 Regular  text/secondary
+    [On a Nokia you own]  540,3080 360x337
+      [photo, rain]  540,3080 360x190   PHOTO
+        [screen]  554,3090 138x170  sky/night radius 5
+          SCREEN s128-messages.png  559,3095 128x160
+      "On a Nokia you own"  540,3280 125x22  15/22 SemiBold  text/primary
+      [rows]  540,3312 360x105
+        [Works]  540,3312 360x35
+          "Works"  540,3320 72x21  14/21 Medium  text/primary
+          "Screen and keys, until you pull the battery"  612,3320 284x21  14/21 Regular  text/secondary
+        [Missing]  540,3347 360x35
+          "Missing"  540,3355 72x21  14/21 Medium  text/primary
+          "Calls, sound and sleep"  612,3355 284x21  14/21 Regular  text/secondary
+        [Today]  540,3382 360x35
+          "Today"  540,3390 72x21  14/21 Medium  text/primary
+          "Planned. Not tried yet"  612,3390 284x21  14/21 Regular  text/secondary
+    [On a board]  920,3080 360x337
+      [photo, trees]  920,3080 360x190   PHOTO
+        [screen]  934,3090 138x170  sky/night radius 5
+          SCREEN s128-incoming-call.png  939,3095 128x160
+      "On a board"  920,3280 69x22  15/22 SemiBold  text/primary
+      [rows]  920,3312 360x105
+        [Works]  920,3312 360x35
+          "Works"  920,3320 72x21  14/21 Medium  text/primary
+          "Calls and texts, going by its manual"  992,3320 284x21  14/21 Regular  text/secondary
+        [Missing]  920,3347 360x35
+          "Missing"  920,3355 72x21  14/21 Medium  text/primary
+          "A case, a battery and approval"  992,3355 284x21  14/21 Regular  text/secondary
+        [Today]  920,3382 360x35
+          "Today"  920,3390 72x21  14/21 Medium  text/primary
+          "Needs a licence answer first"  992,3390 284x21  14/21 Regular  text/secondary
+[tell us]  0,3505 1440x305  bg/raised
+  [heading]  160,3593 720x65
+    "Tell us what you have"  160,3593 255x34  28/34 SemiBold  text/primary
+    "The name of the chip is enough to start, or a photo of the label under the battery. Cover the IMEI first."  160,3633 720x25  16/25 Regular  text/secondary
+  [actions]  160,3686 239x36
+    [button]  160,3686 125x36  bg/focus radius 4
+      "Add your phone"  176,3694 93x20  14/20 Medium  text/on-focus
+    "Write in private"  309,3694 90x20  14/20 Medium  text/primary
+SITE FOOTER, DESKTOP  0,3810 1440x374

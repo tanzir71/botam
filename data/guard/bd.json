@@ -1,0 +1,13 @@
+{"country": "BD", "status": "draft, tune on real messages",
+ "personal_number": ["(?:\\+?88)?01[0-9]{9}"],
+ "official_senders": ["bKash", "NAGAD", "16247"],
+ "brands": ["bkash", "বিকাশ", "nagad", "নগদ", "rocket", "রকেট", "bank", "ব্যাংক"],
+ "asks_secret": ["\\b(?:pin|otp|code|password)\\b", "পিন", "ওটিপি", "কোড", "পাসওয়ার্ড"],
+ "says_credit": ["you have received", "cash ?in", "পেয়েছেন"],
+ "urgent": ["blocked", "closed", "suspend", "immediately", "within 24", "বন্ধ", "এখনই", "জরুরি", "lottery", "লটারি", "prize", "পুরস্কার"],
+ "rules": [
+  {"id": "brand_from_personal_secret", "if": {"from_personal": true, "names_brand": true, "asks_secret": true}, "reason": "guard.reason.brand_personal"},
+  {"id": "fake_credit", "if": {"from_personal": true, "names_brand": true, "says_credit": true}, "reason": "guard.reason.fake_credit"},
+  {"id": "brand_from_personal_urgent", "if": {"from_personal": true, "names_brand": true, "urgent": true}, "reason": "guard.reason.brand_personal"},
+  {"id": "secret_from_stranger", "if": {"from_personal": true, "asks_secret": true, "urgent": true}, "reason": "guard.reason.asks_secret"},
+  {"id": "link_and_urgent", "if": {"from_official": false, "has_link": true, "urgent": true}, "reason": "guard.reason.link"}]}

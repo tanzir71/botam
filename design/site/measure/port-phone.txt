@@ -1,0 +1,109 @@
+port-phone, Figma 70:2278. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[hero]  0,0 390x544  sky/night
+  SITE HEADER, PHONE  0,0 390x64
+  [text]  24,88 342x118
+    "Put it on your phone"  24,88 342x37  32/37 SemiBold  text/on-stage
+    "Copy the template, fill in the screen, the clock and the keys, and run the tests. It builds from the first minute, because every feature starts switched off."  24,137 342x69  15/23 Regular  text/on-stage
+  [actions]  24,226 275x36
+    [button]  24,226 142x36  bg/screen radius 4
+      "Open the template"  40,234 110x20  14/20 Medium  text/primary
+    "Read the full guide"  190,234 109x20  14/20 Medium  text/on-stage
+  [code block]  24,282 342x222  bg/stage radius 4
+    "cc -std=c11 -Icore/include \\n  ports/template/*.c \\n  tests/port/*.c \\n  -o porttest && ./porttest -v"  40,298 198x72  11/18 Regular  text/on-stage
+    "pass  flush takes every line\npass  key reads back\nskip  messages are off"  40,384 185x54  11/18 Regular  text/on-focus-soft
+    "passed 67, failed 0, skipped 8\nbroken ports caught: 13 of 13"  40,452 198x36  11/18 Regular  text/on-stage
+[five steps]  0,544 390x661  bg/screen
+  [heading]  24,600 342x81
+    "Five steps"  24,600 342x29  23/29 SemiBold  text/primary
+    "44 functions in all. Leave out what you do not have, and Botam hides that feature."  24,635 342x46  15/23 Regular  text/secondary
+  [steps]  24,709 342x440
+    [1  Screen and keys]  24,709 342x88
+      "1  Screen and keys"  24,722 342x21  14/21 SemiBold  text/primary
+      "Draw a rectangle, tell the time, report a key"  24,745 342x19  13/19 Regular  text/secondary
+      "Then see and use every screen"  24,766 342x19  13/19 Regular  text/primary
+    [2  Storage]  24,797 342x88
+      "2  Storage"  24,810 342x21  14/21 SemiBold  text/primary
+      "Save a setting and a file"  24,833 342x19  13/19 Regular  text/secondary
+      "Then restart and lose nothing"  24,854 342x19  13/19 Regular  text/primary
+    [3  Calls and texts]  24,885 342x88
+      "3  Calls and texts"  24,898 342x21  14/21 SemiBold  text/primary
+      "Dial, answer, hang up and send"  24,921 342x19  13/19 Regular  text/secondary
+      "Then use it as a phone"  24,942 342x19  13/19 Regular  text/primary
+    [4  Alarms, sound and USSD]  24,973 342x88
+      "4  Alarms, sound and USSD"  24,986 342x21  14/21 SemiBold  text/primary
+      "Wake, play a file, answer a menu"  24,1009 342x19  13/19 Regular  text/secondary
+      "Then wake up, hear it, send money"  24,1030 342x19  13/19 Regular  text/primary
+    [5  The extras]  24,1061 342x88
+      "5  The extras"  24,1074 342x21  14/21 SemiBold  text/primary
+      "Torch, radio, vibration, hotspot, data"  24,1097 342x19  13/19 Regular  text/secondary
+      "Then use what your hardware has"  24,1118 342x19  13/19 Regular  text/primary
+[main loop]  0,1205 390x474  bg/raised
+  [heading]  24,1261 342x104
+    "The main loop"  24,1261 342x29  23/29 SemiBold  text/primary
+    "This is all that runs. You do not need an operating system. The modem, the keypad and your interrupts put events in a queue, and one thread reads them."  24,1296 342x69  15/23 Regular  text/secondary
+  [code block]  24,1393 342x230  bg/screen radius 4
+    "bt_core_init(core, &port,\n    my_heap, heap_bytes);\n\nfor (;;) {\n  uint32_t wait = bt_core_step(core);\n  bt_event ev;\n  while (my_queue_get(&ev, wait)) {\n    bt_core_post(core, &ev);\n    wait = 0;\n  }\n}"  40,1409 245x198  11/18 Regular  text/primary
+[who owns what]  0,1679 390x611  bg/screen
+  [heading]  24,1735 342x58
+    "What stays yours"  24,1735 342x29  23/29 SemiBold  text/primary
+    "Nothing here needs your modem source or your keys."  24,1770 342x23  15/23 Regular  text/secondary
+  [Yours, and it can stay private]  24,1821 342x128
+    "Yours, and it can stay private"  24,1821 172x20  14/20 SemiBold  text/primary
+    "The port"  24,1849 342x19  13/19 Regular  text/secondary
+    "Modem software and drivers"  24,1876 342x19  13/19 Regular  text/secondary
+    "Calibration and signing keys"  24,1903 342x19  13/19 Regular  text/secondary
+    "Your name, logo and packaging"  24,1930 342x19  13/19 Regular  text/secondary
+  [Shared, and open]  24,1977 342x128
+    "Shared, and open"  24,1977 104x20  14/20 SemiBold  text/primary
+    "The core"  24,2005 342x19  13/19 Regular  text/secondary
+    "The contract between core and port"  24,2032 342x19  13/19 Regular  text/secondary
+    "Scam rules and money recipes"  24,2059 342x19  13/19 Regular  text/secondary
+    "The words, in every language"  24,2086 342x19  13/19 Regular  text/secondary
+  [The licence, in short]  24,2133 342x101
+    "The licence, in short"  24,2133 119x20  14/20 SemiBold  text/primary
+    "Apache 2.0. You may change it and sell phones with it."  24,2161 342x19  13/19 Regular  text/secondary
+    "Keep the licence text, and list it in About."  24,2188 342x19  13/19 Regular  text/secondary
+    "You do not have to publish your changes."  24,2215 342x19  13/19 Regular  text/secondary
+[make it yours]  0,2290 390x647  bg/raised
+  [heading]  24,2346 342x81
+    "Two colours and a name"  24,2346 342x29  23/29 SemiBold  text/primary
+    "One small file for each phone. Botam works out the other colours, and refuses a pair that is hard to read."  24,2381 342x46  15/23 Regular  text/secondary
+  [code block]  24,2455 342x158  bg/screen radius 4
+    "{\n  "maker": "Shobuj",\n  "model": "S1 4G",\n  "theme": { "ink": "#0C3B2A",\n             "mark": "#FFD34D" },\n  "languages": ["bn", "en"]\n}"  40,2471 218x126  11/18 Regular  text/primary
+  [screens, swipe]  24,2641 600x240
+    [Shobuj, starting]  24,2641 192x240  bg/stage
+      [logo]  94.5,2704 51x51
+        [Vector]  103,2712.5 34x34  text/on-stage
+      "Shobuj"  87,2767 68x29  22.5/28.5 SemiBold  text/on-stage
+      "Built with Botam"  63,2849.5 116x23  16.5/22.5 Regular  text/on-focus-soft
+    PHONE (Home on phone)  228,2641 192x240
+    [Shobuj, About this phone]  432,2641 192x240  bg/screen
+      [Small status bar]  432,2641 192x21  bg/screen
+      [content]  432,2662 192x190.5
+        [Small row]  432,2662 192x54  bg/focus
+        [Small row]  432,2716 192x54
+        [Small row]  432,2770 192x54
+        [Small row]  432,2824 192x54
+      [Small softkey bar]  432,2852.5 192x28.5  bg/screen
+[fixed on purpose]  0,2937 390x409  bg/screen
+  [heading]  24,2993 342x81
+    "Not settings, on purpose"  24,2993 342x29  23/29 SemiBold  text/primary
+    "A product file cannot switch these off. The Botam name stands for them."  24,3028 342x46  15/23 Regular  text/secondary
+  [fixed]  24,3102 342x188
+    "Emergency calls"  24,3102 342x23  15/23 Regular  text/primary
+    "Alarms and disaster alerts"  24,3135 342x23  15/23 Regular  text/primary
+    "Scam warnings"  24,3168 342x23  15/23 Regular  text/primary
+    "The check before money is sent"  24,3201 342x23  15/23 Regular  text/primary
+    "PIN rules"  24,3234 342x23  15/23 Regular  text/primary
+    "Read aloud"  24,3267 342x23  15/23 Regular  text/primary
+[stuck]  0,3346 390x276  bg/raised
+  [heading]  24,3402 342x104
+    "Stuck on something?"  24,3402 342x29  23/29 SemiBold  text/primary
+    "Ask in the open, so the next maker finds the answer. Write in private if your kit is under an agreement. Never post files from a chip kit."  24,3437 342x69  15/23 Regular  text/secondary
+  [actions]  24,3530 232x36
+    [button]  24,3530 118x36  bg/focus radius 4
+      "Ask a question"  40,3538 86x20  14/20 Medium  text/on-focus
+    "Write in private"  166,3538 90x20  14/20 Medium  text/primary
+SITE FOOTER, PHONE  0,3622 390x662

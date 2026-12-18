@@ -1,0 +1,280 @@
+{
+ "note": "Ready-made routines. All are off until the person turns one on. Each is one sentence.",
+ "routines": [
+  {
+   "id": "prayer-quiet",
+   "icon": "mosque",
+   "name": {
+    "en": "Quiet for prayer",
+    "bn": "নামাজে সাইলেন্ট"
+   },
+   "say": {
+    "en": "At each prayer time, go silent for 20 minutes",
+    "bn": "প্রতি ওয়াক্তে ২০ মিনিট সাইলেন্ট"
+   },
+   "on": false,
+   "when": {
+    "type": "prayer",
+    "name": "anyone"
+   },
+   "do": [
+    {
+     "type": "mode",
+     "mode": "prayer",
+     "until": {
+      "after_s": 1200
+     }
+    }
+   ]
+  },
+  {
+   "id": "reply-missed",
+   "icon": "chat-text",
+   "name": {
+    "en": "Text back missed calls",
+    "bn": "মিসড কলে মেসেজ"
+   },
+   "say": {
+    "en": "When I miss a call from my contacts, text them",
+    "bn": "চেনা কারও কল মিস হলে মেসেজ পাঠাও"
+   },
+   "on": false,
+   "when": {
+    "type": "missed_call",
+    "from": "contacts",
+    "min_ring_s": 10
+   },
+   "do": [
+    {
+     "type": "text",
+     "to": "caller",
+     "text": "I missed your call. I will call you back."
+    }
+   ]
+  },
+  {
+   "id": "power-cut",
+   "icon": "flashlight",
+   "name": {
+    "en": "Power cut",
+    "bn": "কারেন্ট গেলে"
+   },
+   "say": {
+    "en": "When charging stops after dark, light the torch for 2 minutes",
+    "bn": "অন্ধকারে চার্জ বন্ধ হলে ২ মিনিট টর্চ"
+   },
+   "on": false,
+   "when": {
+    "type": "charger_off",
+    "hours": [
+     18,
+     6
+    ]
+   },
+   "do": [
+    {
+     "type": "torch",
+     "until": {
+      "after_s": 120
+     }
+    }
+   ]
+  },
+  {
+   "id": "morning",
+   "icon": "alarm",
+   "name": {
+    "en": "Good morning",
+    "bn": "সকাল"
+   },
+   "say": {
+    "en": "When I stop the alarm, read the time and today's reminders",
+    "bn": "অ্যালার্ম থামালে সময় আর আজকের কাজ পড়ে শোনাও"
+   },
+   "on": false,
+   "when": {
+    "type": "alarm_stopped"
+   },
+   "do": [
+    {
+     "type": "read_aloud",
+     "what": "today"
+    }
+   ]
+  },
+  {
+   "id": "find-me",
+   "icon": "bell",
+   "name": {
+    "en": "Find my phone",
+    "bn": "ফোন খুঁজে দাও"
+   },
+   "say": {
+    "en": "When a favourite texts FIND, ring loudly",
+    "bn": "প্রিয় কেউ FIND লিখে পাঠালে জোরে বাজো"
+   },
+   "on": false,
+   "when": {
+    "type": "sms_from",
+    "from": "favourites",
+    "word": "FIND"
+   },
+   "do": [
+    {
+     "type": "ring_loud",
+     "seconds": 60
+    }
+   ]
+  },
+  {
+   "id": "sleep",
+   "icon": "bed",
+   "name": {
+    "en": "Sleep",
+    "bn": "ঘুম"
+   },
+   "say": {
+    "en": "At 22:30, sleep until my alarm",
+    "bn": "রাত ১০:৩০ থেকে অ্যালার্ম পর্যন্ত ঘুম"
+   },
+   "on": false,
+   "when": {
+    "type": "time",
+    "at": "22:30"
+   },
+   "do": [
+    {
+     "type": "mode",
+     "mode": "sleep",
+     "until": {
+      "at": "next_alarm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "low-battery",
+   "icon": "battery-high",
+   "name": {
+    "en": "Battery low",
+    "bn": "চার্জ কম"
+   },
+   "say": {
+    "en": "Below 10%, save battery and text a person I pick",
+    "bn": "চার্জ ১০%-এর নিচে গেলে চার্জ বাঁচাও, আমার বেছে নেওয়া একজনকে জানাও"
+   },
+   "on": false,
+   "when": {
+    "type": "battery_below",
+    "percent": 10
+   },
+   "do": [
+    {
+     "type": "save_battery",
+     "until": {
+      "at": "charger"
+     }
+    },
+    {
+     "type": "text",
+     "to": "pick_a_person",
+     "text": "My phone is almost out of charge."
+    }
+   ]
+  },
+  {
+   "id": "power-back",
+   "icon": "plug-charging",
+   "name": {
+    "en": "Power is back",
+    "bn": "কারেন্ট এলে"
+   },
+   "say": {
+    "en": "When charging starts again, play a sound",
+    "bn": "আবার চার্জ শুরু হলে শব্দ করো"
+   },
+   "on": false,
+   "when": {
+    "type": "charger_on"
+   },
+   "do": [
+    {
+     "type": "sound",
+     "name": "short"
+    }
+   ]
+  },
+  {
+   "id": "radio-news",
+   "icon": "radio",
+   "name": {
+    "en": "Radio at a time",
+    "bn": "সময়মতো রেডিও"
+   },
+   "say": {
+    "en": "At 7:00, play the radio for 30 minutes",
+    "bn": "সকাল ৭টায় ৩০ মিনিট রেডিও"
+   },
+   "on": false,
+   "when": {
+    "type": "time",
+    "at": "07:00"
+   },
+   "do": [
+    {
+     "type": "radio",
+     "khz": 100600,
+     "until": {
+      "after_s": 1800
+     }
+    }
+   ]
+  },
+  {
+   "id": "voice-reminder",
+   "icon": "microphone",
+   "name": {
+    "en": "Reminder in my voice",
+    "bn": "নিজের গলায় মনে করানো"
+   },
+   "say": {
+    "en": "At 20:00, play my voice note until I press a key",
+    "bn": "রাত ৮টায় আমার রেকর্ড বাজাও"
+   },
+   "on": false,
+   "when": {
+    "type": "time",
+    "at": "20:00"
+   },
+   "do": [
+    {
+     "type": "remind",
+     "clip": "voice"
+    }
+   ]
+  },
+  {
+   "id": "shop-closing",
+   "icon": "wallet",
+   "name": {
+    "en": "Day's total",
+    "bn": "দিনের হিসাব"
+   },
+   "say": {
+    "en": "At 21:00, read today's money in and out",
+    "bn": "রাত ৯টায় আজকের টাকার হিসাব পড়ে শোনাও"
+   },
+   "on": false,
+   "when": {
+    "type": "time",
+    "at": "21:00"
+   },
+   "do": [
+    {
+     "type": "read_aloud",
+     "what": "ledger_today"
+    }
+   ]
+  }
+ ]
+}

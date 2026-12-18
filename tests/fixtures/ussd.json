@@ -1,0 +1,290 @@
+{
+ "note": "Synthetic transcripts. They test the engine, not bKash's real wording.",
+ "cases": [
+  {
+   "name": "happy path",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "bKash\n1 Send Money\n2 Send Money to Non-bKash User\n3 Mobile Recharge\n4 Payment\n5 Cash Out\n9 My bKash",
+     [
+      "reply",
+      "1"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Receiver bKash Account No:",
+     [
+      "reply",
+      "01712000118"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Amount:",
+     [
+      "reply",
+      "500"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Reference:",
+     [
+      "reply",
+      "Rent"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Send Money\nTo: 01712000118\nAmount: Tk 500\nReference: Rent\nEnter PIN:",
+     [
+      "secret",
+      "pin"
+     ]
+    ],
+    [
+     "final",
+     "Send Money Tk 500 to 01712000118 successful. TrxID ABC123",
+     [
+      "done"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "operator reorders the menu, label still found",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "1. Cash Out\n2. Payment\n3. Send Money\n4. My bKash",
+     [
+      "reply",
+      "3"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "label renamed, stop and show raw text",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "1 Send Money Now\n2 Cash Out",
+     [
+      "raw",
+      "menu_changed"
+     ]
+    ],
+    [
+     "needs_reply",
+     "anything",
+     [
+      "raw",
+      "manual"
+     ]
+    ],
+    [
+     "final",
+     "Session ended",
+     [
+      "done"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "optional reference step missing",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "bKash\n1 Send Money\n2 Send Money to Non-bKash User\n3 Mobile Recharge\n4 Payment\n5 Cash Out\n9 My bKash",
+     [
+      "reply",
+      "1"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Receiver bKash Account No:",
+     [
+      "reply",
+      "01712000118"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Amount:",
+     [
+      "reply",
+      "500"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Send Money\nTo: 01712000118\nAmount: Tk 500\nReference: Rent\nEnter PIN:",
+     [
+      "secret",
+      "pin"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "network repeats a different number before the PIN",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "bKash\n1 Send Money\n2 Send Money to Non-bKash User\n3 Mobile Recharge\n4 Payment\n5 Cash Out\n9 My bKash",
+     [
+      "reply",
+      "1"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Receiver bKash Account No:",
+     [
+      "reply",
+      "01712000118"
+     ]
+    ],
+    [
+     "needs_reply",
+     "Enter Amount:",
+     [
+      "reply",
+      "500"
+     ]
+    ],
+    [
+     "needs_reply",
+     "To: 01799000561\nAmount: Tk 500\nEnter PIN:",
+     [
+      "raw",
+      "echo_mismatch"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "session closes early",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "bKash\n1 Send Money\n2 Send Money to Non-bKash User\n3 Mobile Recharge\n4 Payment\n5 Cash Out\n9 My bKash",
+     [
+      "reply",
+      "1"
+     ]
+    ],
+    [
+     "final",
+     "Service is busy. Try later.",
+     [
+      "raw",
+      "unexpected"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "timeout",
+   "recipe": "bd.bkash.balance",
+   "slots": {},
+   "turns": [
+    [
+     "needs_reply",
+     "bKash\n1 Send Money\n2 Send Money to Non-bKash User\n3 Mobile Recharge\n4 Payment\n5 Cash Out\n9 My bKash",
+     [
+      "reply",
+      "9"
+     ]
+    ],
+    [
+     "timed_out",
+     "",
+     [
+      "raw",
+      "timed_out"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "two lines with the same label are ambiguous",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "1 Send Money\n2 Send Money",
+     [
+      "raw",
+      "menu_changed"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Bangla digits in the menu",
+   "recipe": "bd.bkash.send",
+   "slots": {
+    "to": "01712000118",
+    "amount": "500",
+    "note": "Rent"
+   },
+   "turns": [
+    [
+     "needs_reply",
+     "১ Cash Out\n২ Send Money",
+     [
+      "reply",
+      "2"
+     ]
+    ]
+   ]
+  }
+ ]
+}

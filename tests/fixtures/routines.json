@@ -1,0 +1,1045 @@
+{
+ "phone": [
+  {
+   "name": "prayer goes quiet, texts contacts, skips short rings, strangers and short codes, then shows who called",
+   "on": [
+    "prayer-quiet"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 47700,
+     "event": {
+      "type": "prayer",
+      "name": "dhuhr"
+     },
+     "want": [
+      [
+       "mode",
+       "prayer",
+       48900
+      ]
+     ]
+    },
+    {
+     "at": 48312,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 3,
+      "from": "01799000561",
+      "in_contacts": false
+     },
+     "want": []
+    },
+    {
+     "at": 48420,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 25,
+      "from": "16247",
+      "in_contacts": true
+     },
+     "want": []
+    },
+    {
+     "at": 48528,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 25,
+      "from": "01712000118",
+      "in_contacts": true
+     },
+     "want": [
+      [
+       "text",
+       "01712000118",
+       "In prayer. I will call you at 13:35."
+      ]
+     ]
+    },
+    {
+     "at": 48600,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true
+     },
+     "want": [
+      [
+       "text",
+       "01711000245",
+       "In prayer. I will call you at 13:35."
+      ]
+     ]
+    },
+    {
+     "at": 48672,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true
+     },
+     "want": []
+    },
+    {
+     "at": 48960,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ],
+      [
+       "show",
+       "while_quiet",
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "text back once in two hours, only to contacts",
+   "on": [
+    "reply-missed"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 36000,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true
+     },
+     "want": [
+      [
+       "text",
+       "01711000245",
+       "I missed your call. I will call you back."
+      ]
+     ]
+    },
+    {
+     "at": 36600,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true
+     },
+     "want": []
+    },
+    {
+     "at": 36700,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01799000561",
+      "in_contacts": false
+     },
+     "want": []
+    },
+    {
+     "at": 36800,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 4,
+      "from": "01712000118",
+      "in_contacts": true
+     },
+     "want": []
+    },
+    {
+     "at": 43300,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true
+     },
+     "want": [
+      [
+       "text",
+       "01711000245",
+       "I missed your call. I will call you back."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a person's own choice is left alone",
+   "on": [
+    "prayer-quiet"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 46000,
+     "event": {
+      "type": "person_sets_mode",
+      "mode": "work",
+      "ends": 64800
+     },
+     "want": [
+      [
+       "mode",
+       "work",
+       64800
+      ]
+     ]
+    },
+    {
+     "at": 47700,
+     "event": {
+      "type": "prayer",
+      "name": "dhuhr"
+     },
+     "want": [
+      [
+       "left_alone",
+       "work"
+      ]
+     ]
+    },
+    {
+     "at": 64800,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "prayer inside a routine's sleep goes back to sleep, callers are kept",
+   "on": [
+    "prayer-quiet",
+    "sleep"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 79200,
+     "event": {
+      "type": "alarm_set",
+      "at": 108000
+     },
+     "want": []
+    },
+    {
+     "at": 81000,
+     "event": {
+      "type": "time",
+      "at": "22:30"
+     },
+     "want": [
+      [
+       "mode",
+       "sleep",
+       108000
+      ]
+     ]
+    },
+    {
+     "at": 82800,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 12,
+      "from": "01712000118",
+      "in_contacts": true
+     },
+     "want": []
+    },
+    {
+     "at": 102600,
+     "event": {
+      "type": "prayer",
+      "name": "fajr"
+     },
+     "want": [
+      [
+       "mode",
+       "prayer",
+       103800
+      ]
+     ]
+    },
+    {
+     "at": 104040,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "sleep",
+       108000
+      ]
+     ]
+    },
+    {
+     "at": 108000,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ],
+      [
+       "show",
+       "while_quiet",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sleep with no alarm set ends after eight hours",
+   "on": [
+    "sleep"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 81000,
+     "event": {
+      "type": "time",
+      "at": "22:30"
+     },
+     "want": [
+      [
+       "mode",
+       "sleep",
+       109800
+      ]
+     ]
+    },
+    {
+     "at": 109440,
+     "event": {
+      "type": "tick"
+     },
+     "want": []
+    },
+    {
+     "at": 109800,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a routine never makes a quiet phone louder, sleep waits for prayer to end",
+   "on": [
+    "sleep",
+    "prayer-quiet"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 80640,
+     "event": {
+      "type": "prayer",
+      "name": "isha"
+     },
+     "want": [
+      [
+       "mode",
+       "prayer",
+       81840
+      ]
+     ]
+    },
+    {
+     "at": 81000,
+     "event": {
+      "type": "time",
+      "at": "22:30"
+     },
+     "want": [
+      [
+       "later",
+       "sleep",
+       81840
+      ]
+     ]
+    },
+    {
+     "at": 82080,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "sleep",
+       109800
+      ]
+     ]
+    },
+    {
+     "at": 109800,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "turning a mode off by hand also drops the one that waits",
+   "on": [
+    "sleep"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 79200,
+     "event": {
+      "type": "person_sets_mode",
+      "mode": "silent",
+      "ends": 82800
+     },
+     "want": [
+      [
+       "mode",
+       "silent",
+       82800
+      ]
+     ]
+    },
+    {
+     "at": 81000,
+     "event": {
+      "type": "time",
+      "at": "22:30"
+     },
+     "want": [
+      [
+       "later",
+       "sleep",
+       82800
+      ]
+     ]
+    },
+    {
+     "at": 81360,
+     "event": {
+      "type": "person_sets_mode",
+      "mode": "ring"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ]
+     ]
+    },
+    {
+     "at": 83160,
+     "event": {
+      "type": "tick"
+     },
+     "want": []
+    }
+   ]
+  },
+  {
+   "name": "torch after dark only",
+   "on": [
+    "power-cut"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 50400,
+     "event": {
+      "type": "charger_off"
+     },
+     "want": []
+    },
+    {
+     "at": 68400,
+     "event": {
+      "type": "charger_off"
+     },
+     "want": [
+      [
+       "torch",
+       [
+        "until",
+        68520
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low battery texts once between two charges",
+   "on": [
+    "low-battery"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 1000,
+     "event": {
+      "type": "battery_below",
+      "percent": 12,
+      "was": 13
+     },
+     "want": []
+    },
+    {
+     "at": 2000,
+     "event": {
+      "type": "battery_below",
+      "percent": 9,
+      "was": 10
+     },
+     "want": [
+      [
+       "save_battery",
+       [
+        "until",
+        "charger"
+       ]
+      ],
+      [
+       "text",
+       "01711000245",
+       "My phone is almost out of charge."
+      ]
+     ]
+    },
+    {
+     "at": 3000,
+     "event": {
+      "type": "battery_below",
+      "percent": 8,
+      "was": 9
+     },
+     "want": []
+    },
+    {
+     "at": 4000,
+     "event": {
+      "type": "battery_below",
+      "percent": 9,
+      "was": 10
+     },
+     "want": []
+    },
+    {
+     "at": 9000,
+     "event": {
+      "type": "charger_on"
+     },
+     "want": []
+    },
+    {
+     "at": 90000,
+     "event": {
+      "type": "battery_below",
+      "percent": 9,
+      "was": 10
+     },
+     "want": [
+      [
+       "save_battery",
+       [
+        "until",
+        "charger"
+       ]
+      ],
+      [
+       "text",
+       "01711000245",
+       "My phone is almost out of charge."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "find my phone needs a favourite and the word by itself",
+   "on": [
+    "find-me"
+   ],
+   "paused": false,
+   "steps": [
+    {
+     "at": 1000,
+     "event": {
+      "type": "sms_from",
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true,
+      "text": "find"
+     },
+     "want": [
+      [
+       "ring_loud",
+       60
+      ]
+     ]
+    },
+    {
+     "at": 2000,
+     "event": {
+      "type": "sms_from",
+      "from": "01712000118",
+      "in_contacts": true,
+      "text": "FIND"
+     },
+     "want": []
+    },
+    {
+     "at": 3000,
+     "event": {
+      "type": "sms_from",
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true,
+      "text": "finding it hard"
+     },
+     "want": []
+    }
+   ]
+  },
+  {
+   "name": "pause stops every automatic text, the list still fills",
+   "on": [
+    "reply-missed",
+    "prayer-quiet"
+   ],
+   "paused": true,
+   "steps": [
+    {
+     "at": 36000,
+     "event": {
+      "type": "person_sets_mode",
+      "mode": "prayer",
+      "ends": 37200
+     },
+     "want": [
+      [
+       "mode",
+       "prayer",
+       37200
+      ]
+     ]
+    },
+    {
+     "at": 36100,
+     "event": {
+      "type": "missed_call",
+      "rang_s": 20,
+      "from": "01711000245",
+      "in_contacts": true,
+      "favourite": true
+     },
+     "want": []
+    },
+    {
+     "at": 37200,
+     "event": {
+      "type": "tick"
+     },
+     "want": [
+      [
+       "mode",
+       "ring",
+       null
+      ],
+      [
+       "show",
+       "while_quiet",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "cannot_save": [
+  {
+   "routine": {
+    "when": {
+     "type": "sms_from",
+     "from": "contacts",
+     "word": "REC"
+    },
+    "do": [
+     {
+      "type": "record"
+     }
+    ]
+   },
+   "why": "a call or text from someone else cannot do that"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "missed_call",
+     "from": "contacts"
+    },
+    "do": [
+     {
+      "type": "torch",
+      "until": {
+       "after_s": 60
+      }
+     }
+    ]
+   },
+   "why": "a call or text from someone else cannot do that"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "missed_call",
+     "from": "contacts"
+    },
+    "do": [
+     {
+      "type": "mode",
+      "mode": "outdoor",
+      "until": {
+       "after_s": 60
+      }
+     }
+    ]
+   },
+   "why": "a call or text from someone else cannot do that"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "time",
+     "at": "22:00"
+    },
+    "do": [
+     {
+      "type": "mode",
+      "mode": "silent"
+     }
+    ]
+   },
+   "why": "say when it stops"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "time",
+     "at": "22:00"
+    },
+    "do": [
+     {
+      "type": "record"
+     }
+    ]
+   },
+   "why": "recording only starts by hand"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "time",
+     "at": "22:00"
+    },
+    "do": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ]
+   },
+   "why": "say who gets the text"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "time",
+     "at": "22:00"
+    },
+    "do": [
+     {
+      "type": "text",
+      "to": "pick_a_person",
+      "text": "hi"
+     }
+    ]
+   },
+   "why": "pick a person first"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "time",
+     "at": "22:00"
+    },
+    "do": []
+   },
+   "why": "one to three actions"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "time",
+     "at": "22:00"
+    },
+    "do": [
+     {
+      "type": "sound"
+     },
+     {
+      "type": "sound"
+     },
+     {
+      "type": "sound"
+     },
+     {
+      "type": "sound"
+     }
+    ]
+   },
+   "why": "one to three actions"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "sms_from",
+     "from": "anyone",
+     "word": "FIND"
+    },
+    "do": [
+     {
+      "type": "ring_loud"
+     }
+    ]
+   },
+   "why": "say who and which word"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "mode_ended"
+    },
+    "do": [
+     {
+      "type": "sound"
+     }
+    ]
+   },
+   "why": "unknown trigger"
+  },
+  {
+   "routine": {
+    "when": {
+     "type": "missed_call",
+     "from": "contacts"
+    },
+    "do": [
+     {
+      "type": "text",
+      "to": "caller",
+      "text": "hi"
+     }
+    ]
+   },
+   "why": null
+  }
+ ],
+ "rings": [
+  {
+   "mode": "silent",
+   "name": "stranger, first call",
+   "caller": {
+    "number": "1"
+   },
+   "now": 100,
+   "calls": [],
+   "emergency_at": null,
+   "want": [
+    false,
+    "quiet"
+   ]
+  },
+  {
+   "mode": "sleep",
+   "name": "favourite",
+   "caller": {
+    "number": "2",
+    "favourite": true
+   },
+   "now": 100,
+   "calls": [],
+   "emergency_at": null,
+   "want": [
+    true,
+    "favourites"
+   ]
+  },
+  {
+   "mode": "sleep",
+   "name": "second full call in five minutes",
+   "caller": {
+    "number": "3"
+   },
+   "now": 400,
+   "calls": [
+    [
+     "3",
+     150,
+     20
+    ]
+   ],
+   "emergency_at": null,
+   "want": [
+    true,
+    "called twice"
+   ]
+  },
+  {
+   "mode": "sleep",
+   "name": "second call after a short signal",
+   "caller": {
+    "number": "3"
+   },
+   "now": 400,
+   "calls": [
+    [
+     "3",
+     150,
+     3
+    ]
+   ],
+   "emergency_at": null,
+   "want": [
+    false,
+    "quiet"
+   ]
+  },
+  {
+   "mode": "sleep",
+   "name": "hidden number twice",
+   "caller": {
+    "number": ""
+   },
+   "now": 400,
+   "calls": [
+    [
+     "",
+     150,
+     20
+    ]
+   ],
+   "emergency_at": null,
+   "want": [
+    false,
+    "quiet"
+   ]
+  },
+  {
+   "mode": "prayer",
+   "name": "second call, prayer lets nobody through",
+   "caller": {
+    "number": "3"
+   },
+   "now": 400,
+   "calls": [
+    [
+     "3",
+     150,
+     20
+    ]
+   ],
+   "emergency_at": null,
+   "want": [
+    false,
+    "quiet"
+   ]
+  },
+  {
+   "mode": "prayer",
+   "name": "after an emergency call",
+   "caller": {
+    "number": "3"
+   },
+   "now": 4000,
+   "calls": [],
+   "emergency_at": 1000,
+   "want": [
+    true,
+    "after an emergency call"
+   ]
+  },
+  {
+   "mode": "work",
+   "name": "contact who is not a favourite",
+   "caller": {
+    "number": "4",
+    "in_contacts": true
+   },
+   "now": 100,
+   "calls": [],
+   "emergency_at": null,
+   "want": [
+    false,
+    "quiet"
+   ]
+  }
+ ],
+ "fill": [
+  {
+   "text": "At work. I will call you at {end}.",
+   "end": "18:00",
+   "want": "At work. I will call you at 18:00."
+  },
+  {
+   "text": "At work. I will call you at {end}.",
+   "end": "",
+   "want": "At work."
+  }
+ ]
+}

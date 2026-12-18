@@ -1,0 +1,27 @@
+{
+ "lang": "vi",
+ "name": "Tiếng Việt",
+ "direction": "ltr",
+ "font": "Anek Bangla",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Tùy chọn",
+  "key.open": "Mở",
+  "key.back": "Quay lại",
+  "key.torch": "Đèn pin",
+  "key.menu": "Menu",
+  "key.contacts": "Danh bạ",
+  "menu.calls": "Cuộc gọi",
+  "menu.messages": "Tin nhắn",
+  "menu.contacts": "Danh bạ",
+  "menu.web": "Web",
+  "menu.money": "Tiền",
+  "menu.music": "Nhạc",
+  "menu.clock": "Đồng hồ",
+  "menu.tools": "Công cụ",
+  "menu.settings": "Cài đặt",
+  "home.missed": "{name}, gọi nhỡ",
+  "home.new_messages": "{n} tin nhắn mới",
+  "home.alarm_tomorrow": "Báo thức ngày mai"
+ }
+}

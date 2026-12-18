@@ -1,0 +1,163 @@
+{
+ "title": "From here to a shop shelf",
+ "intro": "What is done, what comes next, and who has to do it. There are no dates, because nobody has promised any.",
+ "actions": [
+  [
+   "See how to help",
+   "#help"
+  ],
+  [
+   "Follow it on GitHub",
+   "repo:"
+  ]
+ ],
+ "stops": {
+  "heading": "Seven stops",
+  "line": "Each one ends in something a person can open, hold or call with.",
+  "columns": [
+   "Stop",
+   "What it proves",
+   "Who",
+   "Today"
+  ],
+  "from": "status.json"
+ },
+ "help": {
+  "heading": "First, makers have to see it",
+  "line": "A phone needs a maker, and none has asked for this yet. That part does not need code.",
+  "pictures": [
+   "scam",
+   "quiet",
+   "bangla",
+   "makers"
+  ],
+  "items": [
+   {
+    "name": "Share a picture",
+    "text": "Four are ready to post. Say what you think of them, good or bad.",
+    "link": [
+     "Get the pictures",
+     "repo:design/site/share"
+    ]
+   },
+   {
+    "name": "Pass it on",
+    "text": "Do you know someone at a phone maker, a design house or a chip company? Send them the Hardware page.",
+    "link": [
+     "Copy the link",
+     "copy:hardware/"
+    ]
+   },
+   {
+    "name": "Tell us what you have",
+    "text": "A phone, a board, a chip kit, a local SIM, or one of the sixteen languages.",
+    "link": [
+     "Add it on GitHub",
+     "issue:choose"
+    ]
+   }
+  ]
+ },
+ "goals": {
+  "heading": "What would move it forward",
+  "line": "Three things we cannot make by ourselves.",
+  "photo": "road-boats.jpg",
+  "from": "status.json"
+ },
+ "questions": {
+  "heading": "Four questions that decide it",
+  "line": "Any of these can change the plan, and we will say so here if it does.",
+  "columns": [
+   "Question",
+   "How we find out",
+   "If the answer is no"
+  ],
+  "rows": [
+   [
+    "Does it draw and read keys on a real Nokia?",
+    "Run it on one, with no calls",
+    "People test it on a board instead"
+   ],
+   [
+    "Can a phone answer an open money menu?",
+    "A three step menu on a board, 20 times",
+    "Money becomes a form and a dialled code"
+   ],
+   [
+    "Do people see why the phone went quiet?",
+    "Eight people, in their own words",
+    "Modes shrink to “Quiet until”"
+   ],
+   [
+    "Can a stranger port it?",
+    "Someone from outside, with only the documents",
+    "The guide is not finished"
+   ]
+  ]
+ },
+ "duties": {
+  "heading": "What only a maker can do",
+  "line": "Read on 18 December 2026. Rules change, so ask a test lab before you print a box.",
+  "columns": [
+   "Where",
+   "What is asked",
+   "Source"
+  ],
+  "rows": [
+   {
+    "where": "Everywhere",
+    "asked": "An identity code from the GSMA for each model. Every IMEI number is built from it.",
+    "source": [
+     "GSMA",
+     "https://www.gsma.com/services/device/tac-allocation"
+    ]
+   },
+   {
+    "where": "Every network",
+    "asked": "Calls over 4G that work on that operator’s network",
+    "source": [
+     "GSMA",
+     "https://www.gsma.com/services/interoperability-testing"
+    ]
+   },
+   {
+    "where": "Bangladesh",
+    "asked": "BTRC rules for making or importing phones. IMEI numbers go to BTRC before sale.",
+    "source": [
+     "Prothom Alo",
+     "https://en.prothomalo.com/bangladesh/3omueuisfc"
+    ]
+   },
+   {
+    "where": "India",
+    "asked": "BIS registration for each model, a radio approval from WPC, and disaster alerts on button phones too",
+    "source": [
+     "DoT, IndiaFilings",
+     "https://eservices.dot.gov.in/equipment-type-approval-eta"
+    ]
+   },
+   {
+    "where": "Pakistan",
+    "asked": "PTA type approval, with one complete sample and the GSMA code",
+    "source": [
+     "PTA",
+     "https://www.pta.gov.pk/index.php/en/type-approval-general-info"
+    ]
+   }
+  ]
+ },
+ "follow": {
+  "heading": "Nothing is hidden",
+  "line": "The log on GitHub says what was done each day, including what failed.",
+  "actions": [
+   [
+    "Read the log",
+    "repo:PROGRESS.md"
+   ],
+   [
+    "Write in private",
+    "private"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Write in private
+    url: https://tanziro.com
+    about: For a chip kit under an agreement, or a phone you may not talk about yet.
+  - name: Report a security problem
+    url: https://github.com/tanzir71/botam/security/advisories/new
+    about: Anything about a PIN, a number, a message, an emergency call or an alarm. Never in an open issue.

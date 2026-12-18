@@ -1,0 +1,17 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install jsonschema
+      - run: python3 tools/check_handover.py
+      - run: python3 tools/check_public.py
+      - name: Port template and its tests
+        run: cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Icore/include ports/template/*.c tests/port/*.c -o porttest && ./porttest -v

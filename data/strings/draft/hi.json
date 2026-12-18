@@ -1,0 +1,27 @@
+{
+ "lang": "hi",
+ "name": "हिन्दी",
+ "direction": "ltr",
+ "font": "Anek Devanagari",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "विकल्प",
+  "key.open": "खोलें",
+  "key.back": "वापस",
+  "key.torch": "टॉर्च",
+  "key.menu": "मेन्यू",
+  "key.contacts": "संपर्क",
+  "menu.calls": "कॉल",
+  "menu.messages": "संदेश",
+  "menu.contacts": "संपर्क",
+  "menu.web": "वेब",
+  "menu.money": "पैसे",
+  "menu.music": "संगीत",
+  "menu.clock": "घड़ी",
+  "menu.tools": "टूल",
+  "menu.settings": "सेटिंग",
+  "home.missed": "{name}, मिस्ड कॉल",
+  "home.new_messages": "{n} नए संदेश",
+  "home.alarm_tomorrow": "कल का अलार्म"
+ }
+}

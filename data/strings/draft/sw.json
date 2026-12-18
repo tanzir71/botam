@@ -1,0 +1,27 @@
+{
+ "lang": "sw",
+ "name": "Kiswahili",
+ "direction": "ltr",
+ "font": "Anek Bangla",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Chaguo",
+  "key.open": "Fungua",
+  "key.back": "Rudi",
+  "key.torch": "Tochi",
+  "key.menu": "Menyu",
+  "key.contacts": "Majina",
+  "menu.calls": "Simu",
+  "menu.messages": "Ujumbe",
+  "menu.contacts": "Majina",
+  "menu.web": "Wavuti",
+  "menu.money": "Pesa",
+  "menu.music": "Muziki",
+  "menu.clock": "Saa",
+  "menu.tools": "Zana",
+  "menu.settings": "Mipangilio",
+  "home.missed": "{name}, hukupokea",
+  "home.new_messages": "Ujumbe mpya {n}",
+  "home.alarm_tomorrow": "Kengele kesho"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "lang": "ru",
+ "name": "Русский",
+ "direction": "ltr",
+ "font": "Noto Sans",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Опции",
+  "key.open": "Открыть",
+  "key.back": "Назад",
+  "key.torch": "Фонарь",
+  "key.menu": "Меню",
+  "key.contacts": "Контакты",
+  "menu.calls": "Звонки",
+  "menu.messages": "Сообщения",
+  "menu.contacts": "Контакты",
+  "menu.web": "Интернет",
+  "menu.money": "Деньги",
+  "menu.music": "Музыка",
+  "menu.clock": "Часы",
+  "menu.tools": "Утилиты",
+  "menu.settings": "Настройки",
+  "home.missed": "{name}, пропущен",
+  "home.new_messages": "Новых сообщений: {n}",
+  "home.alarm_tomorrow": "Будильник завтра",
+  "home.missed_short": "{name}: звонок",
+  "home.new_messages_short": "Новых: {n}",
+  "home.alarm_tomorrow_short": "Будильник",
+  "key.torch_short": "Свет",
+  "key.names": "Имена"
+ }
+}

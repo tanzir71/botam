@@ -1,0 +1,30 @@
+{
+ "lang": "es",
+ "name": "Español",
+ "direction": "ltr",
+ "font": "Anek Bangla",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Opciones",
+  "key.open": "Abrir",
+  "key.back": "Atrás",
+  "key.torch": "Linterna",
+  "key.menu": "Menú",
+  "key.contacts": "Contactos",
+  "menu.calls": "Llamadas",
+  "menu.messages": "Mensajes",
+  "menu.contacts": "Contactos",
+  "menu.web": "Web",
+  "menu.money": "Dinero",
+  "menu.music": "Música",
+  "menu.clock": "Reloj",
+  "menu.tools": "Útiles",
+  "menu.settings": "Ajustes",
+  "home.missed": "{name}, perdida",
+  "home.new_messages": "{n} mensajes nuevos",
+  "home.alarm_tomorrow": "Alarma mañana",
+  "home.new_messages_short": "{n} mensajes",
+  "key.torch_short": "Luz",
+  "key.names": "Agenda"
+ }
+}

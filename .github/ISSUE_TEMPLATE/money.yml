@@ -1,0 +1,27 @@
+name: Check a money menu or a scam rule
+description: You have a local SIM and can see what a USSD menu really says, or you received a scam text.
+title: "Money: "
+labels: [money]
+body:
+  - type: markdown
+    attributes:
+      value: "Change every name and number. Never write a PIN, a code from a text, or someone else's message."
+  - type: input
+    id: service
+    attributes:
+      label: Service, network and country
+      placeholder: bKash on Grameenphone, Bangladesh
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Each screen, word for word, and what you answered
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: The day you saw it
+    validations:
+      required: true

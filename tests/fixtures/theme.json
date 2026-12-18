@@ -1,0 +1,229 @@
+{
+ "cases": [
+  {
+   "ink": "#1B2559",
+   "mark": "#FFC53D",
+   "want": {
+    "bg/screen": [
+     "#FFFFFF",
+     "#0F1431"
+    ],
+    "bg/raised": [
+     "#EDEEF2",
+     "#1B2559"
+    ],
+    "bg/focus": [
+     "#1B2559",
+     "#FFFFFF"
+    ],
+    "bg/stage": [
+     "#1B2559",
+     "#1B2559"
+    ],
+    "bg/notice": [
+     "#FFF2D4",
+     "#363F6D"
+    ],
+    "bg/danger": [
+     "#B81D24",
+     "#B81D24"
+    ],
+    "text/primary": [
+     "#1B2559",
+     "#FFFFFF"
+    ],
+    "text/secondary": [
+     "#5B6287",
+     "#969BB3"
+    ],
+    "text/on-focus": [
+     "#FFFFFF",
+     "#0F1431"
+    ],
+    "text/on-focus-soft": [
+     "#969BB3",
+     "#5B6287"
+    ],
+    "text/on-stage": [
+     "#FFFFFF",
+     "#FFFFFF"
+    ],
+    "accent/mark": [
+     "#FFC53D",
+     "#FFC53D"
+    ],
+    "accent/on-focus": [
+     "#FFC53D",
+     "#1B2559"
+    ],
+    "state/in": [
+     "#0A7A3D",
+     "#3CC47C"
+    ],
+    "state/out": [
+     "#B81D24",
+     "#FF7A78"
+    ],
+    "line/hair": [
+     "#D6D8E1",
+     "#363F6D"
+    ]
+   }
+  },
+  {
+   "ink": "#0C3B2A",
+   "mark": "#FFD34D",
+   "want": {
+    "bg/screen": [
+     "#FFFFFF",
+     "#072017"
+    ],
+    "bg/raised": [
+     "#ECEFEE",
+     "#0C3B2A"
+    ],
+    "bg/focus": [
+     "#0C3B2A",
+     "#FFFFFF"
+    ],
+    "bg/stage": [
+     "#0C3B2A",
+     "#0C3B2A"
+    ],
+    "bg/notice": [
+     "#FFF5D8",
+     "#295344"
+    ],
+    "bg/danger": [
+     "#B81D24",
+     "#B81D24"
+    ],
+    "text/primary": [
+     "#0C3B2A",
+     "#FFFFFF"
+    ],
+    "text/secondary": [
+     "#466A5D",
+     "#94A9A1"
+    ],
+    "text/on-focus": [
+     "#FFFFFF",
+     "#072017"
+    ],
+    "text/on-focus-soft": [
+     "#94A9A1",
+     "#466A5D"
+    ],
+    "text/on-stage": [
+     "#FFFFFF",
+     "#FFFFFF"
+    ],
+    "accent/mark": [
+     "#FFD34D",
+     "#FFD34D"
+    ],
+    "accent/on-focus": [
+     "#FFD34D",
+     "#0C3B2A"
+    ],
+    "state/in": [
+     "#0A7A3D",
+     "#3CC47C"
+    ],
+    "state/out": [
+     "#B81D24",
+     "#FF7A78"
+    ],
+    "line/hair": [
+     "#D3DCD9",
+     "#295344"
+    ]
+   }
+  },
+  {
+   "ink": "#2B2B33",
+   "mark": "#7FE3C1",
+   "want": {
+    "bg/screen": [
+     "#FFFFFF",
+     "#18181C"
+    ],
+    "bg/raised": [
+     "#EEEEEF",
+     "#2B2B33"
+    ],
+    "bg/focus": [
+     "#2B2B33",
+     "#FFFFFF"
+    ],
+    "bg/stage": [
+     "#2B2B33",
+     "#2B2B33"
+    ],
+    "bg/notice": [
+     "#E3F9F1",
+     "#44444B"
+    ],
+    "bg/danger": [
+     "#B81D24",
+     "#B81D24"
+    ],
+    "text/primary": [
+     "#2B2B33",
+     "#FFFFFF"
+    ],
+    "text/secondary": [
+     "#626268",
+     "#9D9DA1"
+    ],
+    "text/on-focus": [
+     "#FFFFFF",
+     "#18181C"
+    ],
+    "text/on-focus-soft": [
+     "#9D9DA1",
+     "#626268"
+    ],
+    "text/on-stage": [
+     "#FFFFFF",
+     "#FFFFFF"
+    ],
+    "accent/mark": [
+     "#7FE3C1",
+     "#7FE3C1"
+    ],
+    "accent/on-focus": [
+     "#7FE3C1",
+     "#2B2B33"
+    ],
+    "state/in": [
+     "#0A7A3D",
+     "#3CC47C"
+    ],
+    "state/out": [
+     "#B81D24",
+     "#FF7A78"
+    ],
+    "line/hair": [
+     "#D9D9DA",
+     "#44444B"
+    ]
+   }
+  },
+  {
+   "ink": "#2F6FED",
+   "mark": "#FFC53D",
+   "refused": "ink is too light: focus must stand out in sunlight"
+  },
+  {
+   "ink": "#111111",
+   "mark": "#333333",
+   "refused": "mark does not stand out on ink"
+  },
+  {
+   "ink": "#4A141C",
+   "mark": "#FFC27A",
+   "refused": "ink looks like the red used for alerts and SOS"
+  }
+ ]
+}

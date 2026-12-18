@@ -1,0 +1,173 @@
+{
+ "note": "240x320 and 128x160 are the designed screens. The others follow from the rules.",
+ "cases": [
+  {
+   "screen": [
+    240,
+    320
+   ],
+   "want": {
+    "form": "main",
+    "body": 272,
+    "list": 242,
+    "row_one": 38,
+    "row_two": 50,
+    "tile": [
+     80,
+     90
+    ],
+    "tile_icon": 30,
+    "tile_label": true,
+    "home_rows": 4,
+    "home_clock": 120
+   }
+  },
+  {
+   "screen": [
+    128,
+    160
+   ],
+   "want": {
+    "form": "small",
+    "body": 127,
+    "list": 127,
+    "row_one": 23,
+    "row_two": 36,
+    "tile": [
+     42,
+     42
+    ],
+    "tile_icon": 20,
+    "tile_label": false,
+    "home_rows": 3,
+    "home_clock": 58
+   }
+  },
+  {
+   "screen": [
+    128,
+    128
+   ],
+   "want": {
+    "form": "small",
+    "body": 95,
+    "list": 95,
+    "row_one": 22,
+    "row_two": 36,
+    "tile": [
+     42,
+     31
+    ],
+    "tile_icon": 14,
+    "tile_label": false,
+    "home_rows": 1,
+    "home_clock": 72
+   }
+  },
+  {
+   "screen": [
+    176,
+    220
+   ],
+   "want": {
+    "form": "small",
+    "body": 187,
+    "list": 187,
+    "row_one": 24,
+    "row_two": 35,
+    "tile": [
+     58,
+     62
+    ],
+    "tile_icon": 20,
+    "tile_label": true,
+    "home_rows": 4,
+    "home_clock": 95
+   }
+  },
+  {
+   "screen": [
+    220,
+    176
+   ],
+   "want": {
+    "form": "small",
+    "body": 143,
+    "list": 143,
+    "row_one": 22,
+    "row_two": 38,
+    "tile": [
+     73,
+     47
+    ],
+    "tile_icon": 20,
+    "tile_label": false,
+    "home_rows": 3,
+    "home_clock": 74
+   }
+  },
+  {
+   "screen": [
+    240,
+    240
+   ],
+   "want": {
+    "form": "main",
+    "body": 192,
+    "list": 162,
+    "row_one": 37,
+    "row_two": 49,
+    "tile": [
+     80,
+     64
+    ],
+    "tile_icon": 24,
+    "tile_label": true,
+    "home_rows": 2,
+    "home_clock": 116
+   }
+  },
+  {
+   "screen": [
+    320,
+    240
+   ],
+   "want": {
+    "form": "main",
+    "body": 192,
+    "list": 162,
+    "row_one": 37,
+    "row_two": 49,
+    "tile": [
+     106,
+     64
+    ],
+    "tile_icon": 24,
+    "tile_label": true,
+    "home_rows": 2,
+    "home_clock": 116
+   }
+  },
+  {
+   "screen": [
+    240,
+    400
+   ],
+   "want": {
+    "form": "main",
+    "body": 352,
+    "list": 322,
+    "row_one": 38,
+    "row_two": 50,
+    "tile": [
+     80,
+     117
+    ],
+    "tile_icon": 30,
+    "tile_label": true,
+    "home_rows": 4,
+    "home_clock": 200
+   }
+  }
+ ]
+}

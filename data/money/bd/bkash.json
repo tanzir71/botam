@@ -1,0 +1,20 @@
+[
+ {"id": "bd.bkash.send", "provider": "bKash", "country": "BD", "label": {"en": "Send money", "bn": "টাকা পাঠান"}, "code": "*247#",
+  "evidence": {"code": "official_page", "code_source": "https://www.bkash.com/en/products-services/send-money", "steps": "unverified", "checked_on": "2026-12-18"},
+  "slots": [{"id": "to", "type": "phone", "label": {"en": "To", "bn": "কাকে"}, "pattern": "^01[0-9]{9}$"}, {"id": "amount", "type": "amount", "label": {"en": "Amount", "bn": "পরিমাণ"}}, {"id": "note", "type": "text", "label": {"en": "Reference", "bn": "রেফারেন্স"}, "optional": true}],
+  "steps": [
+   {"when": ["send money"], "pick": ["Send Money"]},
+   {"when": ["receiver|bkash account no|enter .*number"], "slot": "to", "digits": true},
+   {"when": ["enter amount|amount"], "slot": "amount", "digits": true},
+   {"when": ["reference"], "optional": true, "slot": "note", "empty": "1"},
+   {"when": ["\\bpin\\b"], "echo": ["to", "amount"], "secret": "pin"},
+   {"when": ["success|trxid|transaction"], "finish": true}]},
+ {"id": "bd.bkash.balance", "provider": "bKash", "country": "BD", "label": {"en": "Check balance", "bn": "ব্যালেন্স দেখুন"}, "code": "*247#",
+  "evidence": {"code": "official_page", "code_source": "https://www.bkash.com/en/products-services/send-money", "steps": "unverified", "checked_on": "2026-12-18"},
+  "slots": [],
+  "steps": [
+   {"when": ["my bkash"], "pick": ["My bKash"]},
+   {"when": ["check balance"], "pick": ["Check Balance"]},
+   {"when": ["\\bpin\\b"], "secret": "pin"},
+   {"when": ["balance"], "finish": true}]}
+]

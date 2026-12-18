@@ -1,0 +1,36 @@
+footer-desktop, Figma 64:1117. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[top]  160,57 1120x183
+  [about]  160,57 280x72
+    [name]  160,57 72x20
+      [Botam mark]  160,57 20x20
+        [ring]  161.4,58.4 17.2x17.2
+        [key]  165.3,62.3 9.4x9.4  text/primary
+        [sun]  173.4,58.3 3.8x3.8  accent/mark
+      "Botam"  188,57 44x20  15/20 SemiBold  text/primary
+    "An open source system for button phones. Made by Tanzir at tanziro.com."  160,87 280x42  14/21 Regular  text/secondary
+  [columns]  740,57 540x183
+    [The phone]  740,57 140x183
+      "The phone"  740,57 64x21  14/21 SemiBold  text/primary
+      "Calls"  740,84 27x21  14/21 Regular  text/secondary
+      "Messages"  740,111 57x21  14/21 Regular  text/secondary
+      "Money"  740,138 39x21  14/21 Regular  text/secondary
+      "Quiet"  740,165 32x21  14/21 Regular  text/secondary
+      "Web"  740,192 26x21  14/21 Regular  text/secondary
+      "Languages"  740,219 63x21  14/21 Regular  text/secondary
+    [For makers]  940,57 140x129
+      "For makers"  940,57 68x21  14/21 SemiBold  text/primary
+      "Hardware"  940,84 58x21  14/21 Regular  text/secondary
+      "Port it"  940,111 38x21  14/21 Regular  text/secondary
+      "Try it"  940,138 31x21  14/21 Regular  text/secondary
+      "Road to a phone"  940,165 94x21  14/21 Regular  text/secondary
+    [Project]  1140,57 140x129
+      "Project"  1140,57 44x21  14/21 SemiBold  text/primary
+      "GitHub"  1140,84 41x21  14/21 Regular  text/secondary
+      "Contribute"  1140,111 63x21  14/21 Regular  text/secondary
+      "Security"  1140,138 49x21  14/21 Regular  text/secondary
+      "Licences"  1140,165 50x21  14/21 Regular  text/secondary
+[end]  160,288 1120x46
+  "Last worked on 18 December 2026. Code under Apache 2.0, words and pictures under CC BY 4.0."  160,288 1120x21  14/21 Regular  text/secondary
+  "Photos on Unsplash by Mashiur Rahman, Imtiaz Image, Aman Yadav, Pervez Robin, Kabiur Rahman Riyad, Austin Curtis, Shahadat Rafi, Masrur Rahman, MeRaj Rudba and Towfiq islam."  160,313 1120x21  14/21 Regular  text/secondary

@@ -1,0 +1,109 @@
+{
+ "note": "The one place that says how far Botam is. The Road page, the Overview page and the goals all read it. Change it only when PROGRESS.md has the proof.",
+ "updated": "2026-12-18",
+ "paused": false,
+ "paused_line": "Paused for now. Everything needed to continue is in the repository.",
+ "stops": [
+  {
+   "id": "design",
+   "short": "Design",
+   "name": "Design and port kit",
+   "proves": "Every screen at two sizes. A template and tests that build",
+   "who": "Us",
+   "today": "Done",
+   "state": "done"
+  },
+  {
+   "id": "website",
+   "short": "Website",
+   "name": "Website",
+   "proves": "A maker can judge it in a few minutes",
+   "who": "Us",
+   "today": "You are here",
+   "state": "here"
+  },
+  {
+   "id": "browser",
+   "short": "In your browser",
+   "name": "In your browser",
+   "proves": "Anyone can press the keys, at any screen size",
+   "who": "Us",
+   "today": "Next",
+   "state": "next"
+  },
+  {
+   "id": "hand",
+   "short": "In your hand",
+   "name": "In your hand",
+   "proves": "People can read it and type on it, on a real Nokia",
+   "who": "Us, or anyone with one",
+   "today": "After the browser",
+   "state": "later"
+  },
+  {
+   "id": "call",
+   "short": "First call",
+   "name": "First call",
+   "proves": "Calls, texts and money menus work on real hardware",
+   "who": "Us, with a board",
+   "today": "Needs a licence answer first",
+   "state": "later"
+  },
+  {
+   "id": "maker",
+   "short": "First maker",
+   "name": "First maker",
+   "proves": "A stranger can port it from the documents alone",
+   "who": "Perhaps you",
+   "today": "Open",
+   "state": "later"
+  },
+  {
+   "id": "sale",
+   "short": "On sale",
+   "name": "On sale",
+   "proves": "Approval, identity numbers and networks are settled",
+   "who": "The maker",
+   "today": "Not started",
+   "state": "later"
+  }
+ ],
+ "goals": [
+  {
+   "name": "Ten phones, described by their owners",
+   "why": "So we know which chip to start with",
+   "count": 0,
+   "of": 10
+  },
+  {
+   "name": "Three people with a chip kit",
+   "why": "So a port can begin",
+   "count": 0,
+   "of": 3
+  },
+  {
+   "name": "One development phone on loan",
+   "why": "So calls can be proven on a real phone",
+   "count": 0,
+   "of": 1
+  }
+ ],
+ "overview": [
+  [
+   "Design",
+   "Every screen, at two sizes."
+  ],
+  [
+   "Port kit",
+   "Template and tests, working."
+  ],
+  [
+   "In your browser",
+   "Next to be built."
+  ],
+  [
+   "On a phone",
+   "After that, a real Nokia."
+  ]
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "name": "Botam",
+ "repo": "https://github.com/tanzir71/botam",
+ "url": "https://tanzir71.github.io/botam/",
+ "private_contact": "https://tanziro.com",
+ "author": [
+  "Tanzir",
+  "https://tanziro.com"
+ ],
+ "nav": [
+  {
+   "id": "overview",
+   "label": "Overview",
+   "to": ""
+  },
+  {
+   "id": "hardware",
+   "label": "Hardware",
+   "to": "hardware/"
+  },
+  {
+   "id": "port",
+   "label": "Port it",
+   "to": "port/"
+  },
+  {
+   "id": "try",
+   "label": "Try it",
+   "to": "try/",
+   "when": "try.json open"
+  },
+  {
+   "id": "road",
+   "label": "Road",
+   "to": "road/"
+  },
+  {
+   "id": "github",
+   "label": "GitHub",
+   "to": "repo:"
+  },
+  {
+   "id": "bn",
+   "label": "বাংলা",
+   "to": "bn/",
+   "when": "bn.json reviewed"
+  }
+ ],
+ "pages": {
+  "overview": {
+   "to": "",
+   "sky": "day",
+   "title": "Botam, an open source system for button phones",
+   "description": "Calls, scam warnings, guided mobile money, quiet modes that end by themselves and Bangla typed by sound. Made for any maker’s button phone.",
+   "image": "overview.png"
+  },
+  "hardware": {
+   "to": "hardware/",
+   "sky": "morning",
+   "title": "Will it run on your phone? Botam hardware",
+   "description": "A colour screen, number keys and 4 MB of memory to spare. Check a phone or a chip in four questions.",
+   "image": "hardware.png"
+  },
+  "port": {
+   "to": "port/",
+   "sky": "night",
+   "title": "Put Botam on your phone",
+   "description": "A template, 44 functions, and tests that say what is wrong. Your modem software and your port stay yours.",
+   "image": "port.png"
+  },
+  "road": {
+   "to": "road/",
+   "sky": "dusk",
+   "title": "From here to a shop shelf. The road for Botam",
+   "description": "What is done, what comes next, who has to do it, and how to help.",
+   "image": "road.png"
+  },
+  "try": {
+   "to": "try/",
+   "sky": "dawn",
+   "title": "Try Botam in your browser",
+   "description": "The whole phone with a pretend network. Press the keys, change the screen size, use your own colours.",
+   "image": "try.png"
+  }
+ },
+ "footer": {
+  "line": "An open source system for button phones. Made by Tanzir at tanziro.com.",
+  "columns": [
+   [
+    "The phone",
+    [
+     [
+      "Calls",
+      "#calls"
+     ],
+     [
+      "Messages",
+      "#messages"
+     ],
+     [
+      "Money",
+      "#money"
+     ],
+     [
+      "Quiet",
+      "#quiet"
+     ],
+     [
+      "Web",
+      "#web"
+     ],
+     [
+      "Languages",
+      "#languages"
+     ]
+    ]
+   ],
+   [
+    "For makers",
+    [
+     [
+      "Hardware",
+      "hardware/"
+     ],
+     [
+      "Port it",
+      "port/"
+     ],
+     [
+      "Try it",
+      "try/"
+     ],
+     [
+      "Road to a phone",
+      "road/"
+     ]
+    ]
+   ],
+   [
+    "Project",
+    [
+     [
+      "GitHub",
+      "repo:"
+     ],
+     [
+      "Contribute",
+      "repo:CONTRIBUTING.md"
+     ],
+     [
+      "Security",
+      "repo:SECURITY.md"
+     ],
+     [
+      "Licences",
+      "repo:NOTICE"
+     ]
+    ]
+   ]
+  ],
+  "worked": "Last worked on {date}. Code under Apache 2.0, words and pictures under CC BY 4.0.",
+  "photos": "Photos on Unsplash by Mashiur Rahman, Imtiaz Image, Aman Yadav, Pervez Robin, Kabiur Rahman Riyad, Austin Curtis, Shahadat Rafi, Masrur Rahman, MeRaj Rudba and Towfiq islam."
+ },
+ "links": {
+  "repo:PATH": "the file or folder on GitHub, on main",
+  "issue:NAME": "the issue form .github/ISSUE_TEMPLATE/NAME.yml, or the list of forms for choose",
+  "private": "private_contact",
+  "copy:PATH": "copies the full address of that page"
+ }
+}

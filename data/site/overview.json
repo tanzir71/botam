@@ -1,0 +1,824 @@
+{
+ "title": "A button phone with good habits",
+ "intro": "An open source system that phone makers can put on their own button phones. It goes quiet for prayer, spots scams and helps with mobile money.",
+ "actions": [
+  [
+   "Read the maker guide",
+   "port/"
+  ],
+  [
+   "Check your phone",
+   "hardware/#check"
+  ]
+ ],
+ "day": {
+  "opens_at": "the visitor's own hour: the last moment that has passed",
+  "moments": [
+   {
+    "time": "5:15",
+    "at": [
+     5,
+     15
+    ],
+    "sky": "night",
+    "text": "Wakes you and reads out the day",
+    "screen": "hero-0515"
+   },
+   {
+    "time": "9:58",
+    "at": [
+     9,
+     58
+    ],
+    "sky": "morning",
+    "text": "Warns you about a scam text",
+    "screen": "hero-0958"
+   },
+   {
+    "time": "1:15",
+    "at": [
+     13,
+     15
+    ],
+    "sky": "day",
+    "text": "Goes quiet for prayer by itself",
+    "screen": "hero-1315"
+   },
+   {
+    "time": "1:36",
+    "at": [
+     13,
+     36
+    ],
+    "sky": "day",
+    "text": "Texts back the people who called",
+    "screen": "hero-1336"
+   },
+   {
+    "time": "5:05",
+    "at": [
+     17,
+     5
+    ],
+    "sky": "dusk",
+    "text": "Reminds you in your own voice",
+    "screen": "hero-1705"
+   },
+   {
+    "time": "10:30",
+    "at": [
+     22,
+     30
+    ],
+    "sky": "night",
+    "text": "Sleeps. Only favourites can ring",
+    "screen": "hero-2230"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "useful",
+   "type": "screens",
+   "heading": "Useful from the first day",
+   "line": "No store, no account, nothing to install.",
+   "items": [
+    {
+     "name": "Money, one step at a time",
+     "text": "Choose the person and the amount. It works through the bKash menu and never keeps your PIN.",
+     "screen": "money-confirm"
+    },
+    {
+     "name": "It spots the trick",
+     "text": "Scam texts and first calls from strangers get a warning, with the reason in plain words.",
+     "screen": "message-scam"
+    },
+    {
+     "name": "Save a name by saying it",
+     "text": "After a new call, speak the name. You hear it the next time they ring.",
+     "screen": "say-name"
+    },
+    {
+     "name": "Type Bangla by sound",
+     "text": "Press the sounds b a r i and it writes বাড়ি. One press for each.",
+     "screen": "message-write"
+    }
+   ]
+  },
+  {
+   "id": "routines-photo",
+   "type": "routines",
+   "heading": "It acts, then it tells you why",
+   "line": "Routines are data files. A maker can add one without writing C.",
+   "items": [
+    {
+     "name": "Good morning",
+     "photo": "street-morning.jpg",
+     "screen": "s128-good-morning",
+     "rows": [
+      [
+       "When",
+       "You stop the alarm"
+      ],
+      [
+       "Does",
+       "Reads out the time and what is due today"
+      ],
+      [
+       "Ends",
+       "At the end, or when you hold *"
+      ]
+     ]
+    },
+    {
+     "name": "Text back missed calls",
+     "photo": "street-shutters.jpg",
+     "screen": "s128-routine-text-back",
+     "rows": [
+      [
+       "When",
+       "A contact rings for 10 seconds or more"
+      ],
+      [
+       "Does",
+       "Texts them, at most once in two hours"
+      ],
+      [
+       "Ends",
+       "When you switch it off"
+      ]
+     ]
+    },
+    {
+     "name": "Charging stops after dark",
+     "photo": "street-night.jpg",
+     "screen": "s128-power-cut",
+     "rows": [
+      [
+       "When",
+       "Charging stops between 6 pm and 6 am"
+      ],
+      [
+       "Does",
+       "Offers the torch, or lights it by itself"
+      ],
+      [
+       "Ends",
+       "After 2 minutes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "type": "start",
+   "heading": "It starts with a key",
+   "line": "The key appears, the ring draws, and the sun moves to the real hour. The colour is that hour’s sky.",
+   "items": [
+    {
+     "name": "Dawn",
+     "text": "The sun has just come up, so it sits on the left.",
+     "photo": "sky-dawn.jpg",
+     "screen": "start-dawn"
+    },
+    {
+     "name": "Dusk",
+     "text": "By evening it has crossed over to the right.",
+     "photo": "sky-dusk.jpg",
+     "screen": "start-dusk"
+    },
+    {
+     "name": "Night",
+     "text": "Towards midnight it nears the bottom.",
+     "photo": "sky-night.jpg",
+     "screen": "start-night"
+    }
+   ],
+   "line_phone": "The key, the ring, and the sun at the real hour. The colour is that hour’s sky."
+  },
+  {
+   "id": "home",
+   "type": "screens",
+   "heading": "The keypad is the interface",
+   "line": "Every row and every tile shows the key that opens it.",
+   "items": [
+    {
+     "name": "Language first",
+     "text": "Every name in its own script.",
+     "screen": "first-run-language"
+    },
+    {
+     "name": "Home",
+     "text": "The time, the sun and the things that need you.",
+     "screen": "home"
+    },
+    {
+     "name": "Menu",
+     "text": "Nine tiles in the places of keys 1 to 9.",
+     "screen": "menu"
+    },
+    {
+     "name": "Hints",
+     "text": "The phone says what a key can do, then steps back.",
+     "screen": "home-hint"
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "type": "screens",
+   "heading": "Calls that make sense",
+   "line": "Who is calling, what they may want, and what to do next.",
+   "items": [
+    {
+     "name": "Someone you know",
+     "text": "The name first, then the number and the SIM they called.",
+     "screen": "incoming-call"
+    },
+    {
+     "name": "Someone you do not",
+     "text": "A first call gets a warning, and what never to give.",
+     "screen": "unknown-caller"
+    },
+    {
+     "name": "During a call",
+     "text": "The speaker is one press away.",
+     "screen": "in-call"
+    },
+    {
+     "name": "The call log",
+     "text": "Press a digit to open a row, or Call to ring back.",
+     "screen": "calls"
+    },
+    {
+     "name": "A person",
+     "text": "Call, text and send money from one place.",
+     "screen": "contact"
+    },
+    {
+     "name": "Smart dial",
+     "text": "Press 7 2 4 to find Rahim, Saima or a number.",
+     "screen": "dial"
+    },
+    {
+     "name": "A new number",
+     "text": "After the call, the phone offers to save it.",
+     "screen": "after-call"
+    },
+    {
+     "name": "Say the name",
+     "text": "You hear it the next time they ring.",
+     "screen": "say-name"
+    }
+   ]
+  },
+  {
+   "id": "messages",
+   "type": "screens",
+   "heading": "Messages, one at a time",
+   "line": "One job for each key, and a voice when reading is hard.",
+   "items": [
+    {
+     "name": "The list",
+     "text": "Likely scams carry a shield.",
+     "screen": "messages"
+    },
+    {
+     "name": "Options",
+     "text": "Five at most, and the list stays in view.",
+     "screen": "options"
+    },
+    {
+     "name": "A reply",
+     "text": "Words are offered while you type.",
+     "screen": "message-write"
+    },
+    {
+     "name": "Large text",
+     "text": "One setting, for every screen.",
+     "screen": "large-messages"
+    },
+    {
+     "name": "The next message",
+     "text": "The right key moves on, and the phone says so.",
+     "screen": "key-hint-first"
+    },
+    {
+     "name": "After a few times",
+     "text": "The hint becomes two names, left and right.",
+     "screen": "key-hint"
+    },
+    {
+     "name": "Read aloud",
+     "text": "Hold the star key on any screen.",
+     "screen": "message-read-aloud"
+    },
+    {
+     "name": "A time in a text",
+     "text": "It offers a reminder, half an hour before.",
+     "screen": "message-remind"
+    }
+   ]
+  },
+  {
+   "id": "typing",
+   "type": "screens",
+   "heading": "Typed by sound",
+   "line": "One press for each sound, on the letters already printed on the keys.",
+   "items": [
+    {
+     "name": "A word",
+     "text": "The sounds a m i write আমি.",
+     "screen": "write-bangla"
+    },
+    {
+     "name": "The next one",
+     "text": "Left and right choose between words.",
+     "screen": "write-bangla-next"
+    },
+    {
+     "name": "A name it does not know",
+     "text": "Spell it once. The right key changes the last sound.",
+     "screen": "write-bangla-spell"
+    },
+    {
+     "name": "English",
+     "text": "The same keys and the same habit.",
+     "screen": "write-en"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "type": "screens",
+   "heading": "Money and scams",
+   "line": "It works through the bKash menu, with no app. The PIN is never saved.",
+   "items": [
+    {
+     "name": "One place",
+     "text": "Left and right change the provider.",
+     "screen": "money"
+    },
+    {
+     "name": "Who, and how much",
+     "text": "Saved people, and a note for your own records.",
+     "screen": "money-send"
+    },
+    {
+     "name": "A check",
+     "text": "The whole number and the amount, before anything is sent.",
+     "screen": "money-confirm"
+    },
+    {
+     "name": "The PIN",
+     "text": "It goes to bKash only. It is not saved or read aloud.",
+     "screen": "money-session-pin"
+    },
+    {
+     "name": "A surprise",
+     "text": "If the menu has changed, the phone stops.",
+     "screen": "money-menu-changed"
+    },
+    {
+     "name": "The ledger",
+     "text": "Built on the phone from payment texts.",
+     "screen": "money-ledger"
+    },
+    {
+     "name": "A likely scam",
+     "text": "The warning gives its reason in plain words.",
+     "screen": "message-scam"
+    },
+    {
+     "name": "The guard",
+     "text": "Each rule can be switched. Emergency numbers always ring.",
+     "screen": "settings-guard"
+    }
+   ]
+  },
+  {
+   "id": "quiet",
+   "type": "screens",
+   "heading": "Quiet that ends by itself",
+   "line": "Every mode has an end time. Alarms, alerts and SOS still sound.",
+   "items": [
+    {
+     "name": "Quiet until",
+     "text": "Hold # on Home, and choose the end first.",
+     "screen": "quiet-until"
+    },
+    {
+     "name": "While it lasts",
+     "text": "Home says which mode is on, and until when.",
+     "screen": "home-quiet"
+    },
+    {
+     "name": "Afterwards",
+     "text": "Who called, and who got a text.",
+     "screen": "while-quiet"
+    },
+    {
+     "name": "Modes",
+     "text": "Ring, prayer, sleep, work and on the road.",
+     "screen": "modes"
+    },
+    {
+     "name": "Sleep",
+     "text": "Ends at your alarm. Favourites can still ring.",
+     "screen": "mode-sleep"
+    },
+    {
+     "name": "Text to callers",
+     "text": "Contacts only, once in two hours.",
+     "screen": "reply-text"
+    },
+    {
+     "name": "Missed calls",
+     "text": "The same outside a mode. Off until you turn it on.",
+     "screen": "routine-text-back"
+    },
+    {
+     "name": "What a missed call means",
+     "text": "A short ring from Amma can say “I have arrived”.",
+     "screen": "missed-call-means"
+    }
+   ]
+  },
+  {
+   "id": "routines",
+   "type": "screens",
+   "heading": "Routines, one sentence each",
+   "line": "One trigger, up to three actions, and always an end.",
+   "items": [
+    {
+     "name": "The list",
+     "text": "Ready made, and all off at first.",
+     "screen": "routines"
+    },
+    {
+     "name": "When",
+     "text": "Nine things can start one.",
+     "screen": "routine-when"
+    },
+    {
+     "name": "A suggestion",
+     "text": "Asked once. Never means never.",
+     "screen": "routine-suggest"
+    },
+    {
+     "name": "What ran today",
+     "text": "Each run, and when.",
+     "screen": "routine-log"
+    },
+    {
+     "name": "Charging stopped",
+     "text": "The torch is one press away.",
+     "screen": "power-cut"
+    },
+    {
+     "name": "Good morning",
+     "text": "The day, read aloud when the alarm stops.",
+     "screen": "good-morning"
+    },
+    {
+     "name": "Your own voice",
+     "text": "A recorded note plays at its time.",
+     "screen": "voice-reminder"
+    },
+    {
+     "name": "The alarm",
+     "text": "Centre stops it. Any other key snoozes.",
+     "screen": "alarm-ringing"
+    }
+   ]
+  },
+  {
+   "id": "sky",
+   "type": "screens",
+   "heading": "The screen follows the sun",
+   "line": "Sunrise and sunset are worked out on the phone, with no network.",
+   "items": [
+    {
+     "name": "Dawn",
+     "text": "6:50 am",
+     "screen": "sky-dawn"
+    },
+    {
+     "name": "Morning",
+     "text": "8:30 am",
+     "screen": "sky-morning"
+    },
+    {
+     "name": "Dusk",
+     "text": "5:05 pm",
+     "screen": "sky-dusk"
+    },
+    {
+     "name": "Night",
+     "text": "9:48 pm",
+     "screen": "sky-night"
+    }
+   ],
+   "night": {
+    "screens": [
+     "night-home",
+     "night-menu",
+     "night-messages",
+     "night-money-confirm",
+     "night-web-page",
+     "night-unknown-caller"
+    ],
+    "name": "Night colours",
+    "text": "For every screen, from sunset or whenever you like."
+   }
+  },
+  {
+   "id": "yours",
+   "type": "screens",
+   "heading": "Make it yours",
+   "line": "Six colour pairs, and every one keeps its text easy to read.",
+   "items": [
+    {
+     "name": "Settings",
+     "text": "Eight rows, in plain words.",
+     "screen": "settings"
+    },
+    {
+     "name": "Colours",
+     "text": "Night from sunset, and lower light after it.",
+     "screen": "colours"
+    },
+    {
+     "name": "Try a pair",
+     "text": "See it on a real list before you choose.",
+     "screen": "colours-try"
+    },
+    {
+     "name": "About",
+     "text": "The model, the licences and where to get help.",
+     "screen": "about"
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "type": "screens",
+   "heading": "Web without a browser",
+   "line": "Your own server opens the page and sends a picture, or just the text.",
+   "items": [
+    {
+     "name": "Pinned pages",
+     "text": "A digit opens each one.",
+     "screen": "web"
+    },
+    {
+     "name": "A page",
+     "text": "Arrows move between links. The data used is always shown.",
+     "screen": "web-page"
+    },
+    {
+     "name": "Text only",
+     "text": "2 KB in place of 14.",
+     "screen": "web-text-only"
+    },
+    {
+     "name": "Opening",
+     "text": "It counts the data while you wait.",
+     "screen": "web-loading"
+    },
+    {
+     "name": "When it fails",
+     "text": "What happened, and what to do next.",
+     "screen": "web-error"
+    },
+    {
+     "name": "Whose server",
+     "text": "It says what a server can see before you choose.",
+     "screen": "web-server-choice"
+    },
+    {
+     "name": "Pairing",
+     "text": "A code that works once.",
+     "screen": "web-pair"
+    },
+    {
+     "name": "Radio",
+     "text": "For when there is no network at all.",
+     "screen": "radio"
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "type": "screens",
+   "heading": "Every day, and the worst day",
+   "line": "Help and warnings get through silent mode.",
+   "items": [
+    {
+     "name": "Disaster alert",
+     "text": "Fills the screen, and is kept for 24 hours.",
+     "screen": "alert"
+    },
+    {
+     "name": "SOS",
+     "text": "Hold 5. It texts your people, then calls them one by one.",
+     "screen": "sos"
+    },
+    {
+     "name": "Clock",
+     "text": "Alarms, reminders, timer and prayer times.",
+     "screen": "clock"
+    },
+    {
+     "name": "Tools",
+     "text": "Torch, routines, voice notes, calculator and more.",
+     "screen": "tools"
+    }
+   ]
+  },
+  {
+   "id": "languages",
+   "type": "languages",
+   "heading": "Sixteen languages",
+   "line": "One word from the menu, in each. Fourteen are drafts that still need a native reader.",
+   "words": [
+    {
+     "lang": "en",
+     "word": "Money",
+     "name": "English"
+    },
+    {
+     "lang": "bn",
+     "word": "টাকা",
+     "name": "Bangla"
+    },
+    {
+     "lang": "hi",
+     "word": "पैसे",
+     "name": "Hindi"
+    },
+    {
+     "lang": "ur",
+     "word": "رقم",
+     "name": "Urdu"
+    },
+    {
+     "lang": "ar",
+     "word": "المال",
+     "name": "Arabic"
+    },
+    {
+     "lang": "fr",
+     "word": "Argent",
+     "name": "French"
+    },
+    {
+     "lang": "es",
+     "word": "Dinero",
+     "name": "Spanish"
+    },
+    {
+     "lang": "pt",
+     "word": "Dinheiro",
+     "name": "Portuguese"
+    },
+    {
+     "lang": "de",
+     "word": "Geld",
+     "name": "German"
+    },
+    {
+     "lang": "it",
+     "word": "Denaro",
+     "name": "Italian"
+    },
+    {
+     "lang": "ru",
+     "word": "Деньги",
+     "name": "Russian"
+    },
+    {
+     "lang": "id",
+     "word": "Uang",
+     "name": "Indonesian"
+    },
+    {
+     "lang": "vi",
+     "word": "Tiền",
+     "name": "Vietnamese"
+    },
+    {
+     "lang": "th",
+     "word": "เงิน",
+     "name": "Thai"
+    },
+    {
+     "lang": "zh-Hans",
+     "word": "钱",
+     "name": "Chinese"
+    },
+    {
+     "lang": "sw",
+     "word": "Pesa",
+     "name": "Swahili"
+    }
+   ],
+   "items": [
+    {
+     "name": "Typing changes",
+     "text": "In Hindi, the sounds h a m write हम.",
+     "screen": "write-hi"
+    },
+    {
+     "name": "Accents come along",
+     "text": "Type cote, and choose côté, côte or cote.",
+     "screen": "write-fr"
+    },
+    {
+     "name": "Rows turn around",
+     "text": "Urdu reads from the right. The softkeys stay above their keys.",
+     "screen": "lang-ur-messages"
+    },
+    {
+     "name": "Every label is its own",
+     "text": "Money in Bangla, in everyday words.",
+     "screen": "lang-bn-money"
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "type": "river",
+   "heading": "Every screen, twice",
+   "line": "The cheapest phones have the smallest screens, so all of them are drawn again at 128 × 160.",
+   "photo": "river.jpg",
+   "photo_phone": "river-phone.jpg",
+   "screens": [
+    "home",
+    "s128-home"
+   ],
+   "items": [
+    {
+     "name": "240 × 320",
+     "text": "Icons, four rows on Home, and three words while you type."
+    },
+    {
+     "name": "128 × 160",
+     "text": "No icons, three rows and two words. A number is never cut."
+    },
+    {
+     "name": "Any size between",
+     "text": "The same rules lay out 176 × 220, 240 × 240 and 320 × 240."
+    }
+   ]
+  }
+ ],
+ "for_makers": {
+  "heading": "Your phone, your name",
+  "line": "Give it two colours and a logo. Botam works out the rest. Write one file that connects it to your hardware, and keep that file private if you like.",
+  "facts": [
+   [
+    "Screen",
+    "128 × 128 to 320 × 400"
+   ],
+   [
+    "Memory",
+    "4 MB"
+   ],
+   [
+    "Modem software",
+    "Yours, and it stays closed"
+   ],
+   [
+    "Licence",
+    "Apache 2.0, free to sell"
+   ]
+  ],
+  "action": [
+   "Read the maker guide",
+   "port/"
+  ],
+  "picture": "three-brands.png"
+ },
+ "promises": {
+  "heading": "What it will never do",
+  "items": [
+   "Show an advert",
+   "Ask for an account",
+   "Keep your PIN",
+   "Let a text switch on the microphone",
+   "Get in the way of an emergency call",
+   "Leave your phone silent by mistake"
+  ]
+ },
+ "status": {
+  "heading": "Where it is today",
+  "line": "Being built in the open. Not on a phone yet.",
+  "from": "status.json",
+  "link": [
+   "See the road",
+   "road/"
+  ]
+ }
+}

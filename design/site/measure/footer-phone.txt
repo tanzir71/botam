@@ -1,0 +1,35 @@
+footer-phone, Figma 64:1151. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[about]  24,41 342x72
+  [name]  24,41 72x20
+    [Botam mark]  24,41 20x20
+      [ring]  25.4,42.4 17.2x17.2
+      [key]  29.3,46.3 9.4x9.4  text/primary
+      [sun]  37.4,42.3 3.8x3.8  accent/mark
+    "Botam"  52,41 44x20  15/20 SemiBold  text/primary
+  "An open source system for button phones. Made by Tanzir at tanziro.com."  24,71 342x42  13/21 Regular  text/secondary
+[columns]  24,145 342x183
+  [The phone]  24,145 165x183
+    "The phone"  24,145 59x21  13/21 SemiBold  text/primary
+    "Calls"  24,172 25x21  13/21 Regular  text/secondary
+    "Messages"  24,199 53x21  13/21 Regular  text/secondary
+    "Money"  24,226 37x21  13/21 Regular  text/secondary
+    "Quiet"  24,253 30x21  13/21 Regular  text/secondary
+    "Web"  24,280 24x21  13/21 Regular  text/secondary
+    "Languages"  24,307 59x21  13/21 Regular  text/secondary
+  [For makers]  201,145 165x129
+    "For makers"  201,145 63x21  13/21 SemiBold  text/primary
+    "Hardware"  201,172 54x21  13/21 Regular  text/secondary
+    "Port it"  201,199 35x21  13/21 Regular  text/secondary
+    "Try it"  201,226 29x21  13/21 Regular  text/secondary
+    "Road to a phone"  201,253 87x21  13/21 Regular  text/secondary
+[Project]  24,360 165x129
+  "Project"  24,360 41x21  13/21 SemiBold  text/primary
+  "GitHub"  24,387 38x21  13/21 Regular  text/secondary
+  "Contribute"  24,414 59x21  13/21 Regular  text/secondary
+  "Security"  24,441 45x21  13/21 Regular  text/secondary
+  "Licences"  24,468 46x21  13/21 Regular  text/secondary
+[end]  24,521 342x109
+  "Last worked on 18 December 2026. Code under Apache 2.0, words and pictures under CC BY 4.0."  24,521 342x42  13/21 Regular  text/secondary
+  "Photos on Unsplash by Mashiur Rahman, Imtiaz Image, Aman Yadav, Pervez Robin, Kabiur Rahman Riyad, Austin Curtis, Shahadat Rafi, Masrur Rahman, MeRaj Rudba and Towfiq islam."  24,567 342x63  13/21 Regular  text/secondary

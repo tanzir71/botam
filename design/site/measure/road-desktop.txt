@@ -1,0 +1,241 @@
+road-desktop, Figma 68:1861. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[hero]  0,0 1440x520  sky/dusk
+  SITE HEADER, DESKTOP  0,0 1440x80
+  [current page]  1119,54 30x2  text/on-stage
+  [text]  160,142 600x116
+    "From here to a shop shelf"  160,142 600x50  44/50 SemiBold  text/on-stage
+    "What is done, what comes next, and who has to do it. There are no dates, because nobody has promised any."  160,208 440x50  16/25 Regular  text/on-stage
+  [actions]  160,286 260x36
+    [button]  160,286 125x36  bg/screen radius 4
+      "See how to help"  176,294 93x20  14/20 Medium  text/primary
+    "Follow it on GitHub"  309,294 111x20  14/20 Medium  text/on-stage
+  [the road]  160,412 1120x60
+    [line]  160,446 1120x1  text/on-stage
+    [done]  160,446 180.7x1  text/on-stage
+    "Design"  160,412 40x20  14/20 Regular  text/on-stage
+    "Website"  336.7,412 48x20  14/20 Medium  text/on-stage
+    "In your browser"  513.3,412 91x20  14/20 Regular  text/on-stage
+    "In your hand"  690,412 72x20  14/20 Regular  text/on-stage
+    "First call"  866.7,412 49x20  14/20 Regular  text/on-stage
+    "First maker"  1043.3,412 67x20  14/20 Regular  text/on-stage
+    "On sale"  1238,412 42x20  14/20 Regular  text/on-stage
+    [today]  336.7,442 9x9  accent/mark
+[stops]  0,520 1440x652  bg/screen
+  [heading]  160,608 760x65
+    "Seven stops"  160,608 146x34  28/34 SemiBold  text/primary
+    "Each one ends in something a person can open, hold or call with."  160,648 760x25  16/25 Regular  text/secondary
+  [stops]  160,717 1120x367
+    [header]  160,717 1120x31
+      [cell]  160,717 230x21
+        "Stop"  160,717 206x21  14/21 Regular  text/secondary
+      [cell]  390,717 430x21
+        "What it proves"  390,717 406x21  14/21 Regular  text/secondary
+      [cell]  820,717 230x21
+        "Who"  820,717 206x21  14/21 Regular  text/secondary
+      [cell]  1050,717 230x21
+        "Today"  1050,717 206x21  14/21 Regular  text/secondary
+    [Design and port kit]  160,748 1120x48
+      [cell]  160,762 230x21
+        "Design and port kit"  160,762 206x21  14/21 SemiBold  text/primary
+      [cell]  390,762 430x21
+        "Every screen at two sizes. A template and tests that build"  390,762 406x21  14/21 Regular  text/secondary
+      [cell]  820,762 230x21
+        "Us"  820,762 206x21  14/21 Regular  text/secondary
+      [cell]  1050,762 230x21
+        "Done"  1050,762 206x21  14/21 Regular  text/primary
+    [Website]  160,796 1120x48
+      [cell]  160,810 230x21
+        "Website"  160,810 206x21  14/21 SemiBold  text/primary
+      [cell]  390,810 430x21
+        "A maker can judge it in a few minutes"  390,810 406x21  14/21 Regular  text/secondary
+      [cell]  820,810 230x21
+        "Us"  820,810 206x21  14/21 Regular  text/secondary
+      [cell]  1050,810 230x21
+        "You are here"  1050,810 206x21  14/21 Regular  text/primary
+    [In your browser]  160,844 1120x48
+      [cell]  160,858 230x21
+        "In your browser"  160,858 206x21  14/21 SemiBold  text/primary
+      [cell]  390,858 430x21
+        "Anyone can press the keys, at any screen size"  390,858 406x21  14/21 Regular  text/secondary
+      [cell]  820,858 230x21
+        "Us"  820,858 206x21  14/21 Regular  text/secondary
+      [cell]  1050,858 230x21
+        "Next"  1050,858 206x21  14/21 Regular  text/primary
+    [In your hand]  160,892 1120x48
+      [cell]  160,906 230x21
+        "In your hand"  160,906 206x21  14/21 SemiBold  text/primary
+      [cell]  390,906 430x21
+        "People can read it and type on it, on a real Nokia"  390,906 406x21  14/21 Regular  text/secondary
+      [cell]  820,906 230x21
+        "Us, or anyone with one"  820,906 206x21  14/21 Regular  text/secondary
+      [cell]  1050,906 230x21
+        "After the browser"  1050,906 206x21  14/21 Regular  text/primary
+    [First call]  160,940 1120x48
+      [cell]  160,954 230x21
+        "First call"  160,954 206x21  14/21 SemiBold  text/primary
+      [cell]  390,954 430x21
+        "Calls, texts and money menus work on real hardware"  390,954 406x21  14/21 Regular  text/secondary
+      [cell]  820,954 230x21
+        "Us, with a board"  820,954 206x21  14/21 Regular  text/secondary
+      [cell]  1050,954 230x21
+        "Needs a licence answer first"  1050,954 206x21  14/21 Regular  text/primary
+    [First maker]  160,988 1120x48
+      [cell]  160,1002 230x21
+        "First maker"  160,1002 206x21  14/21 SemiBold  text/primary
+      [cell]  390,1002 430x21
+        "A stranger can port it from the documents alone"  390,1002 406x21  14/21 Regular  text/secondary
+      [cell]  820,1002 230x21
+        "Perhaps you"  820,1002 206x21  14/21 Regular  text/secondary
+      [cell]  1050,1002 230x21
+        "Open"  1050,1002 206x21  14/21 Regular  text/primary
+    [On sale]  160,1036 1120x48
+      [cell]  160,1050 230x21
+        "On sale"  160,1050 206x21  14/21 SemiBold  text/primary
+      [cell]  390,1050 430x21
+        "Approval, identity numbers and networks are settled"  390,1050 406x21  14/21 Regular  text/secondary
+      [cell]  820,1050 230x21
+        "The maker"  820,1050 206x21  14/21 Regular  text/secondary
+      [cell]  1050,1050 230x21
+        "Not started"  1050,1050 206x21  14/21 Regular  text/primary
+[makers have to see it]  0,1172 1440x677  bg/raised
+  [heading]  160,1260 760x65
+    "First, makers have to see it"  160,1260 321x34  28/34 SemiBold  text/primary
+    "A phone needs a maker, and none has asked for this yet. That part does not need code."  160,1300 760x25  16/25 Regular  text/secondary
+  [share pictures]  160,1361 1120x265
+    PICTURE share/scam.png  160,1361 265x265
+    PICTURE share/quiet.png  445,1361 265x265
+    PICTURE share/bangla.png  730,1361 265x265
+    PICTURE share/makers.png  1015,1361 265x265
+  [three ways to help]  160,1662 1118x99
+    [Share a picture]  160,1662 346x99
+      "Share a picture"  160,1662 97x22  15/22 SemiBold  text/primary
+      "Four are ready to post. Say what you think of them, good or bad."  160,1688 346x42  14/21 Regular  text/secondary
+      "Get the pictures"  160,1734 95x27  14/27 Medium  text/primary
+    [Pass it on]  546,1662 346x99
+      "Pass it on"  546,1662 61x22  15/22 SemiBold  text/primary
+      "Do you know someone at a phone maker, a design house or a chip company? Send them the Hardware page."  546,1688 346x42  14/21 Regular  text/secondary
+      "Copy the link"  546,1734 75x27  14/27 Medium  text/primary
+    [Tell us what you have]  932,1662 346x99
+      "Tell us what you have"  932,1662 137x22  15/22 SemiBold  text/primary
+      "A phone, a board, a chip kit, a local SIM, or one of the sixteen languages."  932,1688 346x42  14/21 Regular  text/secondary
+      "Add it on GitHub"  932,1734 96x27  14/27 Medium  text/primary
+[goals]  0,1849 1440x516  bg/screen
+  [photo, boats]  160,1937 540x340   PHOTO
+  [goals]  780,1937 500x305
+    [heading]  780,1937 480x65
+      "What would move it forward"  780,1937 341x34  28/34 SemiBold  text/primary
+      "Three things we cannot make by ourselves."  780,1977 480x25  16/25 Regular  text/secondary
+    [rows]  780,2026 500x216
+      [Ten phones, described by their owners]  780,2026 500x72
+        [goal]  780,2041 390x43
+          "Ten phones, described by their owners"  780,2041 390x22  15/22 SemiBold  text/primary
+          "So we know which chip to start with"  780,2063 390x21  14/21 Regular  text/secondary
+        "0 of 10"  1241,2041 39x22  14/22 Regular  text/primary
+      [Three people with a chip kit]  780,2098 500x72
+        [goal]  780,2113 390x43
+          "Three people with a chip kit"  780,2113 390x22  15/22 SemiBold  text/primary
+          "So a port can begin"  780,2135 390x21  14/21 Regular  text/secondary
+        "0 of 3"  1247,2113 33x22  14/22 Regular  text/primary
+      [One development phone on loan]  780,2170 500x72
+        [goal]  780,2185 390x43
+          "One development phone on loan"  780,2185 390x22  15/22 SemiBold  text/primary
+          "So calls can be proven on a real phone"  780,2207 390x21  14/21 Regular  text/secondary
+        "0 of 1"  1249,2185 31x22  14/22 Regular  text/primary
+[four questions]  0,2365 1440x508  bg/raised
+  [heading]  160,2453 760x65
+    "Four questions that decide it"  160,2453 344x34  28/34 SemiBold  text/primary
+    "Any of these can change the plan, and we will say so here if it does."  160,2493 760x25  16/25 Regular  text/secondary
+  [questions]  160,2562 1120x223
+    [header]  160,2562 1120x31
+      [cell]  160,2562 380x21
+        "Question"  160,2562 356x21  14/21 Regular  text/secondary
+      [cell]  540,2562 370x21
+        "How we find out"  540,2562 346x21  14/21 Regular  text/secondary
+      [cell]  910,2562 370x21
+        "If the answer is no"  910,2562 346x21  14/21 Regular  text/secondary
+    [Does it draw and read keys on a real Nok]  160,2593 1120x48
+      [cell]  160,2607 380x21
+        "Does it draw and read keys on a real Nokia?"  160,2607 356x21  14/21 SemiBold  text/primary
+      [cell]  540,2607 370x21
+        "Run it on one, with no calls"  540,2607 346x21  14/21 Regular  text/secondary
+      [cell]  910,2607 370x21
+        "People test it on a board instead"  910,2607 346x21  14/21 Regular  text/secondary
+    [Can a phone answer an open money menu?]  160,2641 1120x48
+      [cell]  160,2655 380x21
+        "Can a phone answer an open money menu?"  160,2655 356x21  14/21 SemiBold  text/primary
+      [cell]  540,2655 370x21
+        "A three step menu on a board, 20 times"  540,2655 346x21  14/21 Regular  text/secondary
+      [cell]  910,2655 370x21
+        "Money becomes a form and a dialled code"  910,2655 346x21  14/21 Regular  text/secondary
+    [Do people see why the phone went quiet?]  160,2689 1120x48
+      [cell]  160,2703 380x21
+        "Do people see why the phone went quiet?"  160,2703 356x21  14/21 SemiBold  text/primary
+      [cell]  540,2703 370x21
+        "Eight people, in their own words"  540,2703 346x21  14/21 Regular  text/secondary
+      [cell]  910,2703 370x21
+        "Modes shrink to “Quiet until”"  910,2703 346x21  14/21 Regular  text/secondary
+    [Can a stranger port it?]  160,2737 1120x48
+      [cell]  160,2751 380x21
+        "Can a stranger port it?"  160,2751 356x21  14/21 SemiBold  text/primary
+      [cell]  540,2751 370x21
+        "Someone from outside, with only the documents"  540,2751 346x21  14/21 Regular  text/secondary
+      [cell]  910,2751 370x21
+        "The guide is not finished"  910,2751 346x21  14/21 Regular  text/secondary
+[maker duties]  0,2873 1440x556  bg/screen
+  [heading]  160,2961 760x65
+    "What only a maker can do"  160,2961 305x34  28/34 SemiBold  text/primary
+    "Read on 18 December 2026. Rules change, so ask a test lab before you print a box."  160,3001 760x25  16/25 Regular  text/secondary
+  [duties]  160,3070 1120x271
+    [header]  160,3070 1120x31
+      [cell]  160,3070 180x21
+        "Where"  160,3070 156x21  14/21 Regular  text/secondary
+      [cell]  340,3070 680x21
+        "What is asked"  340,3070 656x21  14/21 Regular  text/secondary
+      [cell]  1020,3070 260x21
+        "Source"  1020,3070 236x21  14/21 Regular  text/secondary
+    [Everywhere]  160,3101 1120x48
+      [cell]  160,3115 180x21
+        "Everywhere"  160,3115 156x21  14/21 SemiBold  text/primary
+      [cell]  340,3115 680x21
+        "An identity code from the GSMA for each model. Every IMEI number is built from it."  340,3115 656x21  14/21 Regular  text/secondary
+      [cell]  1020,3115 260x21
+        "GSMA"  1020,3115 236x21  14/21 Regular  text/secondary
+    [Every network]  160,3149 1120x48
+      [cell]  160,3163 180x21
+        "Every network"  160,3163 156x21  14/21 SemiBold  text/primary
+      [cell]  340,3163 680x21
+        "Calls over 4G that work on that operator’s network"  340,3163 656x21  14/21 Regular  text/secondary
+      [cell]  1020,3163 260x21
+        "GSMA"  1020,3163 236x21  14/21 Regular  text/secondary
+    [Bangladesh]  160,3197 1120x48
+      [cell]  160,3211 180x21
+        "Bangladesh"  160,3211 156x21  14/21 SemiBold  text/primary
+      [cell]  340,3211 680x21
+        "BTRC rules for making or importing phones. IMEI numbers go to BTRC before sale."  340,3211 656x21  14/21 Regular  text/secondary
+      [cell]  1020,3211 260x21
+        "Prothom Alo"  1020,3211 236x21  14/21 Regular  text/secondary
+    [India]  160,3245 1120x48
+      [cell]  160,3259 180x21
+        "India"  160,3259 156x21  14/21 SemiBold  text/primary
+      [cell]  340,3259 680x21
+        "BIS registration for each model, a radio approval from WPC, and disaster alerts on button phones too"  340,3259 656x21  14/21 Regular  text/secondary
+      [cell]  1020,3259 260x21
+        "DoT, IndiaFilings"  1020,3259 236x21  14/21 Regular  text/secondary
+    [Pakistan]  160,3293 1120x48
+      [cell]  160,3307 180x21
+        "Pakistan"  160,3307 156x21  14/21 SemiBold  text/primary
+      [cell]  340,3307 680x21
+        "PTA type approval, with one complete sample and the GSMA code"  340,3307 656x21  14/21 Regular  text/secondary
+      [cell]  1020,3307 260x21
+        "PTA"  1020,3307 236x21  14/21 Regular  text/secondary
+[follow]  0,3429 1440x305  bg/raised
+  [heading]  160,3517 760x65
+    "Nothing is hidden"  160,3517 210x34  28/34 SemiBold  text/primary
+    "The log on GitHub says what was done each day, including what failed."  160,3557 760x25  16/25 Regular  text/secondary
+  [actions]  160,3610 219x36
+    [button]  160,3610 105x36  bg/focus radius 4
+      "Read the log"  176,3618 73x20  14/20 Medium  text/on-focus
+    "Write in private"  289,3618 90x20  14/20 Medium  text/primary
+SITE FOOTER, DESKTOP  0,3734 1440x374

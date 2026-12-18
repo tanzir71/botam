@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "name": "contact rings",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": false,
+    "contacts_only": false
+   },
+   "caller": {
+    "number": "01711000245",
+    "in_contacts": true
+   },
+   "want": "ring"
+  },
+  {
+   "name": "first call warns",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": false,
+    "contacts_only": false
+   },
+   "caller": {
+    "number": "01799000561"
+   },
+   "want": "warn"
+  },
+  {
+   "name": "second call rings",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": false,
+    "contacts_only": false
+   },
+   "caller": {
+    "number": "01799000561",
+    "seen_before": true
+   },
+   "want": "ring"
+  },
+  {
+   "name": "blocked is silent",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": false,
+    "contacts_only": false
+   },
+   "caller": {
+    "number": "01799000561",
+    "blocked": true
+   },
+   "want": "silence"
+  },
+  {
+   "name": "hidden warns by default",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": false,
+    "contacts_only": false
+   },
+   "caller": {
+    "number": ""
+   },
+   "want": "warn"
+  },
+  {
+   "name": "hidden blocked by choice",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": true,
+    "contacts_only": false
+   },
+   "caller": {
+    "number": ""
+   },
+   "want": "silence"
+  },
+  {
+   "name": "contacts only",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": false,
+    "contacts_only": true
+   },
+   "caller": {
+    "number": "01799000561",
+    "seen_before": true
+   },
+   "want": "silence"
+  },
+  {
+   "name": "call back after an emergency call beats every rule",
+   "settings": {
+    "warn_first": true,
+    "flag_sms": true,
+    "block_hidden": true,
+    "contacts_only": true
+   },
+   "caller": {
+    "number": "",
+    "after_emergency_call": true
+   },
+   "want": "ring"
+  }
+ ]
+}

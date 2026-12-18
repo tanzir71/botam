@@ -1,0 +1,41 @@
+Botam
+Copyright 2026 The Botam Authors
+
+This product includes software developed by the Botam project.
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The documents in docs/, the words in data/site/ and the pictures in
+design/screens/, design/site/ and design/*.png, photos apart, are
+licensed under CC-BY-4.0. See LICENSES/CC-BY-4.0.txt.
+
+A phone or app built from this project also contains work by others. Keep their
+licence texts with it, and show them in "About this phone, Open source":
+
+  HarfBuzz                     Old MIT licence
+  stb_truetype, Sean Barrett   MIT or public domain
+  Anek typeface, Ek Type       SIL Open Font License 1.1
+  Noto typefaces, Google       SIL Open Font License 1.1
+  Phosphor Icons               MIT, see design/icons/LICENSE
+
+The website also uses IBM Plex Mono, Copyright 2017 IBM Corp., and small parts of
+Anek Devanagari, Anek Latin and Noto Sans. All are under the SIL Open Font
+License 1.1. See design/site/fonts/README.md.
+
+The website uses these photos under the Unsplash licence. They are not
+covered by the licences above, and they are not part of the phone software:
+
+  street-morning.jpg    Pervez Robin          unsplash.com/photos/T3fTjXepwcs
+  street-shutters.jpg   Kabiur Rahman Riyad   unsplash.com/photos/O_-PyjA-sZM
+  street-night.jpg      Austin Curtis         unsplash.com/photos/7_6g2z9JzQc
+  sky-dawn.jpg          Mashiur Rahman        unsplash.com/photos/h4TQQ8EMzaM
+  sky-dusk.jpg          Imtiaz Image          unsplash.com/photos/90MdszBEagc
+  sky-night.jpg         Aman Yadav            unsplash.com/photos/7ACkTLn9nYw
+  river.jpg             Shahadat Rafi         unsplash.com/photos/UCo4KX7G8jg
+  river-phone.jpg       Shahadat Rafi         unsplash.com/photos/UCo4KX7G8jg
+  fit-browser.jpg       Masrur Rahman         unsplash.com/photos/rwpz5eNASVI
+  fit-nokia.jpg         MeRaj Rudba           unsplash.com/photos/M_SDMh48DI4
+  fit-board.jpg         Towfiq islam          unsplash.com/photos/NFS5c0-0Bww
+  road-boats.jpg        Austin Curtis         unsplash.com/photos/byxOgRYZpcg
+
+The .webp files in design/site/photos/ are lighter copies of the same photos.
+All of them were cropped, cooled and made quieter in colour.

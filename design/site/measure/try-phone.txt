@@ -1,0 +1,102 @@
+try-phone, Figma 71:2617. Each line: [layer] or "text", then x,y width x height in px, type size/line and weight, colour token.
+Spacing between boxes is what matters. Screens and phones are pictures. Generated from Figma on 18 December 2026.
+
+[hero]  0,0 390x223  sky/dawn
+  SITE HEADER, PHONE  0,0 390x64
+  [text]  24,88 342x95
+    "Press the keys"  24,88 342x37  32/37 SemiBold  text/on-stage
+    "The whole phone, in your browser, with a pretend network. Nothing you do here is sent anywhere."  24,137 342x46  15/23 Regular  text/on-stage
+[the phone]  0,223 390x1577  bg/screen
+  [phone, centred]  24,279 342x700
+    PHONE (Phone and keys)  50,279 290x700
+  [events]  24,1015 342x306
+    "Make something happen"  24,1015 148x20  14/20 SemiBold  text/primary
+    [rows]  24,1045 342x276
+      [Amma calls, then hangs up]  24,1045 342x46
+        "Amma calls, then hangs up"  24,1058 342x21  14/21 Regular  text/primary
+      [A text that looks like a scam]  24,1091 342x46
+        "A text that looks like a scam"  24,1104 342x21  14/21 Regular  text/primary
+      [Prayer starts]  24,1137 342x46
+        "Prayer starts"  24,1150 342x21  14/21 Regular  text/primary
+      [The power goes out after dark]  24,1183 342x46
+        "The power goes out after dark"  24,1196 342x21  14/21 Regular  text/primary
+      [The alarm rings at 5:15]  24,1229 342x46
+        "The alarm rings at 5:15"  24,1242 342x21  14/21 Regular  text/primary
+      [A storm warning arrives]  24,1275 342x46
+        "A storm warning arrives"  24,1288 342x21  14/21 Regular  text/primary
+  [any screen]  24,1357 342x110
+    "Any screen"  24,1357 66x20  14/20 SemiBold  text/primary
+    [choices]  24,1387 342x80
+      [chosen]  24,1387 79x36  bg/focus radius 4
+        "240 × 320"  36,1395 55x20  14/20 Medium  text/on-focus
+      [choice]  111,1387 76x36   radius 4
+        "128 × 160"  123,1395 52x20  14/20 Medium  text/primary
+      [choice]  195,1387 76x36   radius 4
+        "176 × 220"  207,1395 52x20  14/20 Medium  text/primary
+      [choice]  279,1387 80x36   radius 4
+        "240 × 240"  291,1395 56x20  14/20 Medium  text/primary
+      [choice]  24,1431 79x36   radius 4
+        "320 × 240"  36,1439 55x20  14/20 Medium  text/primary
+  [make it yours]  24,1503 342x241
+    "Your phone, your name"  24,1503 138x20  14/20 SemiBold  text/primary
+    [colours]  24,1535 342x59
+      [Dark colour]  24,1535 167x59
+        "Dark colour"  24,1535 62x19  13/19 Regular  text/secondary
+        [field]  24,1558 167x36   radius 4
+          [colour]  36,1567 18x18  bg/focus radius 3
+          "#07323B"  64,1566 51x20  14/20 Regular  text/primary
+      [Bright colour]  199,1535 167x59
+        "Bright colour"  199,1535 70x19  13/19 Regular  text/secondary
+        [field]  199,1558 167x36   radius 4
+          [colour]  211,1567 18x18  accent/mark radius 3
+          "#FFB000"  239,1566 55x20  14/20 Regular  text/primary
+    [Name]  24,1606 342x59
+      "Name"  24,1606 32x19  13/19 Regular  text/secondary
+      [field]  24,1629 342x36   radius 4
+        "Botam"  36,1637 40x20  14/20 Regular  text/primary
+    "This pair reads well, by day and by night."  24,1677 342x19  13/19 Regular  text/secondary
+    [button]  24,1708 154x36  bg/focus radius 4
+      "Save the product file"  40,1716 122x20  14/20 Medium  text/on-focus
+[five things]  0,1800 390x533  bg/raised
+  [heading]  24,1856 342x58
+    "Five things to try"  24,1856 342x29  23/29 SemiBold  text/primary
+    "Each takes a few presses. Start from Home."  24,1891 342x23  15/23 Regular  text/secondary
+  [things]  24,1942 342x335
+    [Hold #, then the centre key]  24,1942 342x67
+      "Hold #, then the centre key"  24,1955 342x21  14/21 SemiBold  text/primary
+      "The phone goes quiet for an hour, and says until when"  24,1978 342x19  13/19 Regular  text/secondary
+    [7 2 4]  24,2009 342x67
+      "7 2 4"  24,2022 342x21  14/21 SemiBold  text/primary
+      "Rahim and Saima appear, and numbers with 724 in them"  24,2045 342x19  13/19 Regular  text/secondary
+    [Centre, 5, then 1]  24,2076 342x67
+      "Centre, 5, then 1"  24,2089 342x21  14/21 SemiBold  text/primary
+      "A money form that stops at a check before it sends"  24,2112 342x19  13/19 Regular  text/secondary
+    [a m i, in a new message]  24,2143 342x67
+      "a m i, in a new message"  24,2156 342x21  14/21 SemiBold  text/primary
+      "আমি, from the sounds"  24,2179 342x19  13/19 Regular  text/secondary
+    [Hold *]  24,2210 342x67
+      "Hold *"  24,2223 342x21  14/21 SemiBold  text/primary
+      "The screen is read aloud"  24,2246 342x19  13/19 Regular  text/secondary
+[what is pretend]  0,2333 390x437  bg/screen
+  [heading]  24,2389 342x58
+    "What is real here, and what is not"  24,2389 342x29  23/29 SemiBold  text/primary
+    "So you can judge it fairly."  24,2424 342x23  15/23 Regular  text/secondary
+  [real]  24,2475 342x239
+    [Real]  24,2475 342x86
+      "Real"  24,2488 342x21  14/21 SemiBold  text/primary
+      "The screens, the keys, the typing and the rules. A phone would run the same code."  24,2511 342x38  13/19 Regular  text/secondary
+    [Pretend]  24,2561 342x67
+      "Pretend"  24,2574 342x21  14/21 SemiBold  text/primary
+      "The network, the calls, the texts and the money."  24,2597 342x19  13/19 Regular  text/secondary
+    [Missing]  24,2628 342x86
+      "Missing"  24,2641 342x21  14/21 SemiBold  text/primary
+      "The speed of a phone chip, a small speaker, sunlight and your thumb on real keys."  24,2664 342x38  13/19 Regular  text/secondary
+[report]  0,2770 390x253  bg/raised
+  [heading]  24,2826 342x81
+    "Found something odd?"  24,2826 342x29  23/29 SemiBold  text/primary
+    "Say what you pressed and what you expected. That is all we need."  24,2861 342x46  15/23 Regular  text/secondary
+  [actions]  24,2931 199x36
+    [button]  24,2931 85x36  bg/focus radius 4
+      "Report it"  40,2939 53x20  14/20 Medium  text/on-focus
+    "Write in private"  133,2939 90x20  14/20 Medium  text/primary
+SITE FOOTER, PHONE  0,3023 390x662

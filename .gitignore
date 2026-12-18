@@ -1,0 +1,8 @@
+build/
+__pycache__/
+node_modules/
+_to_delete/
+# taken from a maker's phone, never publish
+*.bin
+*.pac
+porttest

@@ -1,0 +1,32 @@
+{
+ "id": "nokia-3210-4g-ta1618",
+ "names": [
+  "Nokia 3210 4G"
+ ],
+ "port": "handheld",
+ "soc": "UMS9117 family, T107",
+ "ram_mb": 64,
+ "screen": {
+  "width": 240,
+  "height": 320,
+  "ppi": 167
+ },
+ "keys": {},
+ "tier": "planned",
+ "tested": {
+  "calls": "untested",
+  "volte": "untested",
+  "sms": "untested",
+  "ussd_one": "untested",
+  "ussd_menu": "untested",
+  "alarm_from_sleep": "untested",
+  "emergency_call": "untested",
+  "idle_current": "untested",
+  "keys_all": "untested",
+  "web": "untested"
+ },
+ "sources": [
+  "https://github.com/ilyakurdyukov/fpdoom"
+ ],
+ "notes": "On fpdoom's tested list with screen ST7789P3. Screen, keys and USB only: no calls. Check the TA number under the battery."
+}

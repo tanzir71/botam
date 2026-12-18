@@ -1,0 +1,123 @@
+{
+ "cases": [
+  {
+   "name": "short press fires on release",
+   "events": [
+    [
+     0,
+     "down",
+     "1"
+    ],
+    [
+     120,
+     "up",
+     "1"
+    ]
+   ],
+   "want": [
+    [
+     120,
+     "press",
+     "1"
+    ]
+   ]
+  },
+  {
+   "name": "hold star reads aloud once",
+   "events": [
+    [
+     0,
+     "down",
+     "*"
+    ],
+    [
+     900,
+     "up",
+     "*"
+    ]
+   ],
+   "want": [
+    [
+     600,
+     "hold",
+     "*"
+    ]
+   ]
+  },
+  {
+   "name": "arrow fires at once and repeats",
+   "events": [
+    [
+     0,
+     "down",
+     "down"
+    ],
+    [
+     700,
+     "up",
+     "down"
+    ]
+   ],
+   "want": [
+    [
+     0,
+     "press",
+     "down"
+    ],
+    [
+     400,
+     "repeat",
+     "down"
+    ],
+    [
+     520,
+     "repeat",
+     "down"
+    ],
+    [
+     640,
+     "repeat",
+     "down"
+    ]
+   ]
+  },
+  {
+   "name": "five held for three seconds",
+   "events": [
+    [
+     0,
+     "down",
+     "5"
+    ],
+    [
+     3100,
+     "up",
+     "5"
+    ]
+   ],
+   "want": [
+    [
+     600,
+     "hold",
+     "5"
+    ],
+    [
+     3000,
+     "sos",
+     "5"
+    ]
+   ]
+  },
+  {
+   "name": "up without down is ignored",
+   "events": [
+    [
+     50,
+     "up",
+     "3"
+    ]
+   ],
+   "want": []
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "note": "Answers for \"Check yours\". The first rule whose every condition matches wins. tools/reference/fit.py is the same logic, tests/fixtures/fit.json has every combination.",
+ "questions": [
+  {
+   "id": "memory",
+   "label": "Memory in the phone",
+   "options": [
+    [
+     "4",
+     "4 MB"
+    ],
+    [
+     "16",
+     "16 MB"
+    ],
+    [
+     "48",
+     "48 MB or more"
+    ]
+   ],
+   "start": "48"
+  },
+  {
+   "id": "screen",
+   "label": "Screen",
+   "options": [
+    [
+     "128x160",
+     "128 × 160"
+    ],
+    [
+     "240x320",
+     "240 × 320"
+    ],
+    [
+     "other",
+     "Another size"
+    ]
+   ],
+   "start": "240x320"
+  },
+  {
+   "id": "network",
+   "label": "Network",
+   "options": [
+    [
+     "2g",
+     "2G only"
+    ],
+    [
+     "4g",
+     "4G"
+    ],
+    [
+     "none",
+     "No modem"
+    ]
+   ],
+   "start": "4g"
+  },
+  {
+   "id": "have",
+   "label": "What you have",
+   "options": [
+    [
+     "kit",
+     "The chip maker’s kit"
+    ],
+    [
+     "board",
+     "A board"
+    ],
+    [
+     "phone",
+     "Only the phone"
+    ]
+   ],
+   "start": "kit"
+  }
+ ],
+ "rules": [
+  {
+   "id": "too-small",
+   "when": {
+    "memory": [
+     "4"
+    ]
+   },
+   "title": "Not this one",
+   "text": "The phone’s own software needs most of those 4 MB. Look for a 4G model with 16 MB or more.",
+   "action": [
+    "See the chips",
+    "#chips"
+   ]
+  },
+  {
+   "id": "2g",
+   "when": {
+    "network": [
+     "2g"
+    ]
+   },
+   "title": "Not this one",
+   "text": "Botam is made for 4G phones. 2G networks have begun to close, and most 2G phones have too little memory.",
+   "action": [
+    "See the chips",
+    "#chips"
+   ]
+  },
+  {
+   "id": "maker-only",
+   "when": {
+    "have": [
+     "phone"
+    ]
+   },
+   "title": "Its maker has to do it",
+   "text": "The hardware should be enough, but the phone’s software is closed and signed. Send this page to the maker. On a Nokia 110 4G or 3210 4G we plan to show the screen and the keys, without calls.",
+   "action": [
+    "Tell us the model",
+    "issue:phone"
+   ]
+  },
+  {
+   "id": "no-calls",
+   "when": {
+    "network": [
+     "none"
+    ]
+   },
+   "title": "Screen and keys only",
+   "text": "It can show every screen and take every key. It cannot call or text. That is a good way to hold Botam before a phone exists.",
+   "action": [
+    "Start a port",
+    "port/"
+   ]
+  },
+  {
+   "id": "board",
+   "when": {
+    "have": [
+     "board"
+    ]
+   },
+   "title": "A good place to start",
+   "text": "With a 4G board you can work on real calls without a phone maker. We know the Quectel EC600U and EG915U best, from their manuals. Their licence has to be cleared first.",
+   "action": [
+    "Read about boards",
+    "repo:docs/05-ports.md"
+   ]
+  },
+  {
+   "id": "fits-16",
+   "when": {
+    "memory": [
+     "16"
+    ]
+   },
+   "title": "It should fit, with less to spare",
+   "text": "Botam takes 4 MB of the 16. Measure what your modem software leaves free before you start.",
+   "action": [
+    "Start a port",
+    "port/"
+   ]
+  },
+  {
+   "id": "fits",
+   "when": {},
+   "title": "It should fit",
+   "text": "Start with the screen, the clock and the keys. You will then see every Botam screen on your own hardware.",
+   "action": [
+    "Start a port",
+    "port/"
+   ]
+  }
+ ],
+ "picture": {
+  "128x160": "s128-home",
+  "240x320": "home",
+  "other": "s240x240-home"
+ },
+ "screen_note": {
+  "other": "Any size from 128 × 128 to 320 × 400 works."
+ },
+ "footnote": "This reads the numbers. It is not a test. Nobody has run Botam on a phone yet."
+}

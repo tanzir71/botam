@@ -1,0 +1,252 @@
+{
+ "note": "words is a tiny list for the tests, most used first. The real list is a data pack.",
+ "words": [
+  "আমি",
+  "তুমি",
+  "আমার",
+  "বাংলা",
+  "আছে",
+  "বাড়ি",
+  "আর",
+  "ভালো",
+  "করছি",
+  "কাল",
+  "ঠিক",
+  "টাকা",
+  "কোথায়",
+  "একটু",
+  "এখন",
+  "বড়",
+  "বোন",
+  "বন",
+  "ঢাকা",
+  "সঙ্গে",
+  "বাসে",
+  "যাও",
+  "হয়েছে",
+  "পরীক্ষা",
+  "বিদ্যুৎ",
+  "চা",
+  "প্রিয়",
+  "আম্মা",
+  "বই",
+  "বাঁশ",
+  "বাসি",
+  "আনি",
+  "স্কুল",
+  "ফোন"
+ ],
+ "spell": [
+  {
+   "latin": "ami",
+   "spell": "আমি"
+  },
+  {
+   "latin": "tumi",
+   "spell": "তুমি"
+  },
+  {
+   "latin": "bangla",
+   "spell": "বাংলা"
+  },
+  {
+   "latin": "bangali",
+   "spell": "বাঙালি"
+  },
+  {
+   "latin": "amma",
+   "spell": "আম্মা"
+  },
+  {
+   "latin": "bhai",
+   "spell": "ভাই"
+  },
+  {
+   "latin": "bondhu",
+   "spell": "বন্ধু"
+  },
+  {
+   "latin": "anondo",
+   "spell": "আনন্দ"
+  },
+  {
+   "latin": "kormo",
+   "spell": "কর্ম"
+  },
+  {
+   "latin": "cha",
+   "spell": "চা"
+  },
+  {
+   "latin": "bari",
+   "spell": "বারি"
+  },
+  {
+   "latin": "dhaka",
+   "spell": "ধাকা"
+  },
+  {
+   "latin": "khabar",
+   "spell": "খাবার"
+  },
+  {
+   "latin": "shohor",
+   "spell": "শহর"
+  },
+  {
+   "latin": "rasta",
+   "spell": "রাস্তা"
+  },
+  {
+   "latin": "desh",
+   "spell": "দেশ"
+  },
+  {
+   "latin": "rohima",
+   "spell": "রহিমা"
+  },
+  {
+   "latin": "jao",
+   "spell": "জাও"
+  },
+  {
+   "latin": "bidyut",
+   "spell": "বিদ্যুত"
+  },
+  {
+   "latin": "ponchash",
+   "spell": "পঞ্চাশ"
+  }
+ ],
+ "choices": [
+  {
+   "latin": "bari",
+   "choices": [
+    "বাড়ি",
+    "বারি",
+    "বারী"
+   ]
+  },
+  {
+   "latin": "taka",
+   "choices": [
+    "টাকা",
+    "তাকা",
+    "তাক্যা"
+   ]
+  },
+  {
+   "latin": "dhaka",
+   "choices": [
+    "ঢাকা",
+    "ধাকা",
+    "ধাক্যা"
+   ]
+  },
+  {
+   "latin": "bhalo",
+   "choices": [
+    "ভালো",
+    "ভাল"
+   ]
+  },
+  {
+   "latin": "korchi",
+   "choices": [
+    "করছি",
+    "কর্চি",
+    "কর্চী",
+    "করচি"
+   ]
+  },
+  {
+   "latin": "thik",
+   "choices": [
+    "ঠিক",
+    "থিক",
+    "থিখ"
+   ]
+  },
+  {
+   "latin": "jao",
+   "choices": [
+    "যাও",
+    "জাও"
+   ]
+  },
+  {
+   "latin": "bon",
+   "choices": [
+    "বন",
+    "বোন",
+    "বণ"
+   ]
+  },
+  {
+   "latin": "hoyeche",
+   "choices": [
+    "হয়েছে",
+    "হয়েচে",
+    "হয়েচ্যা"
+   ]
+  }
+ ],
+ "one_press": [
+  {
+   "digits": "264",
+   "words": [
+    "আমি",
+    "বই",
+    "আনি"
+   ]
+  },
+  {
+   "digits": "2274",
+   "words": [
+    "বাড়ি",
+    "বাঁশ",
+    "বাসি"
+   ]
+  },
+  {
+   "digits": "8252",
+   "words": [
+    "টাকা"
+   ]
+  },
+  {
+   "digits": "24256",
+   "words": [
+    "ভালো"
+   ]
+  },
+  {
+   "digits": "2627",
+   "words": [
+    "আমার"
+   ]
+  },
+  {
+   "digits": "34252",
+   "words": [
+    "ঢাকা"
+   ]
+  },
+  {
+   "digits": "3588",
+   "words": [
+    "একটু"
+   ]
+  },
+  {
+   "digits": "4693243",
+   "words": [
+    "হয়েছে"
+   ]
+  },
+  {
+   "digits": "99",
+   "words": []
+  }
+ ]
+}

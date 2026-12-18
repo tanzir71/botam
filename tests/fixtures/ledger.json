@@ -1,0 +1,55 @@
+{
+ "note": "Synthetic messages in the general style of mobile money texts. Replace with real, anonymised ones.",
+ "pack": "data/ledger/bd-bkash.json",
+ "cases": [
+  {
+   "from": "bKash",
+   "text": "You have received Tk 2,000.00 from 01819000402. Fee Tk 0.00. Balance Tk 4,310.55. TrxID 9AB3K at 18/12/2026 09:31",
+   "want": {
+    "pattern": "received",
+    "direction": "in",
+    "amount": 200000,
+    "party": "01819000402",
+    "fee": 0,
+    "balance": 431055,
+    "txid": "9AB3K"
+   }
+  },
+  {
+   "from": "bKash",
+   "text": "Send Money Tk 500.00 to 01712000118 successful. Ref Rent. Fee Tk 5.00. Balance Tk 3,805.55. TrxID 9AB4L at 18/12/2026 10:44",
+   "want": {
+    "pattern": "sent",
+    "direction": "out",
+    "amount": 50000,
+    "party": "01712000118",
+    "fee": 500,
+    "balance": 380555,
+    "txid": "9AB4L"
+   }
+  },
+  {
+   "from": "bKash",
+   "text": "Cash Out Tk 3,000.00 to 01900000001 successful. Fee Tk 55.50. Balance Tk 750.05. TrxID 9AA1Z at 16/12/2026 17:02",
+   "want": {
+    "pattern": "cash_out",
+    "direction": "out",
+    "amount": 300000,
+    "party": "01900000001",
+    "fee": 5550,
+    "balance": 75005,
+    "txid": "9AA1Z"
+   }
+  },
+  {
+   "from": "01799000561",
+   "text": "You have received Tk 2,000.00 from 01819000402. Fee Tk 0.00. Balance Tk 4,310.55. TrxID 9AB3K",
+   "want": null
+  },
+  {
+   "from": "bKash",
+   "text": "Eid offer. Recharge today.",
+   "want": null
+  }
+ ]
+}

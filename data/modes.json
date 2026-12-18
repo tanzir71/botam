@@ -1,0 +1,114 @@
+{
+ "note": "A mode changes sound, who can ring, colours and the reply text. Every mode except Ring knows when it ends. Alarms, disaster alerts and SOS always sound. A maker or a person can change any value, and can add up to four modes of their own.",
+ "modes": [
+  {
+   "id": "ring",
+   "icon": "bell",
+   "name": {
+    "en": "Ring",
+    "bn": "রিং"
+   },
+   "sound": "ring",
+   "who": "everyone",
+   "ends": null
+  },
+  {
+   "id": "prayer",
+   "icon": "mosque",
+   "name": {
+    "en": "Prayer",
+    "bn": "নামাজ"
+   },
+   "sound": "silent",
+   "who": "nobody",
+   "repeat": false,
+   "ends": {
+    "after_min": 20
+   },
+   "reply": {
+    "en": "In prayer. I will call you at {end}.",
+    "bn": "নামাজে আছি। {end}-এ কল দেব।"
+   }
+  },
+  {
+   "id": "sleep",
+   "icon": "bed",
+   "name": {
+    "en": "Sleep",
+    "bn": "ঘুম"
+   },
+   "sound": "silent",
+   "who": "favourites",
+   "repeat": true,
+   "colours": "night",
+   "ends": {
+    "at": "next_alarm"
+   }
+  },
+  {
+   "id": "work",
+   "icon": "briefcase",
+   "name": {
+    "en": "Work",
+    "bn": "কাজ"
+   },
+   "sound": "vibrate",
+   "who": "favourites",
+   "repeat": true,
+   "ends": {
+    "at": "18:00"
+   },
+   "reply": {
+    "en": "At work. I will call you at {end}.",
+    "bn": "কাজে আছি। {end}-এ কল দেব।"
+   }
+  },
+  {
+   "id": "road",
+   "icon": "bus",
+   "name": {
+    "en": "On the road",
+    "bn": "রাস্তায়"
+   },
+   "sound": "loud",
+   "who": "everyone",
+   "say_name": true,
+   "ends": {
+    "after_min": 60
+   },
+   "reply": {
+    "en": "On the road. I will call you soon.",
+    "bn": "রাস্তায় আছি। একটু পরে কল দিচ্ছি।"
+   }
+  },
+  {
+   "id": "silent",
+   "icon": "speaker-x",
+   "name": {
+    "en": "Silent",
+    "bn": "সাইলেন্ট"
+   },
+   "sound": "silent",
+   "who": "nobody",
+   "repeat": true,
+   "ends": {
+    "ask": true
+   }
+  },
+  {
+   "id": "outdoor",
+   "icon": "speaker-high",
+   "name": {
+    "en": "Outdoor",
+    "bn": "বাইরে"
+   },
+   "sound": "loud",
+   "who": "everyone",
+   "vibrate": true,
+   "backlight": 100,
+   "ends": {
+    "after_min": 120
+   }
+  }
+ ]
+}

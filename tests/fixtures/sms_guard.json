@@ -1,0 +1,46 @@
+{
+ "note": "Synthetic messages.",
+ "rules": "data/guard/bd.json",
+ "cases": [
+  {
+   "from": "01799000561",
+   "text": "Your bKash account is closed. Call this number and give the code to open it again.",
+   "want": "brand_from_personal_secret"
+  },
+  {
+   "from": "+8801799000561",
+   "text": "আপনার বিকাশ একাউন্ট বন্ধ। পিন দিন",
+   "want": "brand_from_personal_secret"
+  },
+  {
+   "from": "01799000561",
+   "text": "You have received Tk 5,000 from 01712000118. bKash balance Tk 9,000",
+   "want": "fake_credit"
+  },
+  {
+   "from": "bKash",
+   "text": "Your bKash PIN was changed. If this was not you call 16247.",
+   "want": null
+  },
+  {
+   "from": "bKash",
+   "text": "You have received Tk 2,000.00 from 01819000402. Fee Tk 0.00. Balance Tk 4,310.55. TrxID 9AB",
+   "want": null
+  },
+  {
+   "from": "01711000245",
+   "text": "Reached safely. Call me when you are free",
+   "want": null
+  },
+  {
+   "from": "WINBD",
+   "text": "You won a lottery prize! Claim at win-bd.xyz",
+   "want": "link_and_urgent"
+  },
+  {
+   "from": "01711000245",
+   "text": "The door code is 4412",
+   "want": null
+  }
+ ]
+}

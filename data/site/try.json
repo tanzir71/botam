@@ -1,0 +1,185 @@
+{
+ "open": false,
+ "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
+ "title": "Press the keys",
+ "intro": "The whole phone, in your browser, with a pretend network. Nothing you do here is sent anywhere.",
+ "events": {
+  "heading": "Make something happen",
+  "items": [
+   {
+    "text": "Amma calls, then hangs up",
+    "scenario": "missed-call",
+    "ready": false
+   },
+   {
+    "text": "A text that looks like a scam",
+    "scenario": "scam-text",
+    "ready": false
+   },
+   {
+    "text": "Prayer starts",
+    "scenario": "prayer",
+    "ready": false
+   },
+   {
+    "text": "The power goes out after dark",
+    "scenario": "power-cut",
+    "ready": false
+   },
+   {
+    "text": "The alarm rings at 5:15",
+    "scenario": "alarm",
+    "ready": false
+   },
+   {
+    "text": "A storm warning arrives",
+    "scenario": "storm",
+    "ready": false
+   }
+  ]
+ },
+ "keyboard": {
+  "heading": "Use your own keyboard",
+  "rows": [
+   [
+    "Arrows",
+    "The direction key"
+   ],
+   [
+    "Enter",
+    "The centre key"
+   ],
+   [
+    "Q and E",
+    "Left and right softkey"
+   ],
+   [
+    "C and Esc",
+    "Call and End"
+   ],
+   [
+    "0 to 9, * and #",
+    "The same keys"
+   ]
+  ]
+ },
+ "sizes": {
+  "heading": "Any screen",
+  "items": [
+   [
+    240,
+    320
+   ],
+   [
+    128,
+    160
+   ],
+   [
+    176,
+    220
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    320,
+    240
+   ]
+  ],
+  "body": {
+   "240x320": "phone-body.svg",
+   "128x160": "small-phone-body.svg"
+  }
+ },
+ "maker": {
+  "heading": "Your phone, your name",
+  "labels": [
+   "Dark colour",
+   "Bright colour",
+   "Name"
+  ],
+  "start": [
+   "#07323B",
+   "#FFB000",
+   "Botam"
+  ],
+  "good": "This pair reads well, by day and by night.",
+  "button": "Save the product file",
+  "after": "The file is made on your own computer. Put it in products/ and the phone is yours.",
+  "ready": false
+ },
+ "things": {
+  "heading": "Five things to try",
+  "line": "Each takes a few presses. Start from Home.",
+  "columns": [
+   "Press",
+   "What happens",
+   "Why it is there"
+  ],
+  "items": [
+   {
+    "press": "Hold #, then the centre key",
+    "happens": "The phone goes quiet for an hour, and says until when",
+    "why": "Nobody leaves it silent by mistake",
+    "ready": false
+   },
+   {
+    "press": "7 2 4",
+    "happens": "Rahim and Saima appear, and numbers with 724 in them",
+    "why": "Nobody scrolls through contacts",
+    "ready": false
+   },
+   {
+    "press": "Centre, 5, then 1",
+    "happens": "A money form that stops at a check before it sends",
+    "why": "One wrong digit costs real money",
+    "ready": false
+   },
+   {
+    "press": "a m i, in a new message",
+    "happens": "আমি, from the sounds",
+    "why": "People already write Bangla this way",
+    "ready": false
+   },
+   {
+    "press": "Hold *",
+    "happens": "The screen is read aloud",
+    "why": "Reading is hard for many owners",
+    "ready": false
+   }
+  ]
+ },
+ "real": {
+  "heading": "What is real here, and what is not",
+  "line": "So you can judge it fairly.",
+  "items": [
+   [
+    "Real",
+    "The screens, the keys, the typing and the rules. A phone would run the same code."
+   ],
+   [
+    "Pretend",
+    "The network, the calls, the texts and the money."
+   ],
+   [
+    "Missing",
+    "The speed of a phone chip, a small speaker, sunlight and your thumb on real keys."
+   ]
+  ]
+ },
+ "report": {
+  "heading": "Found something odd?",
+  "line": "Say what you pressed and what you expected. That is all we need.",
+  "actions": [
+   [
+    "Report it on GitHub",
+    "issue:bug"
+   ],
+   [
+    "Write in private",
+    "private"
+   ]
+  ]
+ }
+}

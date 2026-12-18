@@ -1,0 +1,27 @@
+{
+ "lang": "ur",
+ "name": "اردو",
+ "direction": "rtl",
+ "font": "Noto Sans Arabic",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "اختیارات",
+  "key.open": "کھولیں",
+  "key.back": "واپس",
+  "key.torch": "ٹارچ",
+  "key.menu": "مینو",
+  "key.contacts": "رابطے",
+  "menu.calls": "کالز",
+  "menu.messages": "پیغامات",
+  "menu.contacts": "رابطے",
+  "menu.web": "ویب",
+  "menu.money": "رقم",
+  "menu.music": "موسیقی",
+  "menu.clock": "گھڑی",
+  "menu.tools": "ٹولز",
+  "menu.settings": "سیٹنگز",
+  "home.missed": "{name}، مس کال",
+  "home.new_messages": "{n} نئے پیغامات",
+  "home.alarm_tomorrow": "کل کا الارم"
+ }
+}

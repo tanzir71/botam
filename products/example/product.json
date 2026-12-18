@@ -1,0 +1,33 @@
+{
+ "id": "example",
+ "maker": "Example Phones",
+ "model": "One 4G",
+ "device": "sim-240x320",
+ "theme": {
+  "ink": "#1B2559",
+  "mark": "#FFC53D"
+ },
+ "logo": "logo.svg",
+ "start_credit": true,
+ "countries": [
+  "BD"
+ ],
+ "languages": [
+  "bn",
+  "en"
+ ],
+ "default_language": "bn",
+ "text_size": "regular",
+ "features_off": [
+  "world_clock"
+ ],
+ "pins": [
+  {
+   "name": "Wikipedia",
+   "url": "https://bn.wikipedia.org"
+  }
+ ],
+ "support": {
+  "url": "https://example.com/support"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "lang": "it",
+ "name": "Italiano",
+ "direction": "ltr",
+ "font": "Anek Bangla",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Opzioni",
+  "key.open": "Apri",
+  "key.back": "Indietro",
+  "key.torch": "Torcia",
+  "key.menu": "Menu",
+  "key.contacts": "Contatti",
+  "menu.calls": "Chiamate",
+  "menu.messages": "Messaggi",
+  "menu.contacts": "Contatti",
+  "menu.web": "Web",
+  "menu.money": "Denaro",
+  "menu.music": "Musica",
+  "menu.clock": "Orologio",
+  "menu.tools": "Strumenti",
+  "menu.settings": "Impostazioni",
+  "home.missed": "{name}, persa",
+  "home.new_messages": "{n} nuovi messaggi",
+  "home.alarm_tomorrow": "Sveglia domani",
+  "key.names": "Nomi"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "lang": "id",
+ "name": "Indonesia",
+ "direction": "ltr",
+ "font": "Anek Bangla",
+ "status": "draft by Claude, needs a native reader",
+ "strings": {
+  "key.options": "Opsi",
+  "key.open": "Buka",
+  "key.back": "Kembali",
+  "key.torch": "Senter",
+  "key.menu": "Menu",
+  "key.contacts": "Kontak",
+  "menu.calls": "Panggilan",
+  "menu.messages": "Pesan",
+  "menu.contacts": "Kontak",
+  "menu.web": "Web",
+  "menu.money": "Uang",
+  "menu.music": "Musik",
+  "menu.clock": "Jam",
+  "menu.tools": "Alat",
+  "menu.settings": "Setelan",
+  "home.missed": "{name}, tak terjawab",
+  "home.new_messages": "{n} pesan baru",
+  "home.alarm_tomorrow": "Alarm besok"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Botam product file",
+ "description": "One per phone a maker ships. Holds everything that differs between two phones with the same port.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "maker",
+  "model",
+  "device",
+  "theme",
+  "logo",
+  "countries",
+  "languages",
+  "default_language",
+  "text_size"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "maker": {
+   "type": "string"
+  },
+  "model": {
+   "type": "string"
+  },
+  "device": {
+   "type": "string",
+   "description": "file name in data/devices, without .json"
+  },
+  "theme": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ink",
+    "mark"
+   ],
+   "properties": {
+    "ink": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$",
+     "description": "dark brand colour for text, focus and call screens"
+    },
+    "mark": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$",
+     "description": "bright colour for new items and the active digit"
+    }
+   }
+  },
+  "logo": {
+   "type": "string",
+   "pattern": "\\.svg$",
+   "description": "one colour, shown at start and in About"
+  },
+  "start_credit": {
+   "type": "boolean",
+   "description": "show Built with Botam on the start screen. About always lists it"
+  },
+  "countries": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Z]{2}$"
+   }
+  },
+  "languages": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   },
+   "description": "Each needs data/strings/<code>.json. Files in data/strings/draft/ cannot ship until a native reader has checked them and they are moved up."
+  },
+  "default_language": {
+   "type": "string"
+  },
+  "text_size": {
+   "enum": [
+    "regular",
+    "large"
+   ]
+  },
+  "features_off": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "prayer_times",
+     "voice_notes",
+     "notes",
+     "calculator",
+     "world_clock",
+     "hotspot",
+     "music",
+     "radio",
+     "weather",
+     "web",
+     "copy_contacts",
+     "routines",
+     "auto_text",
+     "sky_clock",
+     "more_themes"
+    ]
+   },
+   "description": "Only these can be left out. Calls, SMS, Guard, Money, read aloud, SOS, alerts, alarms and silent with an end time always stay."
+  },
+  "pins": {
+   "type": "array",
+   "maxItems": 9,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "url"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 24
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     }
+    }
+   }
+  },
+  "lens_server": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "host"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "host": {
+     "type": "string"
+    }
+   },
+   "description": "Offered as a choice. The person still has to pick it."
+  },
+  "support": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "phone": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://"
+    }
+   }
+  }
+ }
+}

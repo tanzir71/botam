@@ -1,0 +1,32 @@
+{
+ "id": "quectel-ec600u",
+ "names": [
+  "EC600U board with screen and key matrix"
+ ],
+ "port": "quecopen",
+ "soc": "UIS8910",
+ "ram_mb": 6.5,
+ "screen": {
+  "width": 240,
+  "height": 320,
+  "ppi": 167
+ },
+ "keys": {},
+ "tier": "planned",
+ "tested": {
+  "calls": "untested",
+  "volte": "untested",
+  "sms": "untested",
+  "ussd_one": "untested",
+  "ussd_menu": "untested",
+  "alarm_from_sleep": "untested",
+  "emergency_call": "untested",
+  "idle_current": "untested",
+  "keys_all": "untested",
+  "web": "untested"
+ },
+ "sources": [
+  "https://github.com/QuecPython/helios-sdk"
+ ],
+ "notes": "ram_mb is the part given to the application on the EC600U-CN. Program image limit 768 KB."
+}
