@@ -1,6 +1,6 @@
 {
  "title": "A button phone with good habits",
- "intro": "An open source system that phone makers can put on their own button phones. It goes quiet for prayer, spots scams and helps with mobile money.",
+ "intro": "An open source design for button phones. See how a phone could go quiet for prayer, spot scams and help with mobile money. Untested on hardware.",
  "actions": [
   [
    "Read the maker guide",

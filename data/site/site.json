@@ -1,5 +1,9 @@
 {
  "name": "Botam",
+ "menu": "Menu",
+ "close": "Close",
+ "preview": "Design preview. Untested on hardware.",
+ "source": "Source",
  "repo": "https://github.com/tanzir71/botam",
  "url": "https://tanzir71.github.io/botam/",
  "private_contact": "https://tanziro.com",

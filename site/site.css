@@ -1,0 +1,151 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, figure, pre { margin: 0 }
+body {
+    font: 14px/21px Anek, sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-screen);
+}
+h1, h2, h3, strong, th { font-weight: 600 }
+h1 { font-size: 44px; line-height: 50px }
+h2 { font-size: 28px; line-height: 34px }
+h3, legend { font-size: 15px; line-height: 22px; font-weight: 600 }
+a, button { color: inherit; text-decoration: none; font: inherit; cursor: pointer }
+button { padding: 0; background: none; border: 0 }
+a:hover, button:hover { text-decoration: underline }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+img { display: block; max-width: 100%; height: auto }
+.wrap { max-width: 1120px; margin: auto; width: calc(100% - 80px) }
+.hero { color: var(--text-on-stage); overflow: clip }
+[data-sky=day] { background: var(--sky-day) }
+[data-sky=morning] { background: var(--sky-morning) }
+[data-sky=night] { background: var(--sky-night) }
+[data-sky=dusk] { background: var(--sky-dusk) }
+header, nav, .logo, .actions, .foot { display: flex; align-items: center }
+header, .foot { justify-content: space-between }
+header { min-height: 80px; font-weight: 500 }
+.logo { font-size: 18px; font-weight: 600; gap: 8px; width: fit-content }
+nav { gap: 28px }
+nav a { padding: 5px 0 3px; border-bottom: 2px solid transparent }
+nav [aria-current] { border-color: currentColor }
+header button, header:not(.open) button span + span, .open button span:first-child { display: none }
+.lead { position: relative; padding: 62px 0 56px; min-height: 380px }
+.intro { max-width: min(560px, 55%) }
+.overview .intro { max-width: min(420px, 55%) }
+.overview .lead { min-height: 520px }
+.intro > p, h2 + p { font-size: 16px; line-height: 25px }
+.intro > p { max-width: 440px; margin-top: 16px }
+.actions { margin-top: 28px; gap: 12px 24px; flex-wrap: wrap; font: 500 14px/20px Anek }
+.actions > :first-child {
+    background: var(--bg-focus);
+    color: var(--text-on-focus);
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+.hero .actions > :first-child { color: var(--text-primary); background: var(--bg-screen) }
+.actions > :first-child:focus-visible { outline-color: var(--text-primary) }
+.hero .actions > :first-child:focus-visible { outline-color: var(--text-on-stage) }
+.phone {
+    position: absolute;
+    top: 32px;
+    right: 0;
+    width: min(284px, 42%);
+    outline: 1px solid;
+    border-radius: 36px;
+}
+.phone > img:first-child { width: 100% }
+.phone > img + img {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+}
+section { padding: 88px 0 }
+.raised { background: var(--bg-raised) }
+section p, td, footer { color: var(--text-secondary) }
+h2 + p { margin-top: 6px; max-width: 720px }
+.content { margin-top: 44px }
+.row { display: grid; grid-template-columns: repeat(4, 240px); justify-content: space-between }
+figure > img { outline: 1px solid var(--line-hair); outline-offset: -1px }
+.raised figure > img { outline: none }
+figure h3 { margin: 14px 0 4px }
+table { border-collapse: collapse; width: 100%; text-align: left; table-layout: fixed }
+th, td { padding: 16px 24px 16px 0; border-bottom: 1px solid var(--line-hair); vertical-align: top }
+tr > :last-child { padding-right: 0 }
+.mobile { display: none }
+footer { border-top: 1px solid var(--line-hair); padding: 56px 0 40px }
+.foot { align-items: start; gap: 32px; margin-bottom: 48px }
+.foot > :first-child { max-width: 280px }
+footer .logo { font: 600 15px/20px Anek; margin-bottom: 10px }
+footer .logo img { width: 20px }
+footer .logo, footer strong { color: var(--text-primary) }
+.cols { display: grid; width: min(540px, 60%); grid-template-columns: repeat(3, 1fr); gap: 24px }
+.cols a { display: block; margin-top: 6px }
+footer p + p { margin-top: 4px }
+@media (max-width: 1199px) {
+    .row { grid-template-columns: repeat(2, 240px); gap: 40px; justify-content: space-around }
+}
+@media (max-width: 719px) {
+    body { font-size: 13px; line-height: 19px }
+    h1 { font-size: 32px; line-height: 37px }
+    h2 { font-size: 23px; line-height: 29px }
+    h3, legend { font-size: 14px; line-height: 20px }
+    .wrap { width: calc(100% - 48px) }
+    header { min-height: 64px; flex-wrap: wrap }
+    header button { display: block; padding: 12px 0 }
+    nav { flex-wrap: wrap; gap: 12px; width: 100% }
+    header button:not([hidden]) + nav, .desktop { display: none }
+    header.open {
+        position: fixed;
+        inset: 0;
+        background: var(--sky-night);
+        overflow: auto;
+        padding: 0 24px 32px;
+        z-index: 5;
+        align-content: start;
+    }
+    header.open button { height: 64px }
+    header.open button + nav { display: block; margin-top: 32px }
+    header.open nav a {
+        display: block;
+        border: none;
+        border-top: 1px solid #fff4;
+        padding: 13px 0;
+        font: 400 20px/26px Anek;
+    }
+    header.open nav [aria-current] { font-weight: 600 }
+    body:has(header.open) { overflow: hidden }
+    .lead, .overview .lead { padding: 24px 0 0; min-height: 0 }
+    .overview .lead { padding-top: 20px }
+    .intro, .overview .intro { max-width: none }
+    .intro > p, h2 + p { font-size: 15px; line-height: 23px }
+    .intro > p { margin-top: 12px }
+    .actions { margin-top: 22px }
+    .overview .intro { padding-bottom: 318px }
+    .phone { left: 0; top: calc(100% - 276px); width: min(284px, 100%); margin: auto }
+    section { padding: 56px 0 }
+    .content { margin-top: 28px }
+    .row {
+        display: flex;
+        justify-content: start;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        margin-inline: -24px;
+        padding: 0 24px;
+        scroll-padding: 24px;
+        gap: 20px;
+    }
+    .row > * { flex: 0 0 240px; scroll-snap-align: start }
+    .row:focus-visible { outline-offset: -2px }
+    table, tbody, tr, th, td, .mobile { display: block }
+    thead { display: none }
+    tr { border-bottom: 1px solid var(--line-hair); padding: 16px 0 }
+    th, td { padding: 0; border: none }
+    td { margin-top: 4px }
+    footer { padding: 40px 0; line-height: 21px }
+    .foot { display: block; margin-bottom: 32px }
+    .foot > :first-child { max-width: none }
+    .cols { width: 100%; grid-template-columns: 1fr 1fr; gap: 32px 12px; margin-top: 32px }
+}
