@@ -91,7 +91,8 @@
    "to": "try/",
    "sky": "dawn",
    "title": "Try Botam in your browser",
-   "description": "The whole phone with a pretend network. Press the keys, change the screen size, use your own colours.",
+   "description": "Press the keys to explore Home and the menu at two screen sizes.",
+   "alt": "Botam on a drawn button phone.",
    "image": "try.png"
   }
  },

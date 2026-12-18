@@ -483,7 +483,60 @@ def index_site(site, pages):
 </section></main></body></html>""")
 
 
-def build():
+def bt_preview(site, pages, status, required):
+    folder = ROOT / "build/wasm"
+    page = Page("try", pages, status)
+    data = page.data
+    dev = data["development"]
+    if not dev["ready"]:
+        return
+    if not (folder / "phone.wasm").is_file() and not required:
+        print("Development page omitted: build the WebAssembly target first")
+        return
+    out = OUT / "try"
+    out.mkdir()
+    for suffix in ("js", "wasm"):
+        shutil.copyfile(folder / f"phone.{suffix}", out / f"phone.{suffix}")
+    for suffix in ("js", "css"):
+        shutil.copyfile(SITE / "try" / f"keys.{suffix}", out / f"keys.{suffix}")
+    shutil.copyfile(ART / "link-previews/try.png", OUT / "img/previews/try.png")
+    notices = [ROOT / "NOTICE", ROOT / "LICENSE", ROOT / "build/deps/HarfBuzz-COPYING",
+               ROOT / "build/deps/HarfBuzz-COPYING.unicode", ROOT / "build/stb-LICENSE",
+               ROOT / "build/Anek-OFL.txt", ROOT / "design/icons/LICENSE"]
+    write("try/licences.txt", "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
+    bodies = read(ART / "phone-keys.json")
+    phones = {}
+    buttons = ""
+    for size, name in data["sizes"]["body"].items():
+        phones[size] = dict(bodies[name], image="../img/" + name)
+        buttons += f'<button data-size="{esc(size)}">{esc(size.replace("x", " × "))}</button>'
+    config = dict(phones=phones, names=dev["key_names"], error=dev["error"])
+    steps = "".join(f"<p>{esc(step)}</p>" for step in dev["steps"])
+    keyboard = "".join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in data["keyboard"]["rows"])
+    write("try/index.html", f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{esc(page.meta["title"])}</title>{page.metadata()}
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="keys.css">
+<script defer src="../site.js"></script><script defer src="phone.js"></script>
+<script defer src="keys.js"></script></head>
+<body class="try"><div class="hero" data-sky="{esc(page.meta["sky"])}">
+<div class="wrap">{page.header()}<div class="intro">
+<h1>{esc(data["title"])}</h1><p>{esc(dev["intro"])}</p></div></div></div>
+<main class="wrap" data-config="{esc(json.dumps(config))}">
+<div class="tips"><h3>{esc(dev["heading"])}</h3>{steps}
+<h3>{esc(data["keyboard"]["heading"])}</h3><dl>{keyboard}</dl></div>
+<div class="device"><img alt=""><canvas role="img" aria-label="{esc(dev["screen_label"])}"></canvas>
+<div id="keys"></div></div>
+<div class="settings"><h3>{esc(dev["size"])}</h3><div>{buttons}</div>
+<p role="status">{esc(dev["loading"])}</p>
+<a href="licences.txt">{esc(dev["licences"])}</a></div>
+</main>{page.footer()}</body></html>""")
+    print("Development page: try/ (unlinked, noindex)")
+
+
+def build(require_try=False):
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
@@ -497,6 +550,7 @@ def build():
         page = Page(key, pages, status)
         write(page.meta["to"] + "index.html", page.render())
     index_site(site, pages)
+    bt_preview(site, pages, status, require_try)
     print("Built:", ", ".join(pages))
 
 
@@ -513,8 +567,9 @@ class Preview(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serve", action="store_true")
+    parser.add_argument("--require-try", action="store_true")
     args = parser.parse_args()
-    build()
+    build(args.require_try)
     if args.serve:
         print("http://localhost:8000/botam/", flush=True)
         ThreadingHTTPServer(("localhost", 8000), Preview).serve_forever()

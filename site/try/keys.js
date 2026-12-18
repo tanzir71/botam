@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+
+async function bt_preview() {
+    const root = document.querySelector("[data-config]");
+    const config = JSON.parse(root.dataset.config);
+    const device = root.querySelector(".device");
+    const keys = root.querySelector("#keys");
+    const canvas = device.querySelector("canvas");
+    const output = root.querySelector("[role=status]");
+    const sizes = root.querySelectorAll("button[data-size]");
+    const ctx = canvas.getContext("2d", {alpha: false});
+    const held = new Map();
+    const keyboard = {
+        arrowup: "up", arrowdown: "down", arrowleft: "left", arrowright: "right",
+        enter: "centre", q: "soft_left", e: "soft_right", c: "call", escape: "end"
+    };
+    let sim = 0, start, timer, frame;
+    try {
+        const wasm = await Botam();
+        const keyCode = wasm.cwrap("bt_sim_key", "number", ["string"]);
+        const title = wasm.cwrap("bt_sim_title", "string", ["number"]);
+
+        function draw() {
+            const pixels = wasm._bt_sim_pixels(sim) >>> 1;
+            for (let i = 0; i < frame.data.length / 4; ++i) {
+                const p = wasm.HEAPU16[pixels + i];
+                frame.data[4*i] = Math.floor((p >> 11) * 255 / 31);
+                frame.data[4*i+1] = Math.floor(((p >> 5) & 63) * 255 / 63);
+                frame.data[4*i+2] = Math.floor((p & 31) * 255 / 31);
+                frame.data[4*i+3] = 255;
+            }
+            ctx.putImageData(frame, 0, 0);
+            const label = title(sim);
+            if (output.textContent !== label) output.textContent = label;
+            canvas.setAttribute("aria-label", label);
+        }
+
+        function step(code = 0, up = false) {
+            clearTimeout(timer);
+            const ms = Math.floor(performance.now() - start);
+            const wait = wasm._bt_sim_step(sim, ms, code, Number(up)) >>> 0;
+            draw();
+            if (wait < 0xffffffff) timer = setTimeout(step, wait);
+        }
+
+        function down(name, source) {
+            if (held.has(source) || [...held.values()].includes(name)) return;
+            held.set(source, name);
+            keys.querySelector(`[data-key="${name}"]`).dataset.held = "";
+            step(keyCode(name));
+        }
+
+        function up(source) {
+            const name = held.get(source);
+            if (!name) return;
+            held.delete(source);
+            delete keys.querySelector(`[data-key="${name}"]`).dataset.held;
+            step(keyCode(name), true);
+        }
+
+        function resize(size) {
+            clearTimeout(timer);
+            held.clear();
+            if (sim) wasm._bt_sim_close(sim);
+            const [w, h] = size.split("x").map(Number);
+            sim = wasm._bt_sim_open(w, h);
+            if (!sim) throw Error(config.error);
+            start = performance.now();
+            const body = config.phones[size];
+            const [width, height] = body.size;
+            function place(el, [x, y, a, b]) {
+                el.style.left = `${100*x/width}%`;
+                el.style.top = `${100*y/height}%`;
+                el.style.width = `${100*a/width}%`;
+                el.style.height = `${100*b/height}%`;
+            }
+            device.style.setProperty("--body", width + "px");
+            device.style.aspectRatio = `${width}/${height}`;
+            device.querySelector("img").src = body.image;
+            canvas.width = w;
+            canvas.height = h;
+            frame = ctx.createImageData(w, h);
+            place(canvas, body.screen);
+            keys.replaceChildren();
+            const [x, y, a, b] = body.direction;
+            const [cx, cy, cw, ch] = body.centre;
+            const inset = `${100*(cy-y)/b}%`;
+            const end = `${100*(cy+ch-y)/b}%`;
+            const pads = {
+                up: [x, y, a, cy-y], down: [x, cy+ch, a, y+b-cy-ch],
+                left: [x, y, cx-x, b], right: [cx+cw, y, x+a-cx-cw, b],
+                centre: body.centre, ...body.keys
+            };
+            for (const [name, box] of Object.entries(pads)) {
+                const button = document.createElement("button");
+                button.dataset.key = name;
+                button.setAttribute("aria-label", config.names[name] || name);
+                place(button, box);
+                if (name === "left") {
+                    button.style.clipPath = `polygon(0 0,100% ${inset},100% ${end},0 100%)`;
+                }
+                if (name === "right") {
+                    button.style.clipPath = `polygon(100% 0,0 ${inset},0 ${end},100% 100%)`;
+                }
+                button.onpointerdown = e => {
+                    if (e.button !== 0) return;
+                    e.preventDefault();
+                    button.setPointerCapture(e.pointerId);
+                    down(name, e.pointerId);
+                };
+                button.onpointerup = button.onlostpointercapture = button.onpointercancel =
+                    e => up(e.pointerId);
+                button.onclick = e => {
+                    // Touch clicks may have detail 0 too. Pointer events already
+                    // delivered those presses; only synthesize keyboard/AT clicks.
+                    if (e.detail === 0 && !e.pointerType) {
+                        down(name, "activate");
+                        up("activate");
+                    } else button.blur();
+                };
+                keys.append(button);
+            }
+            for (const button of sizes) {
+                button.setAttribute("aria-pressed", String(button.dataset.size === size));
+            }
+            draw();
+        }
+        resize(sizes[0].dataset.size);
+        sizes.forEach(button => {
+            button.onclick = () => {
+                resize(button.dataset.size);
+                button.blur();
+            };
+        });
+        document.addEventListener("keydown", e => {
+            if (e.altKey || e.metaKey || e.ctrlKey) return;
+            if (e.key === "Enter" && e.target.closest("a, button:focus-visible")) return;
+            const name = keyboard[e.key.toLowerCase()] || (/^[0-9*#]$/.test(e.key) && e.key);
+            if (!name) return;
+            e.preventDefault();
+            if (!e.repeat) down(name, e.code || e.key);
+        });
+        document.addEventListener("keyup", e => up(e.code || e.key));
+        window.addEventListener("blur", () => [...held.keys()].forEach(up));
+        device.oncontextmenu = e => e.preventDefault();
+    } catch (error) {
+        output.textContent = config.error;
+        console.error(error);
+    }
+}
+
+bt_preview();

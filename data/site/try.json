@@ -1,5 +1,24 @@
 {
  "open": false,
+ "development": {
+  "ready": true,
+  "intro": "Explore Home and the menu on two screen sizes. This preview uses sample information. It cannot make calls or send messages.",
+  "heading": "Start at Home",
+  "steps": [
+   "Press the centre key to open the menu. Use the arrows to move between tiles.",
+   "Press a number to see the name of an app. The apps are still closed.",
+   "Use the right softkey to go back, or the red key to return Home."
+  ],
+  "size": "Screen size",
+  "screen_label": "Botam screen",
+  "loading": "Loading the phone…",
+  "error": "The phone could not start. Reload the page in a browser with WebAssembly.",
+  "key_names": {
+   "up": "Up", "down": "Down", "left": "Left", "right": "Right", "centre": "Centre",
+   "soft_left": "Left softkey", "soft_right": "Right softkey", "call": "Call", "end": "End"
+  },
+  "licences": "Software and font licences"
+ },
  "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
  "title": "Press the keys",
  "intro": "The whole phone, in your browser, with a pretend network. Nothing you do here is sent anywhere.",

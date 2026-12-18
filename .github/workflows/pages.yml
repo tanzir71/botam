@@ -8,9 +8,16 @@ on:
       - "data/**"
       - "design/site/**"
       - "design/tokens.json"
+      - "design/icons/**"
       - "design/logo/**"
       - "core/**"
       - "ports/sim/**"
+      - "CMakeLists.txt"
+      - "CMakePresets.json"
+      - "tools/fonts.py"
+      - "tools/icons.py"
+      - "tools/tokens.py"
+      - "tools/build.sh"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -22,10 +29,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: python3 site/build.py
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends emscripten ninja-build
+      - run: python3 -m pip install fonttools cairosvg pillow
+      - run: python3 tools/fonts.py
+      - run: sh tools/build.sh wasm
+      - run: python3 site/build.py --require-try
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -27,6 +27,12 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 |---|---|---|---|
 | Signed-in view of five issue forms | GitHub in the owner's browser | Before inviting reports | Each template opens with its fields. Day 1 checked YAML, repository paths and sign-in redirects |
 | Chat preview without sending | Owner's chat composer | Before sharing | Title and picture match the page. Day 1 checked live metadata and all four preview images directly |
+| Font fallback, bidirectional text, script sheets and glyph order against `hb-shape` | C text test and the reference shaper | Day 6 | Compare all scripts and sizes, including Hindi, Urdu, Thai and Burmese. Day 2 exercised Latin and Bangla only |
+| Maker pack loading, signed fonts and invalid pack fallback | Pack tools and C tests | Days 3 and 9 | Damaged input falls back safely. Day 2 compiles the verified fonts and default palette directly into the preview |
+| Non-key scenarios and the event panel | Simulator | As each feature opens, starting Day 3 | Reproduce calls, messages, USSD, alarms, power and network changes. Day 2 accepts timed keys only |
+| Physical mobile browsers and the optional SDL desktop window | Device check and native build | Day 17, or earlier on request | Press, hold and release work on real devices. Desktop touch emulation is a separate check |
+| Long list timing, clipping across all primitives and extended row contents | Native part tests | Day 17 | Under 5 ms for a focus move on 1,000 rows. No split glyphs or missing digits |
+| Compiler matrix and deliberate CI failures | Actions | Day 17 | Show a warning, bad fixture and oversized phone build each fail. Keep size output in the job log; no automatic comments |
 | Both sizes, every screen, English and Bangla | The walk from T016 | Day 6 | No cut digit, no overlap |
 | Budget | `tools/size_check.py` on the ARM build | Day 9, then on every phone build | 768 KB of code, 4 MB of heap at peak |
 | Languages: Home and Menu in all 16 at both sizes | The same walk | Before any product turns one on | No cut word. Right to left mirrors rows, not softkeys |

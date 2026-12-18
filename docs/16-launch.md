@@ -38,7 +38,7 @@ Say plainly that the planning and the code were made with AI tools, if anyone as
 
 ## Posts
 
-These Day 1 drafts are for the owner. Nothing has been posted. The live site shows designs, a hardware estimate and the tested port template. There is no phone build or browser simulator yet.
+These Day 1 drafts are for the owner. Nothing has been posted. The live site shows designs, a hardware estimate and the tested port template. Day 2 adds an unlinked development preview of Home and Menu. Keep it out of the posts until the public simulator opens. Untested on hardware.
 
 **LinkedIn, Day 1.** Picture: `makers.png`
 

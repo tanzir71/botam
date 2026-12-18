@@ -28,4 +28,7 @@ jobs:
       - run: python3 -m pip install fonttools cairosvg pillow
       - run: python3 tools/fonts.py
       - run: sh tools/build.sh sim
+      - run: build/sim/botam-sim --scenario tests/scenarios/menu.json --shot build/menu.png
+      - run: build/sim/sim_test
       - run: sh tools/build.sh wasm
+      - run: python3 site/build.py --require-try

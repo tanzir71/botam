@@ -76,7 +76,10 @@ Take colours from the day column of `design/tokens.json` and the skies from `sky
 
 **Road.** Change only `here` in `data/site/status.json` to the ID of a stop proved in `PROGRESS.md`. The sun, the Today column and the four stops on Overview follow it. Earlier stops are done, the following one is next, and only later stops show their optional `later` notes. The file also supplies goals and the footer date. If `paused` is true, the line under "Nothing is hidden" becomes `paused_line`.
 
-**Try it.** Hidden until `open` in `try.json` is true. Then:
+**Try it.** Day 2 has a direct, `noindex` development page at `try/` when
+`development.ready` is true and the WebAssembly build is present. Pages requires
+that build. See [build instructions](build.md). Keep it out of navigation and the
+sitemap until `open` in `try.json` is true. Then:
 
 - The phone is the drawn body with the WebAssembly core on its screen. Keys on the picture, the computer's keyboard and touch all work. Holding a key is a hold.
 - "Any screen" starts the core again at that size. 128 by 160 uses the small body. The other sizes sit in the main body, centred, with the rest of its glass dark.
