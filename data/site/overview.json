@@ -820,6 +820,10 @@
   "link": [
    "See the road",
    "road/"
+  ],
+  "builds": [
+   "Get the device builds",
+   "https://github.com/tanzir71/botam/releases/tag/handheld-01"
   ]
  }
 }

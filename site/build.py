@@ -252,7 +252,8 @@ class Page:
         start = max(0, min(self.current - 1, len(self.stops) - 4))
         facts = "".join(f'<div><h3>{esc(s["name"])}</h3><p>{esc(s["today"])}</p></div>'
                         for s in self.stops[start:start + 4])
-        return self.section("status", f'<div>{facts}</div>' + self.link(block["link"]), True, block)
+        links = self.link(block["link"]) + " · " + self.link(block["builds"])
+        return self.section("status", f'<div>{facts}</div>' + links, True, block)
 
     def river(self, block):
         desktop = Path(block["photo"]).stem

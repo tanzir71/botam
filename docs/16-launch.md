@@ -11,8 +11,9 @@ Press Enter, 4, 1 and choose a sample server. The Padma Bridge page is offline.
 For Bangla press Esc, Enter, 9, 3, 2, Esc. Fourteen other languages preview
 Home and Menu only. Switch to [বাংলা](https://tanzir71.github.io/botam/bn/)
 in the site navigation. Native review is still open.
-Day 7: [build the ARM demo](build.md#nokia-arm-build) for the Nokia 110 4G
-(TA-1543). The computer test covers Home → Menu → Home. Untested on hardware.
+Day 7: [five ARM images](https://github.com/tanzir71/botam/releases/tag/handheld-01)
+for four Nokia models and the HMD 2660 Flip. The earlier TA-1543 computer
+test covered Home → Menu → Home. All five builds are untested on hardware.
 No calls or installation. Keep device photos and performance claims for a real test.
 
 | When | What can be shown | Where |
