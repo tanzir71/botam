@@ -249,6 +249,34 @@ class Page:
             self.section("tell", raised=True),
         ])
 
+    def code(self, block, key):
+        return (f'<pre tabindex="0"><code class="desktop">{esc(block[key])}</code>'
+                f'<code class="mobile">{esc(block[key + "_phone"])}</code></pre>')
+
+    def lines(self, items):
+        return "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
+
+    def port(self):
+        terminal = self.data["terminal"]
+        output = "".join(
+            f'<code class="{size}">{esc(terminal["command" + suffix])}'
+            f'<span>{esc(terminal["middle" + suffix])}</span>{esc(terminal["end"])}</code>'
+            for size, suffix in (("desktop", ""), ("mobile", "_phone")))
+        art = f'<pre tabindex="0">{output}</pre>'
+        loop = self.data["loop"]
+        lists = "".join(f'<div><h3>{esc(group["name"])}</h3>{self.lines(group["items"])}</div>'
+                        for group in self.data["owns"]["lists"])
+        yours = self.data["yours"]
+        pic = self.image(yours["picture"], yours["heading"] + ". " + yours["line"])
+        return art, "", "".join([
+            self.section("steps", self.table("steps")),
+            self.section("loop", self.code(loop, "code"), True),
+            self.section("owns", lists),
+            self.section("yours", self.code(yours, "file") + self.row(pic, yours["heading"]), True),
+            self.section("fixed", self.lines(self.data["fixed"]["items"])),
+            self.section("stuck", raised=True),
+        ])
+
     def render(self):
         art, extra, body = getattr(self, self.key)()
         preload = "".join(
@@ -274,7 +302,7 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
-    pages = ["overview", "hardware"]
+    pages = ["overview", "hardware", "port"]
     for key in pages:
         page = Page(key, pages)
         write(page.meta["to"] + "index.html", page.render())

@@ -1,6 +1,6 @@
 {
  "title": "Put it on your phone",
- "intro": "Copy the template, fill in the screen, the clock and the keys, and run the tests. It builds from the first minute, because every feature starts switched off.",
+ "intro": "Copy the port template, fill in the screen, the clock and the keys, and run the tests. The template builds today. The phone core is still to be written.",
  "actions": [
   [
    "Open the template",
@@ -21,7 +21,8 @@
  },
  "steps": {
   "heading": "Five steps",
-  "line": "44 functions in all. Leave out what you do not have, and Botam hides that feature.",
+  "line": "The port contract has 44 functions. These are the tests to aim for as the core takes shape.",
+  "join": "Then",
   "columns": [
    "Step",
    "You fill in",
@@ -63,7 +64,7 @@
  },
  "loop": {
   "heading": "The main loop",
-  "line": "This is all that runs. You do not need an operating system. The modem, the keypad and your interrupts put events in a queue, and one thread reads them.",
+  "line": "A sketch of how the core will run. The modem, keypad and interrupts put events in a queue. One thread reads them. No operating system is required.",
   "code": "bt_port port;\nmy_port_init(&port, &my_state);\nbt_core *core = my_alloc(bt_core_size());\nbt_core_init(core, &port, my_heap, port.device.core_heap_bytes);\n\nfor (;;) {\n    uint32_t wait = bt_core_step(core);   /* draws what changed */\n    bt_event ev;\n    while (my_queue_get(&ev, wait)) {     /* sleeps until an event */\n        bt_core_post(core, &ev);\n        wait = 0;\n    }\n}",
   "code_phone": "bt_core_init(core, &port,\n    my_heap, heap_bytes);\n\nfor (;;) {\n  uint32_t wait = bt_core_step(core);\n  bt_event ev;\n  while (my_queue_get(&ev, wait)) {\n    bt_core_post(core, &ev);\n    wait = 0;\n  }\n}"
  },
@@ -81,7 +82,7 @@
     ]
    },
    {
-    "name": "Shared, and open",
+    "name": "What the open project covers",
     "items": [
      "The core",
      "The contract between core and port",
@@ -101,7 +102,7 @@
  },
  "yours": {
   "heading": "Two colours and a name",
-  "line": "One small file for each phone. Botam works out the other colours, and refuses a pair that is hard to read.",
+  "line": "An example from a product file. The theme rules work out the other colours and refuse a pair that is hard to read.",
   "file": "{\n  \"maker\": \"Shobuj\",\n  \"model\": \"S1 4G\",\n  \"theme\": {\n    \"ink\": \"#0C3B2A\",\n    \"mark\": \"#FFD34D\"\n  },\n  \"languages\": [\"bn\", \"en\"]\n}",
   "picture": "shobuj-screens.png",
   "file_phone": "{\n  \"maker\": \"Shobuj\",\n  \"model\": \"S1 4G\",\n  \"theme\": { \"ink\": \"#0C3B2A\",\n             \"mark\": \"#FFD34D\" },\n  \"languages\": [\"bn\", \"en\"]\n}"
