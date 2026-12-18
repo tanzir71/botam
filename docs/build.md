@@ -30,6 +30,9 @@ The default size is 240x320.
 
 Open `http://localhost:8000/botam/try/` after the WebAssembly build. Press Enter, use
 the arrows, then E to go back. The browser forwards key down/up events to the same
-core. Home has a fixed sample date and notifications. App entries show their names
-only. Storage and the simulated torch last for one session. Switching sizes resets it.
+core. Home has a fixed sample date and notifications. Try C for Calls, E for
+Contacts or Enter then 9 for About. The two incoming events can also be used in
+a headless scenario: `[0,"ring","known"]` or `[0,"ring","unknown"]`. Both end
+after eight seconds. The dial suggestions are fixed samples. Other apps show
+their names only. Choosing a size resets the simulated phone.
 The simulator never connects to a phone network.

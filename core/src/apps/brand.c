@@ -8,10 +8,16 @@ static void bt_mark(bt_ui *ui, int size, int x, int y, int angle, int elapsed) {
     int line = (size * BT_MARK_RING_WIDTH + 100) / BT_MARK_BOX;
     int sun = size * BT_MARK_SUN_RADIUS / 100;
     int key = size * BT_MARK_KEY_RADIUS / 100;
+    if (size < 40) {
+        r = size * BT_MARK_SMALL_RING_RADIUS / BT_MARK_BOX;
+        line = (size * BT_MARK_SMALL_RING_WIDTH + 100) / BT_MARK_BOX;
+        key = size * BT_MARK_SMALL_KEY_RADIUS / 100;
+        sun = size * BT_MARK_SMALL_SUN_RADIUS / 100;
+    }
     bt_canvas *c = &ui->canvas;
     bt_circle(c, x - key/2, y - key/2, key, ui->color[BT_TEXT_ON_STAGE]);
     int arc = elapsed * 450 / BT_START_MS;
-    int gap = BT_MARK_SUN_GAP_DEG;
+    int gap = size < 40 ? BT_MARK_SMALL_SUN_GAP_DEG : BT_MARK_SUN_GAP_DEG;
     if (arc > 360 - 2 * gap) arc = 360 - 2 * gap;
     uint16_t ring = ((ui->sky & 0xf7de) >> 1) + 0x8410;
     for (int i = 0; i < arc; ++i) {
@@ -23,6 +29,15 @@ static void bt_mark(bt_ui *ui, int size, int x, int y, int angle, int elapsed) {
         int a = (angle + 360 - (BT_START_MS - elapsed) * 90 / BT_START_MS) % 360;
         bt_circle(c, x + r * bt_sine[a] / 1000 - sun/2,
                   y - r * bt_sine[(a+90)%360] / 1000 - sun/2, sun, ui->color[BT_ACCENT_MARK]);
+    }
+}
+
+static void bt_logo(bt_ui *ui, const bt_brand *brand, int x, int top, int size) {
+    for (int i = 0; i < size; ++i) {
+        uint8_t row[48];
+        for (int j = 0; j < size; ++j)
+            row[j] = brand->mask[(i*64/size)*64 + j*64/size];
+        bt_mask(&ui->canvas, x-size/2, top+i, size, 1, row, ui->color[BT_TEXT_ON_STAGE]);
     }
 }
 
@@ -39,12 +54,7 @@ void bt_start(bt_core *core, int minute, int rise, int set, int elapsed) {
     if (size > l->body) size = l->body;
     if (brand->logo) {
         size = l->small ? 32 : 48;
-        for (int i = 0; i < size; ++i) {
-            uint8_t row[48];
-            for (int j = 0; j < size; ++j)
-                row[j] = brand->mask[(i*64/size)*64 + j*64/size];
-            bt_mask(&ui->canvas, x-size/2, y-size+i, size, 1, row, ui->color[BT_TEXT_ON_STAGE]);
-        }
+        bt_logo(ui, brand, x, y-size, size);
     } else {
         bt_mark(ui, size, x, y, (minute / 4 + 180) % 360, elapsed);
     }
@@ -92,9 +102,18 @@ void bt_about(bt_core *core, bt_view v) {
                               bt_icon_globe_22, bt_icon_chat_text_22};
     bt_status(ui, false, BT_STR_DEMO_CARRIER, BT_STR_DEMO_CLOCK);
     if (v.screen == BT_DETAIL) {
+        int size = l->home_row;
+        uint16_t old = ui->sky;
+        ui->sky = ui->color[BT_BG_STAGE];
+        bt_rect(&ui->canvas, 0, l->status, l->w, size, ui->sky);
+        if (!v.focus && core->brand.logo)
+            bt_logo(ui, &core->brand, l->w/2, l->status, size);
+        else bt_mark(ui, size, l->w/2, l->status+size/2, BT_MARK_REST_ANGLE_DEG, BT_START_MS);
+        ui->sky = old;
         bt_message(ui, labels[v.focus], detail[v.focus]);
         bt_label(ui, 0, l->h - l->softkey - l->status, l->w, l->status, l->meta,
-                 BT_STR_ABOUT_BUILT_WITH, BT_MIDDLE, BT_TEXT_SECONDARY);
+                 l->small ? BT_STR_DEMO_BRAND : BT_STR_ABOUT_BUILT_WITH,
+                 BT_MIDDLE, BT_TEXT_SECONDARY);
         bt_softkeys(ui, NULL, NULL, BT_STR_KEY_BACK);
         return;
     }

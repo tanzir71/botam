@@ -7,7 +7,7 @@ size_t bt_core_size(void) { return sizeof(bt_core); }
 int bt_core_init(bt_core *core, const bt_port *port, void *heap, size_t len) {
     if (!core || !port || port->abi != BT_PORT_ABI || port->struct_size < sizeof(*port) ||
         !port->display.flush || !port->sys.now_ms) return BT_E_INVALID;
-    *core = (bt_core){.port = port, .redraw = true};
+    *core = (bt_core){.port = port, .redraw = true, .calls.recent = -1};
     int w = port->device.width, h = port->device.height;
     if (!bt_layout_init(&core->ui.l, w, h)) return BT_E_INVALID;
     if (len > port->device.core_heap_bytes) len = port->device.core_heap_bytes;
@@ -32,26 +32,33 @@ int bt_core_init(bt_core *core, const bt_port *port, void *heap, size_t len) {
 }
 
 static void bt_drain(bt_core *core) {
-    unsigned n = core->count;
-    for (unsigned i = 0; i < n; ++i) {
-        const bt_event *e = &core->queue[i];
-        bt_input(&core->keys, e->at_ms, e->u.key.key, e->u.key.action);
+    while (core->count) {
+        /* A simulated answer or dial can post another event synchronously. */
+        bt_event e = core->queue[0];
+        memmove(core->queue, core->queue + 1, --core->count * sizeof(bt_event));
+        if (e.type == BT_EV_CALL) bt_call_update(core, &e);
+        else bt_input(&core->keys, e.at_ms, e.u.key.key, e.u.key.action);
     }
-    core->count -= n;
-    memmove(core->queue, core->queue + n, core->count * sizeof(bt_event));
 }
 
 void bt_core_post(bt_core *core, const bt_event *ev) {
-    /* The Home/Menu preview consumes key events only. No borrowed strings. */
-    if (!ev || ev->type != BT_EV_KEY) return;
+    if (!ev || (ev->type != BT_EV_KEY && ev->type != BT_EV_CALL)) return;
     if (core->count == sizeof(core->queue) / sizeof(*core->queue)) bt_drain(core);
-    core->queue[core->count++] = *ev;
+    bt_event *copy = &core->queue[core->count++];
+    *copy = *ev;
+    /* This preview only knows two synthetic callers. Never retain a borrowed number. */
+    if (copy->type == BT_EV_CALL) copy->u.call.number = NULL;
 }
 
 uint32_t bt_core_step(bt_core *core) {
     const bt_port *p = core->port;
     bt_drain(core);
     uint32_t next = bt_tick(&core->keys, p->sys.now_ms(p->ctx));
+    if (core->calls.state == BT_CALL_ACTIVE) {
+        uint32_t second = 1000 - (p->sys.now_ms(p->ctx) - core->calls.since) % 1000;
+        if (second < next) next = second;
+        core->redraw = true;
+    }
     if (core->redraw) {
         core->redraw = false;
         bt_render(core);

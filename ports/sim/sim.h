@@ -19,6 +19,8 @@ typedef struct {
     uint32_t alarm_id;
     bt_record files[8], keys[8];
     bt_call_state call;
+    uint64_t change_at;
+    uint32_t call_id;
     int mute, torch;
     bt_route route;
 } bt_sim;
@@ -33,3 +35,4 @@ const char *bt_sim_title(bt_sim *sim);
 int bt_sim_brand(bt_sim *s, unsigned ink, unsigned mark, const char *name, int logo);
 uint8_t *bt_sim_logo(bt_sim *s);
 void bt_sim_start(bt_sim *s, int minute, int year, int month, int day, int elapsed);
+int bt_sim_ring(bt_sim *s, int unknown);

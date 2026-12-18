@@ -55,39 +55,60 @@ static int bt_clear(void *ctx, uint32_t id) {
 /* The simulated platform has no network or media. No number leaves the call. */
 static int bt_emergency(void *ctx, const char *number) {
     (void)ctx;
-    return number ? !strcmp(number, "112") : BT_E_INVALID;
+    if (!number) return BT_E_INVALID;
+    return !strcmp(number, "112") || !strcmp(number, "999") || !strcmp(number, "911");
 }
 
 static int bt_call_event(bt_sim *s, bt_call_state state) {
     s->call = state;
-    bt_event event = {.type = BT_EV_CALL, .at_ms = s->clock, .u.call = {.id = 1, .state = state}};
+    if (state == BT_CALL_ENDED) {
+        s->mute = 0;
+        s->route = BT_ROUTE_EARPIECE;
+        s->change_at = 0;
+    }
+    bt_event event = {.type = BT_EV_CALL, .at_ms = s->clock,
+                      .u.call = {.id = s->call_id, .state = state}};
     bt_core_post(s->core, &event);
     return BT_OK;
+}
+
+int bt_sim_ring(bt_sim *s, int unknown) {
+    if (s->call && s->call != BT_CALL_ENDED) return BT_E_BUSY;
+    if (unknown && s->core->calls.blocked) return BT_E_INVALID;
+    s->call_id = unknown ? 2 : 1;
+    s->change_at = s->clock + 8000;
+    return bt_call_event(s, BT_CALL_INCOMING);
 }
 
 static int bt_dial(void *ctx, uint8_t slot, const char *number) {
     (void)slot;
     if (bt_emergency(ctx, number)) return BT_E_NO_NETWORK;
-    return bt_call_event(ctx, BT_CALL_DIALING);
+    bt_sim *s = ctx;
+    s->call_id = 3;
+    s->change_at = s->clock + 450;
+    return bt_call_event(s, BT_CALL_DIALING);
 }
 
 static int bt_answer(void *ctx, uint32_t id) {
-    if (id != 1 || ((bt_sim *)ctx)->call != BT_CALL_INCOMING) return BT_E_INVALID;
+    bt_sim *s = ctx;
+    if (id != s->call_id || s->call != BT_CALL_INCOMING) return BT_E_INVALID;
+    s->mute = 0;
     return bt_call_event(ctx, BT_CALL_ACTIVE);
 }
 
 static int bt_end(void *ctx, uint32_t id) {
-    if (id != 1) return BT_E_INVALID;
+    if (id != ((bt_sim *)ctx)->call_id) return BT_E_INVALID;
     return bt_call_event(ctx, BT_CALL_ENDED);
 }
 
 static int bt_mute(void *ctx, int on) { ((bt_sim *)ctx)->mute = on; return BT_OK; }
 static int bt_silence(void *ctx, uint32_t id) {
-    return id == 1 ? bt_mute(ctx, 1) : BT_E_INVALID;
+    return id == ((bt_sim *)ctx)->call_id ? BT_OK : BT_E_INVALID;
 }
 static int bt_tone(void *ctx, uint32_t id, char digit) {
     (void)digit;
-    return id == 1 && ((bt_sim *)ctx)->call == BT_CALL_ACTIVE ? BT_OK : BT_E_INVALID;
+    bt_sim *s = ctx;
+    return id == s->call_id && s->call == BT_CALL_ACTIVE ? BT_OK : BT_E_INVALID;
 }
 static int bt_route_set(void *ctx, bt_route route) {
     ((bt_sim *)ctx)->route = route;
@@ -135,6 +156,10 @@ void bt_sim_close(bt_sim *s) {
 uint32_t bt_sim_step(bt_sim *s, unsigned ms, int key, int up) {
     if (ms < s->clock) ms = s->clock;
     s->clock = ms;
+    if (s->change_at && s->change_at <= ms) {
+        s->change_at = 0;
+        bt_call_event(s, s->call == BT_CALL_DIALING ? BT_CALL_ACTIVE : BT_CALL_ENDED);
+    }
     if (s->alarm && s->alarm <= bt_unix(s)) {
         bt_event alarm = {.type = BT_EV_ALARM, .at_ms = ms, .u.alarm.id = s->alarm_id};
         s->alarm = 0;
@@ -144,7 +169,9 @@ uint32_t bt_sim_step(bt_sim *s, unsigned ms, int key, int up) {
         bt_event ev = {.type = BT_EV_KEY, .at_ms = ms, .u.key = {key, up}};
         bt_core_post(s->core, &ev);
     }
-    return bt_core_step(s->core);
+    uint32_t next = bt_core_step(s->core);
+    if (s->change_at && s->change_at - ms < next) next = s->change_at - ms;
+    return next;
 }
 
 uint16_t *bt_sim_pixels(bt_sim *sim) { return sim->screen; }

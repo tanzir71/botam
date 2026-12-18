@@ -20,7 +20,8 @@ target_compile_options(bt_fonts PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fno-exception
 add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 include_directories(core/include core/src)
 add_library(botam STATIC core/src/core.c core/src/sun.c core/src/apps/home.c
-            core/src/apps/brand.c core/src/text/arena.c core/src/text/text.c core/src/gfx/gfx.c
+            core/src/apps/brand.c core/src/apps/calls.c
+            core/src/text/arena.c core/src/text/text.c core/src/gfx/gfx.c
             core/src/ui/layout.c core/src/ui/keys.c core/src/ui/theme.c core/src/ui/parts.c)
 target_link_libraries(botam PUBLIC bt_fonts m)
 add_library(bt_sim STATIC ports/sim/sim.c ports/sim/store.c)
@@ -34,7 +35,7 @@ if(EMSCRIPTEN)
     target_link_libraries(phone PRIVATE bt_sim)
     target_link_options(phone PRIVATE --no-entry -sMODULARIZE=1 -sEXPORT_NAME=Botam
         -sENVIRONMENT=web -sFILESYSTEM=0 -sABORTING_MALLOC=0
-        "-sEXPORTED_FUNCTIONS=_bt_sim_open,_bt_sim_close,_bt_sim_key,_bt_sim_step,_bt_sim_pixels,_bt_sim_title,_bt_sim_brand,_bt_sim_start,_bt_sim_logo"
+        "-sEXPORTED_FUNCTIONS=_bt_sim_open,_bt_sim_close,_bt_sim_key,_bt_sim_step,_bt_sim_pixels,_bt_sim_title,_bt_sim_brand,_bt_sim_start,_bt_sim_logo,_bt_sim_ring"
         "-sEXPORTED_RUNTIME_METHODS=cwrap,UTF8ToString")
 else()
     add_executable(bt_native ports/sim/main.c)

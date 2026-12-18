@@ -42,6 +42,7 @@
 .fields i + input { padding-left: 34px }
 .tips button { display: block; text-align: left; width: 100%; border-top: 1px solid var(--line-hair); padding: 10px 0 }
 .tips button:last-of-type { border-bottom: 1px solid var(--line-hair) }
+#event-note:empty { display: none }
 #feedback[data-error] { color: var(--bg-danger) }
 .settings a { text-decoration: underline }
 .device {

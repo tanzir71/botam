@@ -3,8 +3,17 @@
 #include "ui/parts.h"
 
 enum bt_screen {
-    BT_HOME, BT_MENU, BT_OPTIONS, BT_PREVIEW, BT_LIGHT_STATE, BT_ABOUT, BT_DETAIL
+    BT_HOME, BT_MENU, BT_OPTIONS, BT_PREVIEW, BT_LIGHT_STATE, BT_ABOUT, BT_DETAIL,
+    BT_LOG, BT_CONTACT, BT_DIAL, BT_OFFLINE
 };
+typedef struct {
+    char digits[BT_MAX_NUMBER + 1];
+    int person, contact, recent;
+    bt_call_state state;
+    uint32_t id;
+    uint64_t since;
+    bool mute, speaker, quiet, options, blocked, missed;
+} bt_calls;
 typedef struct {
     char name[97];
     unsigned ink, mark;
@@ -19,6 +28,7 @@ struct bt_core {
     bt_stack stack;
     bt_view painted;
     bt_brand brand;
+    bt_calls calls;
     bool torch, redraw;
     bt_event queue[32];
     unsigned count;
@@ -28,5 +38,9 @@ void bt_render(bt_core *core);
 void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key);
 void bt_start(bt_core *core, int minute, int rise, int set, int elapsed);
 void bt_about(bt_core *core, bt_view v);
+void bt_call_update(bt_core *core, const bt_event *event);
+bool bt_call_key(bt_core *core, bt_key key);
+void bt_call_draw(bt_core *core, bt_view view);
+const char *bt_call_name(bt_core *core, bt_view view);
 void bt_pair_row(bt_ui *ui, int y, int h, int index, const char *label, const char *value,
                  const uint8_t *icon, bool focus);

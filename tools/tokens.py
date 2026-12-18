@@ -24,6 +24,9 @@ def bt_tokens():
     for key, value in data["mark"].items():
         if isinstance(value, int):
             define("mark_" + key, value)
+    for key, value in data["mark"]["under_40_px"].items():
+        if isinstance(value, int):
+            define("mark_small_" + key, value)
     define("mark_percent", round(100 * data["mark"]["start_width_share"]))
     sine = [round(1000 * math.sin(math.radians(i))) for i in range(360)]
     lines.append("static const short bt_sine[] = {" + ",".join(map(str, sine)) + "};")

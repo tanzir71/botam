@@ -36,5 +36,20 @@ def bt_test_status():
         print(f"here={here}: sun, Today and Overview agree on {title}; next={following}")
 
 
+def bt_test_menu():
+    build = runpy.run_path(str(ROOT / "site/build.py"))
+    status = build["read"](ROOT / "data/site/status.json")
+    public = build["read"](ROOT / "data/site/try.json")["open"]
+    pages = build["bt_pages"]()
+    assert ("try" in pages) == public
+    for key in pages:
+        page = build["Page"](key, pages, status)
+        link = f'href="{page.url("try/")}"'
+        for html in (page.header(), page.footer()):
+            assert (link in html) == public, key
+    print(f"Try it in header and footer: {public} on {len(pages)} pages")
+
+
 if __name__ == "__main__":
     bt_test_status()
+    bt_test_menu()

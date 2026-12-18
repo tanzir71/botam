@@ -14,6 +14,12 @@ int main(int argc, char **argv) {
     unsigned ms;
     int rc;
     while ((rc = scanf("%u %7s %23s", &ms, action, name)) == 3) {
+        if (!strcmp(action, "ring") && ms >= s->clock) {
+            bt_sim_step(s, ms, 0, 0);
+            if (bt_sim_ring(s, !strcmp(name, "unknown")) != BT_OK) break;
+            bt_sim_step(s, ms, 0, 0);
+            continue;
+        }
         int key = bt_sim_key(name);
         if (!key || ms < s->clock || (strcmp(action, "down") && strcmp(action, "up"))) break;
         bt_sim_step(s, ms, key, !strcmp(action, "up"));

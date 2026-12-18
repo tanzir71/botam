@@ -541,7 +541,9 @@ def bt_preview(site, pages, status, required):
     events = "".join(f'<button data-event="{esc(e["scenario"])}">{esc(e["text"])}</button>'
                      for e in data["events"]["items"] if e["ready"])
     if events:
-        events = f'<h3>{esc(data["events"]["heading"])}</h3>{events}'
+        config.update(busy=data["events"]["busy"], blocked=data["events"]["blocked"])
+        events = (f'<h3>{esc(data["events"]["heading"])}</h3>{events}'
+                  '<p id="event-note" aria-live="polite"></p>')
     rows = [[item[k] for k in ("press", "happens", "why")]
             for item in data["things"]["items"] if item["ready"]]
     more = page.section("things", page.table("things", rows), True) if rows else ""
@@ -574,14 +576,19 @@ def bt_preview(site, pages, status, required):
 </div>{more}</main>{page.footer()}</body></html>""")
 
 
+def bt_pages():
+    pages = ["overview", "hardware", "port", "road"]
+    if read(DATA / "try.json")["open"]:
+        pages.insert(3, "try")
+    return pages
+
+
 def build(require_try=False):
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
     shutil.copytree(ART / "share", OUT / "share")
-    pages = ["overview", "hardware", "port", "road"]
-    if read(DATA / "try.json")["open"]:
-        pages.insert(3, "try")
+    pages = bt_pages()
     site = read(DATA / "site.json")
     status = read(DATA / "status.json")
     (OUT / "img/previews").mkdir()

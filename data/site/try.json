@@ -5,8 +5,8 @@
   "heading": "Start at Home",
   "steps": [
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
-    "Press 9 in the menu for About. Other tiles show their names.",
-   "Use the right softkey to go back, or the red key to return Home."
+   "In the menu, press 1 for Calls, 3 for a contact or 9 for About. Other tiles show their names.",
+   "Press the red key to end a call. Press it again to return Home."
   ],
   "size": "Screen size",
   "screen_label": "Botam screen",
@@ -20,14 +20,21 @@
  },
  "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
  "title": "Press the keys",
-  "intro": "Explore Home and the menu on five screens. Try your own colours and name. Your choices stay in this tab.",
+ "intro": "Try a call on a pretend network. Choose from five screen sizes and add your own colours and name. Your choices stay in this tab.",
  "events": {
   "heading": "Make something happen",
+  "busy": "End this call first.",
+  "blocked": "You blocked this sample caller. Choose a screen size to reset the phone.",
   "items": [
    {
     "text": "Amma calls, then hangs up",
     "scenario": "missed-call",
-    "ready": false
+    "ready": true
+   },
+   {
+    "text": "An unknown number calls",
+    "scenario": "unknown",
+    "ready": true
    },
    {
     "text": "A text that looks like a scam",
@@ -150,6 +157,24 @@
   ],
   "items": [
    {
+    "press": "Green key, then the left softkey",
+    "happens": "A contact opens from the call log",
+    "why": "You can check the number before calling back",
+    "ready": true
+   },
+   {
+    "press": "Choose “Amma calls”, then press the centre key twice",
+    "happens": "You answer and turn on the speaker. The call ends after eight seconds.",
+    "why": "The phone returns to the screen you left",
+    "ready": true
+   },
+   {
+    "press": "Choose “An unknown number calls”",
+    "happens": "A warning appears above the number",
+    "why": "You see why the call needs care before you answer",
+    "ready": true
+   },
+   {
     "press": "Centre, then 9",
     "happens": "About shows the name you chose",
     "why": "A maker can see its own model on the screen",
@@ -197,7 +222,7 @@
    ],
    [
     "Pretend",
-    "Home shows sample information. There is no phone network, messaging or money service."
+    "Calls, contacts and dial suggestions are samples. There is no phone network, messaging or money service."
    ],
    [
     "Missing",

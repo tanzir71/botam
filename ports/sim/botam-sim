@@ -29,7 +29,8 @@ def main():
     stream = []
     now = 0
     for ms, action, key in events:
-        if (type(ms) is not int or not now <= ms <= 86400000 or action not in ("down", "up")
+        if (type(ms) is not int or not now <= ms <= 86400000 or action not in ("down", "up", "ring")
+                or (action == "ring" and key not in ("known", "unknown"))
                 or not isinstance(key, str) or not re.fullmatch("[a-z_0-9*#]{1,20}", key)):
             parser.error("Invalid key event")
         stream.append(f"{ms} {action} {key}\n")

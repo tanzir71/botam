@@ -4,7 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
-| 2026-12-18 | Day 3 · T007, T008 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay and About. | ARM unmeasured | | [Day 3 checks](#day-3-checks). Untested on hardware. |
+| 2026-12-18 | Day 3 · T007, T008, T010 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay, About and simulated calls. | ARM unmeasured | 319 KiB native call scenario | [Day 3 checks](#day-3-checks). Untested on hardware. |
 | 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |
 | 2026-12-18 | Day 1 · W01–W08 | [Website live](https://tanzir71.github.io/botam/) on GitHub Pages from public `main`. Overview has a day line and 16 design chapters. Hardware checks four answers locally. Port it shows real template results. Road reads the project status. Four share downloads, previews, sitemap and 404 included. | | | [Checks, screenshots and limitations](#day-1-checks). Untested on hardware. No posts. |
 | 2026-12-18 | Website pages and a plan by day | Four more pages drawn at two widths: Hardware, Port it, Try it, Road. Every word, size, font and picture for them is in `data/site/` and `design/site/`. The plan is cut into 17 days, website first, straight to `main`, with light tests. New: day files, `RESUME.md`, road to production, launch kit, issue forms, "Check yours" logic with 81 cases, a privacy check | | | The website is drawn, not built. The GitHub workflow has not run yet. Nothing has run on a phone |
@@ -16,11 +16,22 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 ## Day 3 checks
 
 Started at 20:44:29 +06:00. Chromium opened Try it from the desktop and mobile
-menus. Local first view: 1,203,102 bytes. Mouse, keyboard and emulated touch
+menus. Local first view with calls: at most 1,250,314 bytes. Mouse, keyboard and emulated touch
 worked. Checked all five sizes, three colour pairs, refusal of light ink, SVG
 import, schema validation of exported files and loading the example `system.btp`.
 The C fixtures passed all 5 key, 8 layout, 6 theme and 26 sky cases.
 Home has a sample clock. Start uses the local hour with Dhaka daylight hours.
+
+The [menu deployment](https://github.com/tanzir71/botam/actions/runs/50319736734)
+put Try it in the header and footer of all five pages and in the sitemap. Road
+and Overview now say “In your browser”. The first deployment transferred 603,227
+bytes in Chromium. Calls use the simulator only. The dial screen has fixed sample
+suggestions, Calls has a sample log, and Contacts opens a sample contact. The
+two events show a known caller and a first-call warning. Both end after eight
+seconds. Tested answer, silence, rejection, speaker, mute, blocking, ending and
+restoring an interrupted dial field. No audio, vibration, messaging, money,
+smart name matching or storage between visits. The sample emergency path refuses
+a connection. No real calls or device tests.
 
 ## Day 2 checks
 

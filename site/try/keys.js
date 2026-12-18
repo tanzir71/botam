@@ -20,6 +20,7 @@ async function bt_preview() {
         const wasm = await Botam();
         const keyCode = wasm.cwrap("bt_sim_key", "number", ["string"]);
         const title = wasm.cwrap("bt_sim_title", "string", ["number"]);
+        const note = root.querySelector("#event-note");
 
         function draw() {
             const pixels = wasm._bt_sim_pixels(sim) >>> 1;
@@ -63,6 +64,7 @@ async function bt_preview() {
 
         function down(name, source) {
             if (held.has(source) || [...held.values()].includes(name)) return;
+            if (note) note.textContent = "";
             held.set(source, name);
             keys.querySelector(`[data-key="${name}"]`).dataset.held = "";
             step(keyCode(name));
@@ -78,6 +80,7 @@ async function bt_preview() {
 
         function resize(size) {
             clearTimeout(timer);
+            if (note) note.textContent = "";
             held.clear();
             if (sim) wasm._bt_sim_close(sim);
             const [w, h] = size.split("x").map(Number);
@@ -155,6 +158,17 @@ async function bt_preview() {
         }
         // Home is already available. Replace the first frame at the next paint.
         replay(true);
+        for (const button of root.querySelectorAll("[data-event]")) {
+            if (!["missed-call", "unknown"].includes(button.dataset.event)) continue;
+            button.onclick = () => {
+                step();
+                const result = wasm._bt_sim_ring(sim, Number(button.dataset.event === "unknown"));
+                note.textContent = result ? (result === -1 ? config.busy : config.blocked) : "";
+                step();
+                button.blur();
+                if (!result) device.scrollIntoView({block: "nearest"});
+            };
+        }
         sizes.forEach(button => {
             button.onclick = () => {
                 resize(button.dataset.size);
