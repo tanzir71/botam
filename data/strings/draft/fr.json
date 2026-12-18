@@ -25,6 +25,14 @@
   "home.alarm_tomorrow": "Alarme demain",
   "home.missed_short": "{name}, manqué",
   "home.new_messages_short": "{n} messages",
-  "key.names": "Noms"
+  "key.names": "Noms",
+  "demo.home": "Accueil",
+  "demo.caller": "Maman",
+  "demo.date": "Ven 18 décembre",
+  "demo.date_short": "Ven 18 décembre",
+  "demo.warning": "Alerte 3",
+  "demo.warning_short": "Alerte 3",
+  "flow.short": "# Silence",
+  "safe.quick": "Raccourci"
  }
 }

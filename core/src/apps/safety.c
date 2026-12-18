@@ -42,7 +42,7 @@ void bt_list_draw(bt_ui *ui, const char *const *items, int n, int focus, int res
     int first = focus/rows*rows;
     for (int i = first; i < n && i < first+rows; ++i) {
         char line[128];
-        snprintf(line, sizeof(line), "%d  %s", i-first+1, items[i]);
+        snprintf(line, sizeof(line), "%d  %s", i-first+1, bt_local(ui->canvas.text, items[i]));
         bt_row(ui, l->status+l->title+(i-first)*l->home_row, line, NULL,
                (bt_icon){0}, false, i == focus);
     }
@@ -91,7 +91,33 @@ static void bt_apply(bt_core *c, int index, bt_ui *ui) {
     unsigned mark = index < 0 ? c->brand.mark : bt_pairs[index][1];
     if (bt_derive(&t, ink, mark) != BT_ACCEPT) return;
     bt_palette(ui, &t, c->safe.value[BT_NIGHT_VIEW]);
-    ui->sky = bt_rgb(bt_tint(ink, mark, c->safe.value[BT_SKY_VIEW]));
+    if (!c->safe.value[BT_NIGHT_VIEW])
+        ui->sky = bt_rgb(bt_tint(ink, mark, c->safe.value[BT_SKY_VIEW]));
+}
+
+void bt_large(bt_core *c, bool large) {
+    c->safe.value[BT_SIZE_VIEW] = large;
+    bt_layout *l = &c->ui.l;
+    bt_layout_init(l, l->w, l->h);
+    if (large) {
+        int step = l->small ? 2 : 4;
+        l->row.px += step;
+        l->sub.px += step;
+        l->meta.px += step/2;
+        l->heading.px += step;
+        l->soft.px += step/2;
+        l->centre.px += step/2;
+        l->row_two += 2*step;
+    }
+    c->painted.screen = -1;
+}
+
+void bt_language(bt_core *c, int language) {
+    if (language < 0 || language >= 16) return;
+    bt_translate(c->ui.canvas.text, language == 1 ? bt_bangla :
+                 language ? c->preview[language-2] : NULL);
+    c->safe.value[BT_LANGUAGE] = language;
+    c->painted.screen = -1;
 }
 
 void bt_safe_draw(bt_core *c, bt_view v) {
@@ -105,11 +131,9 @@ void bt_safe_draw(bt_core *c, bt_view v) {
     bt_clear_screen(&copy);
     bt_page_title(&copy, title, NULL);
     const char *key = BT_STR_KEY_SAVE;
-    if (page == BT_SETUP) {
+    if (page == BT_SETUP || page == BT_LANGUAGE) {
         const char *languages[] = {BT_STR_SAFE_ENGLISH, BT_STR_WRITE_LANGUAGE};
-        bt_list_draw(&copy, languages, 2, i, 0);
-        bt_label(&copy, 0, l->h-l->softkey-l->home_row, l->w, l->home_row, l->sub,
-                 BT_STR_SAFE_INPUT, BT_MIDDLE, BT_TEXT_SECONDARY);
+        bt_list_draw(&copy, c->languages ? c->languages : languages, c->languages ? 16 : 2, i, 0);
         key = BT_STR_KEY_CHOOSE;
     } else if (page == BT_SETTINGS || page == BT_LICENCES) {
         bt_list_draw(&copy, page == BT_SETTINGS ? bt_settings : bt_licences,
@@ -130,10 +154,6 @@ void bt_safe_draw(bt_core *c, bt_view v) {
         const char *value = i ? BT_STR_DAY_ON : BT_STR_DAY_OFF;
         const char *info = BT_STR_DAY_SAMPLE;
         switch (page) {
-        case BT_LANGUAGE:
-            value = i ? BT_STR_WRITE_LANGUAGE : BT_STR_SAFE_ENGLISH;
-            info = BT_STR_SAFE_INPUT;
-            break;
         case BT_GUARD_VIEW:
             value = i ? BT_STR_SAFE_LONG : BT_STR_SAFE_SHORT;
             info = BT_STR_SAFE_ALWAYS;
@@ -212,19 +232,22 @@ bool bt_safe_key(bt_core *c, bt_view *v, bt_key key, bt_action action, uint64_t 
             }
         } else if (page == BT_UNLOCK) {
             if (ok) *v = (bt_view){v->focus, 0};
-        } else if (page == BT_SETUP && bt_choice(v, key, 2, action) < 0) return true;
+        } else if ((page == BT_SETUP || page == BT_LANGUAGE) &&
+                   bt_pick(&c->ui, v, c->languages ? 16 : 2, 0, key, action) < 0) return true;
         else if (key == BT_KEY_LEFT || key == BT_KEY_RIGHT)
             v->focus = bt_move(v->focus, key == BT_KEY_RIGHT ? 1 : -1, bt_length(page));
-        else if (ok || page == BT_SETUP) {
+        else if (ok || page == BT_SETUP || page == BT_LANGUAGE) {
             if (page == BT_SETUP) page = BT_LANGUAGE;
             s->value[page] = v->focus;
             if (page == BT_COLOURS) s->chosen = true;
             if (page == BT_COLOURS || page == BT_NIGHT_VIEW || page == BT_SKY_VIEW)
                 bt_apply(c, s->chosen ? s->value[BT_COLOURS] : -1, &c->ui);
+            if (page == BT_SIZE_VIEW) bt_large(c, v->focus);
             if (page == BT_LANGUAGE) {
+                bt_language(c, v->focus);
                 for (int j = 0; j < 3; ++j) {
                     bt_draft *d = &c->messages.drafts[j];
-                    if (!*d->text && !*d->input) d->bangla = v->focus;
+                    if (!*d->text && !*d->input) d->bangla = v->focus == 1;
                 }
             }
             bt_pop(&c->stack);

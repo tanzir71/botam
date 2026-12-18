@@ -22,6 +22,14 @@
   "menu.settings": "设置",
   "home.missed": "{name} 未接来电",
   "home.new_messages": "{n} 条新信息",
-  "home.alarm_tomorrow": "明天的闹钟"
+  "home.alarm_tomorrow": "明天的闹钟",
+  "demo.home": "主页",
+  "demo.caller": "妈妈",
+  "demo.date": "12月18日 星期五",
+  "demo.date_short": "12月18日 星期五",
+  "demo.warning": "警报 3",
+  "demo.warning_short": "警报 3",
+  "flow.short": "# 静音",
+  "safe.quick": "快捷键"
  }
 }

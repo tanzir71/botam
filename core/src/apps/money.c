@@ -193,7 +193,7 @@ void bt_money_draw(bt_core *core, bt_view v) {
     bt_money *m = &core->money;
     int y = l->status+l->title;
     char amount[24];
-    snprintf(amount, sizeof(amount), BT_STR_MONEY_TK, m->amount);
+    snprintf(amount, sizeof(amount), bt_local(ui->canvas.text, BT_STR_MONEY_TK), m->amount);
     const char *title = bt_money_name(v);
     if (v.screen == BT_PIN) title = BT_STR_MONEY_PRETEND;
     if (v.screen == BT_CONFIRM && l->small) title = BT_STR_MONEY_REVIEW;
@@ -203,7 +203,7 @@ void bt_money_draw(bt_core *core, bt_view v) {
                                   bt_icon_shield_warning_22};
         for (int i = 0; i < 3; ++i) {
             char row[64];
-            snprintf(row, sizeof(row), "%d  %s", i+1, bt_money_items[i]);
+            snprintf(row, sizeof(row), "%d  %s", i+1, bt_local(ui->canvas.text, bt_money_items[i]));
             bt_row(ui, y, row, NULL, (bt_icon){icons[i],l->icon}, false, v.focus == i);
             y += l->home_row;
         }

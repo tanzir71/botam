@@ -25,6 +25,14 @@
   "home.alarm_tomorrow": "Alarma mañana",
   "home.new_messages_short": "{n} mensajes",
   "key.torch_short": "Luz",
-  "key.names": "Agenda"
+  "key.names": "Agenda",
+  "demo.home": "Inicio",
+  "demo.caller": "Mamá",
+  "demo.date": "Vie 18 diciembre",
+  "demo.date_short": "Vie 18 diciembre",
+  "demo.warning": "Alerta 3",
+  "demo.warning_short": "Alerta 3",
+  "flow.short": "# Silencio",
+  "safe.quick": "Atajo"
  }
 }

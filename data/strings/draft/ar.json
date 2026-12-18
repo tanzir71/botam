@@ -22,6 +22,14 @@
   "menu.settings": "الإعدادات",
   "home.missed": "{name}، مكالمة فائتة",
   "home.new_messages": "رسائل جديدة: {n}",
-  "home.alarm_tomorrow": "منبه الغد"
+  "home.alarm_tomorrow": "منبه الغد",
+  "demo.home": "الرئيسية",
+  "demo.caller": "أمي",
+  "demo.date": "الجمعة 18 ديسمبر",
+  "demo.date_short": "الجمعة 18 ديسمبر",
+  "demo.warning": "تنبيه 3",
+  "demo.warning_short": "تنبيه 3",
+  "flow.short": "# صامت",
+  "safe.quick": "اختصار"
  }
 }

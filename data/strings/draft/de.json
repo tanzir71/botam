@@ -24,6 +24,14 @@
   "home.new_messages": "{n} neue Nachrichten",
   "home.alarm_tomorrow": "Wecker morgen",
   "home.new_messages_short": "{n} neue SMS",
-  "key.names": "Namen"
+  "key.names": "Namen",
+  "demo.home": "Start",
+  "demo.caller": "Mama",
+  "demo.date": "Fr 18. Dezember",
+  "demo.date_short": "Fr 18. Dezember",
+  "demo.warning": "Warnung 3",
+  "demo.warning_short": "Warnung 3",
+  "flow.short": "# Leise",
+  "safe.quick": "Kurzwahl"
  }
 }

@@ -32,6 +32,11 @@ A language counts as supported when a native speaker has read the strings throug
 
 ## Typing
 
+Day 6 simulator scope: Arabic and Urdu labels use right-to-left shaping,
+with ASCII runs kept in order. The sample labels have one base direction.
+Embedding controls, arbitrary mixed-script input and dictionary-based Thai
+breaks remain untested. English is the fallback beyond the draft screens.
+
 | Language | Map | State |
 |---|---|---|
 | English and other Latin | [latin.json](../data/keymaps/latin.json) | Accents come from the word list: c, o, t, e offers côté |

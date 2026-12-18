@@ -3,6 +3,13 @@
 #include "ui/ui.h"
 
 typedef struct {
+    uint8_t *labels;
+    unsigned errors;
+    uint8_t serial, current;
+} bt_audit;
+
+typedef struct {
+    bt_audit *audit;
     uint16_t *pixels;
     int w, h;
     bool dirty[400];

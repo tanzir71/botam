@@ -19,7 +19,7 @@ target_include_directories(bt_fonts PUBLIC "${deps}" build)
 target_compile_options(bt_fonts PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions;-fno-rtti>)
 add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 include_directories(core/include core/src)
-add_library(botam STATIC core/src/core.c core/src/sun.c core/src/apps/home.c
+add_library(botam STATIC "${deps}/strings.c" core/src/core.c core/src/sun.c core/src/apps/home.c
             core/src/apps/brand.c core/src/apps/calls.c
             core/src/apps/messages.c core/src/apps/write.c core/src/apps/money.c
             core/src/apps/bangla.c
@@ -30,7 +30,7 @@ add_library(botam STATIC core/src/core.c core/src/sun.c core/src/apps/home.c
             core/src/text/arena.c core/src/text/text.c core/src/text/phonetic.c core/src/gfx/gfx.c
             core/src/ui/layout.c core/src/ui/keys.c core/src/ui/theme.c core/src/ui/parts.c)
 target_link_libraries(botam PUBLIC bt_fonts m)
-add_library(bt_sim STATIC ports/sim/sim.c ports/sim/store.c)
+add_library(bt_sim STATIC ports/sim/sim.c ports/sim/store.c "${deps}/preview_fonts.c")
 target_include_directories(bt_sim PUBLIC ports/sim)
 target_link_libraries(bt_sim PUBLIC botam)
 enable_testing()
@@ -53,6 +53,9 @@ else()
     target_include_directories(sim_test PRIVATE tests/port)
     target_link_libraries(sim_test PRIVATE bt_sim)
     add_test(NAME simulator COMMAND sim_test)
+    add_executable(walk tests/core/walk.c)
+    target_link_libraries(walk PRIVATE bt_sim)
+    add_test(NAME walk COMMAND walk)
     set_tests_properties(simulator PROPERTIES WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
     add_test(NAME text COMMAND text_test)
     add_executable(fixtures tests/core/fixtures.c)

@@ -120,7 +120,7 @@ void bt_about(bt_core *core, bt_view v) {
     bt_title(ui, l->small ? BT_STR_DEMO_ABOUT : BT_STR_ABOUT_TITLE, NULL);
     int count = l->list / l->row_two;
     int first = v.focus < count ? 0 : v.focus - count + 1;
-    for (int i = first; i < 4 && i <= first + count; ++i) {
+    for (int i = first; i < 4 && i < first + count; ++i) {
         int y = l->status + l->title + (i - first)*l->row_two;
         bt_pair_row(ui, y, l->row_two, i+1, labels[i], detail[i], icons[i], i == v.focus);
     }

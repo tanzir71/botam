@@ -507,6 +507,7 @@ def bt_preview(site, pages, status, required):
     notices = [ROOT / "NOTICE", ROOT / "LICENSE", ROOT / "build/deps/HarfBuzz-COPYING",
                ROOT / "build/deps/HarfBuzz-COPYING.unicode", ROOT / "build/stb-LICENSE",
                ROOT / "build/Anek-OFL.txt", ROOT / "design/icons/LICENSE", out / "bn-credit.txt"]
+    notices.extend(sorted((ROOT / "build").glob("notosans*-OFL.txt")))
     write("try/licences.txt", "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
     bodies = read(ART / "phone-keys.json")
     phones = {}

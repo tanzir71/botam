@@ -22,6 +22,14 @@
   "menu.settings": "Cài đặt",
   "home.missed": "{name}, gọi nhỡ",
   "home.new_messages": "{n} tin nhắn mới",
-  "home.alarm_tomorrow": "Báo thức ngày mai"
+  "home.alarm_tomorrow": "Báo thức ngày mai",
+  "demo.home": "Trang chủ",
+  "demo.caller": "Mẹ",
+  "demo.date": "Thứ sáu 18 tháng 12",
+  "demo.date_short": "Thứ sáu 18 tháng 12",
+  "demo.warning": "Cảnh báo 3",
+  "demo.warning_short": "Cảnh báo 3",
+  "flow.short": "# Im lặng",
+  "safe.quick": "Phím tắt"
  }
 }

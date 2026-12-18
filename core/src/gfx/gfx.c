@@ -16,12 +16,21 @@ static uint16_t bt_blend(uint16_t a, uint16_t b, unsigned weight) {
 
 static void bt_blit(bt_canvas *c, int x, int y, int w, int h, uint16_t color,
                     const uint8_t *alpha, const uint16_t *src) {
+    bt_audit *a = c->audit;
+    if (a && a->current && (x < 0 || y < 0 || x+w > c->w || y+h > c->h))
+        ++a->errors;
     if (w <= 0 || h <= 0 || x >= c->w || y >= c->h || x <= -w || y <= -h) return;
     int end = w > c->w - x ? c->w : x + w;
     int bottom = h > c->h - y ? c->h : y + h;
     for (int j = y < 0 ? 0 : y; j < bottom; ++j) {
+        if (a && !alpha) memset(a->labels+j*c->w+(x < 0 ? 0 : x), 0, end-(x < 0 ? 0 : x));
         for (int i = x < 0 ? 0 : x; i < end; ++i) {
             size_t at = (size_t)(j - y) * w + i - x;
+            if (a && alpha && a->current && alpha[at] > 100) {
+                uint8_t *label = a->labels + j*c->w+i;
+                if (*label && *label != a->current) ++a->errors;
+                *label = a->current;
+            }
             uint16_t *p = c->pixels + j * c->w + i;
             uint16_t value = alpha ? bt_blend(*p, color, alpha[at]) : src ? src[at] : color;
             if (*p != value) {

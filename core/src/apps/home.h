@@ -61,6 +61,8 @@ typedef struct {
     int scroll;
 } bt_web;
 struct bt_core {
+    const char *const *languages;
+    const char *const *preview[14];
     const bt_port *port;
     bt_arena arena;
     bt_ui ui;
@@ -79,6 +81,8 @@ struct bt_core {
     bt_event queue[32];
     unsigned count;
 };
+void bt_language(bt_core *c, int language);
+void bt_large(bt_core *c, bool large);
 const char *bt_screen_name(bt_core *core);
 const char *bt_web_name(bt_core *c, bt_view v);
 void bt_web_draw(bt_core *c, bt_view v);

@@ -37,10 +37,11 @@ void bt_flow_home(bt_core *c) {
     const bt_layout *l = &ui->l;
     char end[16], line[64];
     bt_time_text(end, (642+f->end/60000)%1440);
-    snprintf(line, sizeof(line), BT_STR_FLOW_UNTIL, bt_mode_names[f->mode], end);
+    snprintf(line, sizeof(line), bt_local(ui->canvas.text, BT_STR_FLOW_UNTIL),
+             bt_local(ui->canvas.text, bt_mode_names[f->mode]), end);
     int y = l->status+l->home_clock;
     bt_row(ui, y, line, NULL, (bt_icon){0}, false, false);
-    snprintf(line, sizeof(line), BT_STR_FLOW_CALLS, f->missed);
+    snprintf(line, sizeof(line), bt_local(ui->canvas.text, BT_STR_FLOW_CALLS), f->missed);
     if (l->home_rows > 1)
         bt_row(ui, y+l->home_row, line, NULL, (bt_icon){0}, f->missed > 0, false);
     if (l->home_rows > 2)
@@ -144,7 +145,7 @@ void bt_flow_draw(bt_core *c, bt_view v) {
         bt_list_draw(ui, items, n, i, hint ? l->home_row : 0);
     } else switch (page) {
     case BT_DURATION:
-        snprintf(line, sizeof(line), BT_STR_FLOW_MINUTES, i);
+        snprintf(line, sizeof(line), bt_local(ui->canvas.text, BT_STR_FLOW_MINUTES), i);
         bt_readout(ui, line, BT_STR_FLOW_DURATION);
         middle = BT_STR_KEY_SAVE;
         break;
@@ -152,7 +153,7 @@ void bt_flow_draw(bt_core *c, bt_view v) {
         text = bt_sentences[r];
         left = f->enabled[r] ? BT_STR_DAY_OFF : BT_STR_DAY_ON;
         middle = BT_STR_KEY_CHANGE;
-        snprintf(line, sizeof(line), "< %s >", bt_days[f->days[r]]);
+        snprintf(line, sizeof(line), "< %s >", bt_local(ui->canvas.text, bt_days[f->days[r]]));
         hint = line;
         break;
     case BT_COST:

@@ -90,7 +90,8 @@ static void bt_inbox(bt_ui *ui, int focus, bool alert) {
         const char *body = i == BT_SCAM ? BT_STR_MSG_SCAM : bt_mail[i].body;
         int x = l->edge + l->meta.px + l->gap/2 + (l->icon ? l->icon + l->gap : 0);
         int w = l->w-x-l->edge;
-        char line[96];
+        body = bt_local(ui->canvas.text, body);
+        char line[256];
         if (bt_width(ui->canvas.text, l->sub, body) > w) {
             size_t n = bt_break(ui->canvas.text, l->sub, body, w, true);
             if (n < sizeof(line)-4) {

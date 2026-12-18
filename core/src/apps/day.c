@@ -73,7 +73,7 @@ static void bt_day_list(bt_core *c, bt_view v, const int *items) {
     for (int i = first; i < n && i < first+rows; ++i) {
         char line[96], time[16];
         int id = items[i], slot = id-BT_ALARM_EDIT;
-        snprintf(line, sizeof(line), "%d  %s", i-first+1, bt_titles[id]);
+        snprintf(line, sizeof(line), "%d  %s", i-first+1, bt_local(ui->canvas.text, bt_titles[id]));
         const char *right = NULL;
         if (slot >= 0 && slot < 3) {
             bt_time_text(time, c->day.minute[slot]*(slot == 2 ? 60 : 1));
@@ -128,7 +128,7 @@ void bt_day_draw(bt_core *c, bt_view v) {
         middle = i != 2 ? BT_STR_KEY_SAVE : d->due[i] ? NULL : BT_STR_KEY_START;
     } else if (v.screen == BT_RADIO || v.screen == BT_CARD) {
         int k = v.screen == BT_CARD;
-        if (k) snprintf(value, sizeof(value), BT_STR_DAY_SONG, d->track+1);
+        if (k) snprintf(value, sizeof(value), bt_local(ui->canvas.text, BT_STR_DAY_SONG), d->track+1);
         else snprintf(value, sizeof(value), "%d.%d", d->station/10, d->station%10);
         bt_readout(ui, value, k ? BT_STR_DAY_PICK : BT_STR_DAY_DIAL);
         middle = d->playing[k] ? BT_STR_DAY_PAUSE : BT_STR_DAY_PLAY;

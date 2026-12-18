@@ -22,6 +22,14 @@
   "menu.settings": "सेटिंग",
   "home.missed": "{name}, मिस्ड कॉल",
   "home.new_messages": "{n} नए संदेश",
-  "home.alarm_tomorrow": "कल का अलार्म"
+  "home.alarm_tomorrow": "कल का अलार्म",
+  "demo.home": "होम",
+  "demo.caller": "माँ",
+  "demo.date": "शुक्र 18 दिसंबर",
+  "demo.date_short": "शुक्र 18 दिसंबर",
+  "demo.warning": "चेतावनी 3",
+  "demo.warning_short": "चेतावनी 3",
+  "flow.short": "# शांत",
+  "safe.quick": "शॉर्टकट"
  }
 }

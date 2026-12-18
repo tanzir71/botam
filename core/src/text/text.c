@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #include "text.h"
+#include "words.h"
 #include "hb/hb.h"
 #include "stb_truetype.h"
 #include <string.h>
@@ -20,7 +21,10 @@ typedef struct {
 } bt_glyph;
 
 struct bt_text {
-    bt_face faces[3];
+    bt_face faces[8];
+    int face;
+    unsigned missing;
+    const char *const *table;
     hb_buffer_t *buffer;
     unsigned clock;
     bt_glyph cache[96 * 1024 / sizeof(bt_glyph)];
@@ -28,10 +32,34 @@ struct bt_text {
 
 void bt_text_end(bt_text *t) {
     if (!t) return;
-    for (int i = 0; i < 3; ++i) hb_font_destroy(t->faces[i].font);
+    for (int i = 0; i < 8; ++i) hb_font_destroy(t->faces[i].font);
     hb_buffer_destroy(t->buffer);
     bt_bind(NULL);
     bt_free(t);
+}
+
+void bt_translate(bt_text *t, const char *const *table) { t->table = table; }
+unsigned bt_missing(const bt_text *t) { return t->missing; }
+
+const char *bt_local(bt_text *t, const char *s) {
+    if (t && t->table && s)
+        for (int i = 0; i < BT_WORD_COUNT; ++i)
+            if (bt_english[i] == s) return t->table[i] ? t->table[i] : s;
+    return s;
+}
+
+bool bt_add_face(bt_text *t, int index, const unsigned char *bytes, size_t length) {
+    if (index < 3 || index >= 8 || t->faces[index].font) return false;
+    bt_face *f = &t->faces[index];
+    f->raster.userdata = t->faces[0].raster.userdata;
+    if (!stbtt_InitFont(&f->raster, bytes, 0)) return false;
+    hb_blob_t *blob = hb_blob_create((const char *)bytes, length, HB_MEMORY_MODE_READONLY,
+                                     NULL, NULL);
+    hb_face_t *face = hb_face_create(blob, 0);
+    hb_blob_destroy(blob);
+    f->font = hb_font_create(face);
+    hb_face_destroy(face);
+    return hb_face_get_glyph_count(hb_font_get_face(f->font)) != 0;
 }
 
 bt_text *bt_text_init(bt_arena *a) {
@@ -69,24 +97,42 @@ static bool bt_shape(bt_text *t, bt_style style, const char *s) {
     hb_buffer_reset(b);
     /* The process default language outlives a simulator arena. Always supply
      * the language of this run, including the mixed Latin/Bangla date. */
-    bool bn = false;
+    int index = style.weight;
+    hb_script_t script = HB_SCRIPT_LATIN;
     for (const unsigned char *p = (const unsigned char *)s; *p; ++p) {
-        if (*p == 0xe0 && (p[1] == 0xa6 || p[1] == 0xa7)) bn = true;
+        if (*p < 0x80 || (*p & 0xc0) == 0x80) continue;
+        if (*p == 0xe0 && (p[1] == 0xa6 || p[1] == 0xa7)) {
+            script = HB_SCRIPT_BENGALI;
+            index = style.weight;
+            break;
+        }
+        if (*p == 0xe0 && (p[1] == 0xa4 || p[1] == 0xa5)) {
+            index = 4; script = HB_SCRIPT_DEVANAGARI;
+        } else if (*p >= 0xd8 && *p <= 0xdb) {
+            index = 5; script = HB_SCRIPT_ARABIC;
+        } else if (*p == 0xe0 && (p[1] == 0xb8 || p[1] == 0xb9)) {
+            index = 6; script = HB_SCRIPT_THAI;
+        } else if (*p >= 0xe4 && *p <= 0xe9) {
+            index = 7; script = HB_SCRIPT_HAN;
+        } else if (*p == 0xd0 || *p == 0xd1) {
+            index = 3; script = HB_SCRIPT_CYRILLIC;
+        } else if (*p == 0xe1 || (*p >= 0xc3 && *p <= 0xc5)) index = 3;
     }
-    hb_language_t language = hb_language_from_string(bn ? "bn" : "en", 2);
+    t->face = t->faces[index].font ? index : style.weight;
+    hb_language_t language = hb_language_from_string(script == HB_SCRIPT_BENGALI ? "bn" : "en", 2);
     if (!language) return false;
     hb_buffer_set_language(b, language);
-    hb_buffer_set_script(b, bn ? HB_SCRIPT_BENGALI : HB_SCRIPT_LATIN);
-    hb_buffer_set_direction(b, HB_DIRECTION_LTR);
+    hb_buffer_set_script(b, script);
+    hb_buffer_set_direction(b, script == HB_SCRIPT_ARABIC ? HB_DIRECTION_RTL : HB_DIRECTION_LTR);
     hb_buffer_add_utf8(b, s, -1, 0, -1);
-    hb_font_t *font = t->faces[style.weight].font;
+    hb_font_t *font = t->faces[t->face].font;
     hb_font_set_scale(font, style.px * 64, style.px * 64);
     return hb_shape_full(font, b, NULL, 0, NULL) && hb_buffer_allocation_successful(b);
 }
 
 static void bt_draw_glyph(bt_text *t, bt_style style, unsigned glyph, int x, int y,
                           uint16_t ink, bt_paint paint, void *ctx) {
-    unsigned id = (style.weight << 24) | (style.px << 16) | glyph;
+    unsigned id = (t->face << 24) | (style.px << 16) | glyph;
     bt_glyph *g = t->cache;
     for (size_t i = 0; i < sizeof(t->cache) / sizeof(*g); ++i) {
         bt_glyph *item = &t->cache[i];
@@ -97,7 +143,7 @@ static void bt_draw_glyph(bt_text *t, bt_style style, unsigned glyph, int x, int
         }
         if (item->stamp < g->stamp) g = item;
     }
-    stbtt_fontinfo *f = &t->faces[style.weight].raster;
+    stbtt_fontinfo *f = &t->faces[t->face].raster;
     float scale = stbtt_ScaleForMappingEmToPixels(f, style.px);
     int w, h, dx, dy;
     uint8_t *mask = stbtt_GetGlyphBitmap(f, scale, scale, glyph, &w, &h, &dx, &dy);
@@ -110,19 +156,50 @@ static void bt_draw_glyph(bt_text *t, bt_style style, unsigned glyph, int x, int
     stbtt_FreeBitmap(mask, f->userdata);
 }
 
-int bt_run(bt_text *t, bt_style style, const char *s, int x, int baseline,
-           uint16_t ink, bt_paint paint, void *ctx) {
+static int bt_segment(bt_text *t, bt_style style, const char *s, int x, int baseline,
+                      uint16_t ink, bt_paint paint, void *ctx) {
     if (!bt_shape(t, style, s)) return 0;
     unsigned n;
     hb_glyph_info_t *info = hb_buffer_get_glyph_infos(t->buffer, &n);
     hb_glyph_position_t *pos = hb_buffer_get_glyph_positions(t->buffer, NULL);
     int advance = 0;
     for (unsigned i = 0; i < n; ++i) {
+        if (paint && !info[i].codepoint) ++t->missing;
         if (paint) bt_draw_glyph(t, style, info[i].codepoint, x + (advance + pos[i].x_offset
                                  + 32) / 64, baseline - pos[i].y_offset / 64, ink, paint, ctx);
         advance += pos[i].x_advance;
     }
     return (advance + 32) / 64;
+}
+
+bool bt_rtl(const char *s) {
+    for (const unsigned char *p = (const unsigned char *)s; p && *p; ++p)
+        if (*p >= 0xd8 && *p <= 0xdb) return true;
+    return false;
+}
+
+/* Simulator labels have one base direction. Preserve the order inside
+ * digit and Latin runs in Arabic and Urdu. No embedding controls. */
+int bt_run(bt_text *t, bt_style style, const char *s, int x, int baseline,
+           uint16_t ink, bt_paint paint, void *ctx) {
+    s = bt_local(t, s);
+    if (!bt_rtl(s) || strlen(s) >= 256)
+        return bt_segment(t, style, s, x, baseline, ink, paint, ctx);
+    size_t end = strlen(s);
+    int width = 0;
+    while (end) {
+        size_t start = end;
+        bool latin = (unsigned char)s[end-1] < 128;
+        while (start && ((unsigned char)s[start-1] < 128) == latin) {
+            --start;
+        }
+        char part[256];
+        memcpy(part, s+start, end-start);
+        part[end-start] = 0;
+        width += bt_segment(t, style, part, x+width, baseline, ink, paint, ctx);
+        end = start;
+    }
+    return width;
 }
 
 int bt_width(bt_text *t, bt_style style, const char *s) {

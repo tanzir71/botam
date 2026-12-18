@@ -242,6 +242,7 @@ static void bt_list(bt_core *core, bt_view v) {
 static int bt_lines(bt_ui *ui, int y, bt_style style, const char *text, int color) {
     const bt_layout *l = &ui->l;
     int w = l->w - l->edge*2, h = style.px + l->gap/2;
+    text = bt_local(ui->canvas.text, text);
     while (*text) {
         size_t n = bt_break(ui->canvas.text, style, text, w, false);
         char line[128];

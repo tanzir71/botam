@@ -22,6 +22,14 @@
   "menu.settings": "ตั้งค่า",
   "home.missed": "{name} ไม่ได้รับสาย",
   "home.new_messages": "ข้อความใหม่ {n}",
-  "home.alarm_tomorrow": "ปลุกพรุ่งนี้"
+  "home.alarm_tomorrow": "ปลุกพรุ่งนี้",
+  "demo.home": "หน้าหลัก",
+  "demo.caller": "แม่",
+  "demo.date": "ศุกร์ 18 ธันวาคม",
+  "demo.date_short": "ศุกร์ 18 ธันวาคม",
+  "demo.warning": "เตือนภัย 3",
+  "demo.warning_short": "เตือนภัย 3",
+  "flow.short": "# เงียบ",
+  "safe.quick": "ทางลัด"
  }
 }

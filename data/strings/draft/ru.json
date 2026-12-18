@@ -27,6 +27,14 @@
   "home.new_messages_short": "Новых: {n}",
   "home.alarm_tomorrow_short": "Будильник",
   "key.torch_short": "Свет",
-  "key.names": "Имена"
+  "key.names": "Имена",
+  "demo.home": "Главная",
+  "demo.caller": "Мама",
+  "demo.date": "Пт 18 декабря",
+  "demo.date_short": "Пт 18 декабря",
+  "demo.warning": "Тревога 3",
+  "demo.warning_short": "Тревога 3",
+  "flow.short": "# Тихо",
+  "safe.quick": "Быстро"
  }
 }

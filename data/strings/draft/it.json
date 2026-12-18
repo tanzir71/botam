@@ -23,6 +23,14 @@
   "home.missed": "{name}, persa",
   "home.new_messages": "{n} nuovi messaggi",
   "home.alarm_tomorrow": "Sveglia domani",
-  "key.names": "Nomi"
+  "key.names": "Nomi",
+  "demo.home": "Home",
+  "demo.caller": "Mamma",
+  "demo.date": "Ven 18 dicembre",
+  "demo.date_short": "Ven 18 dicembre",
+  "demo.warning": "Avviso 3",
+  "demo.warning_short": "Avviso 3",
+  "flow.short": "# Silenzioso",
+  "safe.quick": "Scelta rapida"
  }
 }

@@ -22,6 +22,14 @@
   "menu.settings": "سیٹنگز",
   "home.missed": "{name}، مس کال",
   "home.new_messages": "{n} نئے پیغامات",
-  "home.alarm_tomorrow": "کل کا الارم"
+  "home.alarm_tomorrow": "کل کا الارم",
+  "demo.home": "ہوم",
+  "demo.caller": "امی",
+  "demo.date": "جمعہ 18 دسمبر",
+  "demo.date_short": "جمعہ 18 دسمبر",
+  "demo.warning": "انتباہ 3",
+  "demo.warning_short": "انتباہ 3",
+  "flow.short": "# خاموش",
+  "safe.quick": "شارٹ کٹ"
  }
 }

@@ -27,9 +27,9 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 |---|---|---|---|
 | Signed-in view of five issue forms | GitHub in the owner's browser | Before inviting reports | Each template opens with its fields. Day 1 checked YAML, repository paths and sign-in redirects |
 | Chat preview without sending | Owner's chat composer | Before sharing | Title and picture match the page. Day 1 checked live metadata and all four preview images directly |
-| Font fallback, bidirectional text, script sheets and glyph order against `hb-shape` | C text test and the reference shaper | Day 6 | Compare all scripts and sizes, including Hindi, Urdu, Thai and Burmese. Day 2 exercised Latin and Bangla only |
+| Font fallback, bidirectional text, script sheets and glyph order against `hb-shape` | C text test and the reference shaper | Day 17 | Day 6 checked draft Home and Menu at both sizes. Compare all scripts, including mixed runs and Burmese, with native readers |
 | Device pack loading, signed fonts and invalid pack fallback | Pack tools and C tests | Day 9 | Damaged input falls back safely. Day 3 verifies the maker preview checksum in the browser; fonts are built in |
-| Web interruptions and remaining events | Simulator | Day 6 | Calls, storm, alarm and loss of charging have simulator controls. Repeat with open pages and add network changes with the port |
+| Remaining Web interruptions | Simulator and port | With Lens | Day 6 checked calls, storm and alarm on the offline sample. Repeat with charging changes and real network events |
 | Tasks 1–7 with people | T033 | Day 11 | Observe real participants, including their own Bangla messages. Day 5 only tested the controls |
 | Alarm and alert recovery, SOS delivery, sound and app locks | Port and device checks | Before enabling those services | Day 5 tests the visible interruption order, recall, snooze and cancellation within a session. Test wake, 24-hour retention, permissions, empty SOS lists and authentication on the target |
 | Routine engine, overlapping modes and next steps | T028 C fixtures and restart tests | M2 | Day 5 has editable screens and three simulated triggers. Test real scheduling, clock changes, reply caps, all handoffs and hostile input before connecting any service |
@@ -41,7 +41,7 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 | Physical mobile browsers and the optional SDL desktop window | Device check and native build | Day 17, or earlier on request | Press, hold and release work on real devices. Desktop touch emulation is a separate check |
 | Long list timing, clipping across all primitives and extended row contents | Native part tests | Day 17 | Under 5 ms for a focus move on 1,000 rows. No split glyphs or missing digits |
 | Compiler matrix and deliberate CI failures | Actions | Day 17 | Show a warning, bad fixture and oversized phone build each fail. Keep size output in the job log; no automatic comments |
-| Both sizes, every screen, English and Bangla | The walk from T016 | Day 6 | No cut digit, no overlap |
+| Golden images and complete language walks | T016 and T017 | Day 17 | Day 6 walks English and Bangla at both primary sizes, both text sizes, day and night. Compare with the approved designs and check other languages after review |
 | Budget | `tools/size_check.py` on the ARM build | Day 9, then on every phone build | 768 KB of code, 4 MB of heap at peak |
 | Languages: Home and Menu in all 16 at both sizes | The same walk | Before any product turns one on | No cut word. Right to left mirrors rows, not softkeys |
 | Other sizes: 128x128, 176x220, 240x240, 320x240 | The same walk | Before a maker uses one | No cut digit, no overlap, focus always visible |

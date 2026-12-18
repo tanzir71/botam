@@ -87,6 +87,8 @@ def main():
     source = bt_fetch("anek.ttf", anek + "AnekBangla%5Bwdth,wght%5D.ttf",
                       "8b4ec2eaf7400ea9903718a4addf3135475292e6e0b04db7735d0f999289d919")
     bt_fonts(source)
+    from preview_fonts import bt_preview_fonts
+    bt_preview_fonts(OUT, bt_fetch, RAW + f"google/fonts/{ANEK}/ofl/")
 
 
 if __name__ == "__main__":

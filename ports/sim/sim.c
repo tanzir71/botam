@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #include "sim.h"
 #include "apps/home.h"
+#include "words.h"
+#include "preview.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -142,6 +144,22 @@ bt_sim *bt_sim_open(int w, int h) {
     }
     bt_core_step(s->core);
     s->core->web.demo = true;
+    s->core->languages = bt_languages;
+    for (int i = 0; i < 14; ++i) s->core->preview[i] = bt_preview[i];
+#define BT_FACE(n) do { \
+    extern const unsigned char bt_font_##n[]; \
+    extern const size_t bt_font_len_##n; \
+    if (!bt_add_face(s->core->ui.canvas.text, n, bt_font_##n, bt_font_len_##n)) { \
+        bt_sim_close(s); \
+        return NULL; \
+    } \
+} while (0)
+    BT_FACE(3);
+    BT_FACE(4);
+    BT_FACE(5);
+    BT_FACE(6);
+    BT_FACE(7);
+#undef BT_FACE
     return s;
 }
 
@@ -217,7 +235,9 @@ int bt_sim_scam(bt_sim *s) {
     bt_msg_scam(s->core);
     return 0;
 }
-const char *bt_sim_title(bt_sim *sim) { return bt_screen_name(sim->core); }
+const char *bt_sim_title(bt_sim *sim) {
+    return bt_local(sim->core->ui.canvas.text, bt_screen_name(sim->core));
+}
 
 uint8_t *bt_sim_logo(bt_sim *s) { return s->core->brand.mask; }
 

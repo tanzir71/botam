@@ -47,11 +47,27 @@ resets the simulated phone, including drafts and learned words.
   controls. The calculator adds and subtracts. Notes holds one short draft.
 - Enter, 9 opens Settings. The first item is About. Use its left softkey for
   licences. Up from the first item opens the last row, First setup. The
-  language choice sets input for empty messages. The interface stays in
-  English. The demo lock is an extra Open prompt and provides no security.
+  language choice also sets input for empty messages. The demo lock is an
+  extra Open prompt and provides no security.
 - Hold 5 for three seconds outside calls and text or number entry. Cancel
   with E during the countdown. This cannot contact anyone. A storm covers
   the call, alarm or SOS. Enter dismisses it. In Messages press # to reread.
+
+## Web and languages
+
+Enter, 4, 1 opens an offline sample. Choose a simulated server to see the
+Padma Bridge page. Use the arrows to move, Enter to follow a link and Q for
+text only. Enter stops loading. In the address editor, * inserts `www.` and
+# inserts `.com`. Only `bridge.example` opens. Nothing goes to a server.
+
+Enter, 9, 3 opens Language. Use Up or Down, then Enter and Esc. English and
+Bangla cover the interface. Fourteen draft languages preview Home, Menu and
+their softkeys in the simulator only. In Settings, move down five times for
+Text size or six for Night colours. Press Enter, Right and Enter to enable.
+
+Run `python3 tools/fonts.py` again after changing the draft scripts. It
+checks the downloads and subsets Anek and Noto for the simulator. Run
+`build/sim/walk` after the native build to repeat the layout checks.
 
 ## Quiet and routines
 

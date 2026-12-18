@@ -56,14 +56,25 @@ void bt_clock(bt_ui *ui, const char *time, const char *date, const char *rise, c
 
 void bt_label(bt_ui *ui, int x, int y, int w, int h, bt_style style, const char *s,
               bt_align align, int color) {
-    if (!s || !s[0] || w <= 0) return;
+    if (!s || !s[0]) return;
     bt_canvas *c = &ui->canvas;
     int width = bt_width(c->text, style, s);
-    if (width > w) return;
+    while (width > w && style.px > 8) {
+        --style.px;
+        width = bt_width(c->text, style, s);
+    }
+    if (width > w || !width || y < 0 || y+h > c->h) {
+        if (c->audit) ++c->audit->errors;
+        if (width > w) return;
+    }
     if (align == BT_MIDDLE) x += (w - width) / 2;
     if (align == BT_RIGHT) x += w - width;
     int base = y + (h * 100 + style.px * 66 + 100) / 200;
+    /* Thai tone marks may stack above a vowel in the status line. */
+    if (!y && strstr(bt_local(c->text, s), "\xe0\xb8")) base += 2;
+    if (c->audit) c->audit->current = ++c->audit->serial;
     bt_run(c->text, style, s, x, base, ui->color[color], bt_mask, c);
+    if (c->audit) c->audit->current = 0;
 }
 
 void bt_status(bt_ui *ui, bool home, const char *title, const char *time) {
@@ -115,6 +126,7 @@ int bt_wrap(bt_ui *ui, int top, int bottom, const char *text, bt_style style, in
             int skip, bool paint) {
     const bt_layout *l = &ui->l;
     int count = 0, width = l->w - 2*l->edge, h = style.px + l->gap/2;
+    text = bt_local(ui->canvas.text, text);
     while (*text) {
         char line[256];
         size_t n = bt_break(ui->canvas.text, style, text, width, false);
@@ -148,9 +160,10 @@ void bt_softkeys(bt_ui *ui, const char *left, const char *middle, const char *ri
     int h = l->softkey, y = l->h - h, w = l->w;
     bt_rect(&ui->canvas, 0, y, w, h, ui->color[BT_BG_SCREEN]);
     bt_rect(&ui->canvas, 0, y, w, 1, ui->color[BT_LINE_HAIR]);
-    bt_label(ui, l->edge, y, w / 3, h, l->soft, left, BT_LEFT, BT_TEXT_PRIMARY);
-    bt_label(ui, 0, y, w, h, l->centre, middle, BT_MIDDLE, BT_TEXT_PRIMARY);
-    bt_label(ui, 0, y, w - l->edge, h, l->soft, right, BT_RIGHT, BT_TEXT_PRIMARY);
+    int side = w/3;
+    bt_label(ui, 1, y, side-2, h, l->soft, left, BT_LEFT, BT_TEXT_PRIMARY);
+    bt_label(ui, side, y, w-2*side, h, l->centre, middle, BT_MIDDLE, BT_TEXT_PRIMARY);
+    bt_label(ui, w-side, y, side-2, h, l->soft, right, BT_RIGHT, BT_TEXT_PRIMARY);
 }
 
 void bt_tile(bt_ui *ui, int index, bool focus, bt_icon icon, const char *label) {
@@ -189,6 +202,8 @@ bool bt_row(bt_ui *ui, int y, const char *label, const char *time, bt_icon icon,
     bt_canvas *c = &ui->canvas;
     int ink = focus ? BT_TEXT_ON_FOCUS : BT_TEXT_PRIMARY;
     int h = l->home_row, x = l->edge, right = l->w - x;
+    label = bt_local(c->text, label);
+    bool rtl = bt_rtl(label);
     bt_rect(c, 0, y, l->w, h, ui->color[focus ? BT_BG_FOCUS : BT_BG_SCREEN]);
     if (l->icon && icon.mask) {
         bt_mask(c, x, y + (h - icon.size) / 2, icon.size, icon.size, icon.mask, ui->color[ink]);
@@ -202,20 +217,20 @@ bool bt_row(bt_ui *ui, int y, const char *label, const char *time, bt_icon icon,
     int available = right - x, width = bt_width(c->text, style, label);
     bool show = time && width + l->gap + bt_width(c->text, l->meta, time) <= available;
     if (show) {
-        bt_label(ui, x, y, available, h, l->meta, time, BT_RIGHT,
+        bt_label(ui, x, y, available, h, l->meta, time, rtl ? BT_LEFT : BT_RIGHT,
                  focus ? BT_TEXT_ON_FOCUS_SOFT : BT_TEXT_SECONDARY);
     }
     if (width > available) style = l->sub;
     if (bt_width(c->text, style, label) > available) style = l->meta;
-    if (bt_width(c->text, style, label) > available) {
+    if (!rtl && bt_width(c->text, style, label) > available && h >= 2*style.px) {
         size_t n = bt_break(c->text, style, label, available, false);
-        char first[BT_MAX_NUMBER + 1];
+        char first[256];
         if (!n || n >= sizeof(first)) return false;
         memcpy(first, label, n);
         first[n] = 0;
         bt_label(ui, x, y, available, h / 2, style, first, BT_LEFT, ink);
         bt_label(ui, x, y + h / 2, available, h / 2, style, label + n, BT_LEFT, ink);
-    } else bt_label(ui, x, y, available, h, style, label, BT_LEFT, ink);
+    } else bt_label(ui, x, y, available, h, style, label, rtl ? BT_RIGHT : BT_LEFT, ink);
     return show;
 }
 
@@ -243,7 +258,7 @@ void bt_options(bt_ui *ui, const char *const *items, int count, int focus) {
     for (int i = 0; i < visible; ++i) {
         int y = l->h - l->softkey - (visible - i) * l->home_row;
         char row[128];
-        const char *label = items[first+i];
+        const char *label = bt_local(ui->canvas.text, items[first+i]);
         if (count > 1 && count <= 4) {
             snprintf(row, sizeof(row), "%d  %s", i+1, label);
             label = row;

@@ -22,6 +22,14 @@
   "menu.settings": "Setelan",
   "home.missed": "{name}, tak terjawab",
   "home.new_messages": "{n} pesan baru",
-  "home.alarm_tomorrow": "Alarm besok"
+  "home.alarm_tomorrow": "Alarm besok",
+  "demo.home": "Beranda",
+  "demo.caller": "Ibu",
+  "demo.date": "Jum 18 Desember",
+  "demo.date_short": "Jum 18 Desember",
+  "demo.warning": "Peringatan 3",
+  "demo.warning_short": "Peringatan 3",
+  "flow.short": "# Senyap",
+  "safe.quick": "Pintasan"
  }
 }

@@ -22,6 +22,14 @@
   "menu.settings": "Mipangilio",
   "home.missed": "{name}, hukupokea",
   "home.new_messages": "Ujumbe mpya {n}",
-  "home.alarm_tomorrow": "Kengele kesho"
+  "home.alarm_tomorrow": "Kengele kesho",
+  "demo.home": "Mwanzo",
+  "demo.caller": "Mama",
+  "demo.date": "Iju 18 Desemba",
+  "demo.date_short": "Iju 18 Desemba",
+  "demo.warning": "Tahadhari 3",
+  "demo.warning_short": "Tahadhari 3",
+  "flow.short": "# Kimya",
+  "safe.quick": "Njia fupi"
  }
 }
