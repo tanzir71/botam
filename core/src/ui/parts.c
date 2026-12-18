@@ -69,6 +69,7 @@ void bt_label(bt_ui *ui, int x, int y, int w, int h, bt_style style, const char 
     }
     if (align == BT_MIDDLE) x += (w - width) / 2;
     if (align == BT_RIGHT) x += w - width;
+    if (ui->read_label) ui->read_label(ui->reader, bt_local(c->text, s));
     int base = y + (h * 100 + style.px * 66 + 100) / 200;
     /* Thai tone marks may stack above a vowel in the status line. */
     if (!y && strstr(bt_local(c->text, s), "\xe0\xb8")) base += 2;

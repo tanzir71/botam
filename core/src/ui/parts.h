@@ -6,6 +6,8 @@ typedef struct {
     bt_canvas canvas;
     bt_layout l;
     uint16_t color[BT_COLORS], sky;
+    void (*read_label)(void *ctx, const char *text);
+    void *reader;
 } bt_ui;
 
 typedef struct { const uint8_t *mask; int size; } bt_icon;

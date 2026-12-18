@@ -41,7 +41,7 @@ if(EMSCRIPTEN)
     target_link_libraries(phone PRIVATE bt_sim)
     target_link_options(phone PRIVATE --no-entry -sMODULARIZE=1 -sEXPORT_NAME=Botam
         -sENVIRONMENT=web -sFILESYSTEM=0 -sABORTING_MALLOC=0
-        "-sEXPORTED_FUNCTIONS=_bt_sim_open,_bt_sim_close,_bt_sim_key,_bt_sim_step,_bt_sim_pixels,_bt_sim_title,_bt_sim_brand,_bt_sim_start,_bt_sim_logo,_bt_sim_ring,_bt_sim_scam,_bt_sim_demo,_bt_sim_words,_bt_sim_install"
+        "-sEXPORTED_FUNCTIONS=_bt_sim_open,_bt_sim_close,_bt_sim_key,_bt_sim_step,_bt_sim_pixels,_bt_sim_title,_bt_sim_brand,_bt_sim_start,_bt_sim_logo,_bt_sim_ring,_bt_sim_scam,_bt_sim_demo,_bt_sim_words,_bt_sim_install,_bt_sim_enable_reader,_bt_sim_read,_bt_sim_language"
         "-sEXPORTED_RUNTIME_METHODS=cwrap,UTF8ToString")
 else()
     add_executable(bt_native ports/sim/main.c)

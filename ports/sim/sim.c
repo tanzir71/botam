@@ -118,6 +118,58 @@ static int bt_route_set(void *ctx, bt_route route) {
 }
 static int bt_torch(void *ctx, int on) { ((bt_sim *)ctx)->torch = on; return BT_OK; }
 
+static void bt_browser_key(void *ctx, uint64_t ms, bt_action action, bt_key key) {
+    bt_sim *s = ctx;
+    if (action == BT_HOLD && key == BT_KEY_STAR) {
+        s->read_requested = true;
+        return;
+    }
+    bt_handle(s->core, ms, action, key);
+    if (s->core->messages.reading) {
+        s->core->messages.reading = false;
+        s->read_requested = true;
+    }
+}
+
+static void bt_say_label(void *ctx, const char *text) {
+    bt_sim *s = ctx;
+    size_t used = strlen(s->spoken), n = strlen(text);
+    if (!n || n + used + 2 > sizeof(s->spoken)) return;
+    if (used) s->spoken[used++] = '\n';
+    memcpy(s->spoken + used, text, n + 1);
+}
+
+int bt_sim_language(bt_sim *s) { return s->core->safe.value[BT_LANGUAGE]; }
+
+/* Only a deliberate key hold, the reader command or the page button can
+ * request speech. No text is collected between requests. */
+char *bt_sim_read(bt_sim *s, int force) {
+    bt_core *c = s->core;
+    bt_view v = *bt_top(&c->stack);
+    if (!force && !s->read_requested) return NULL;
+    s->read_requested = false;
+    memset(s->spoken, 0, sizeof(s->spoken));
+    if (v.screen == BT_PIN || v.screen == BT_UNLOCK) return s->spoken;
+    bool overlay = c->calls.state || c->day.ringing || c->safe.sos ||
+                   c->safe.hint || c->safe.alert;
+    c->ui.read_label = bt_say_label;
+    c->ui.reader = s;
+    if (v.screen == BT_READER && !overlay) {
+        bt_read_message(&c->ui, v.focus);
+    } else {
+        bt_say_label(s, bt_sim_title(s));
+        /* The menu title already names the focused tile, including on the
+         * smallest phone where there is no space to draw the other labels. */
+        if (v.screen != BT_MENU || overlay) {
+            c->painted.screen = -1;
+            bt_render(c);
+        }
+    }
+    c->ui.read_label = NULL;
+    c->ui.reader = NULL;
+    return s->spoken;
+}
+
 bt_sim *bt_sim_open(int w, int h) {
     if (w < 128 || w > 320 || h < 128 || h > 400) return NULL;
     bt_sim *s = calloc(1, sizeof(*s));
@@ -161,6 +213,12 @@ bt_sim *bt_sim_open(int w, int h) {
     BT_FACE(7);
 #undef BT_FACE
     return s;
+}
+
+void bt_sim_enable_reader(bt_sim *s) {
+    s->core->messages.read_aloud = true;
+    s->core->keys.emit = bt_browser_key;
+    s->core->keys.ctx = s;
 }
 
 uint8_t *bt_sim_words(bt_sim *s) {

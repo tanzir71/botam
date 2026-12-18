@@ -147,6 +147,14 @@ static void bt_hint(bt_ui *ui, const bt_messages *m, int index, int y, int h) {
     }
 }
 
+void bt_read_message(bt_ui *ui, int index) {
+    if (!ui->read_label || index < 0 || index >= BT_MESSAGES) return;
+    ui->read_label(ui->reader, bt_local(ui->canvas.text, bt_mail[index].from));
+    if (index == BT_SCAM)
+        ui->read_label(ui->reader, bt_local(ui->canvas.text, BT_STR_MSG_REASON));
+    ui->read_label(ui->reader, bt_local(ui->canvas.text, bt_mail[index].body));
+}
+
 static void bt_reader(bt_core *core, int index) {
     bt_ui *ui = &core->ui;
     const bt_layout *l = &ui->l;
@@ -200,6 +208,7 @@ void bt_msg_draw(bt_core *core, bt_view v) {
     if (menu) {
         const char *items[] = {BT_STR_MSG_NEW, BT_STR_MSG_SHOW, BT_STR_KEY_REPLY,
                                BT_STR_FLOW_SET};
+        if (core->messages.read_aloud) items[1] = BT_STR_KEY_READ;
         int count = bt_mail[i].contact < 0 ? 2 : 3;
         if (i == 1) count = 4;
         if (i == 2) {

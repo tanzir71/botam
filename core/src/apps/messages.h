@@ -19,11 +19,12 @@ typedef struct {
     bt_choices learned;
     int recipient, taught, edge, scroll, max_scroll;
     uint64_t hint_until;
-    bool reading, blocked;
+    bool reading, blocked, read_aloud;
 } bt_messages;
 
 const char *bt_msg_name(bt_core *core, bt_view v);
 void bt_msg_draw(bt_core *core, bt_view v);
+void bt_read_message(bt_ui *ui, int index);
 void bt_msg_key(bt_core *core, uint64_t ms, bt_action action, bt_key key);
 void bt_msg_scam(bt_core *core);
 void bt_compose(bt_core *core, int recipient);
