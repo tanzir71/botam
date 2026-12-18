@@ -20,8 +20,14 @@ static bt_icon bt_symbol(int index, int size) {
     return (bt_icon){masks[row][index], size};
 }
 
+static bool bt_priority(bt_core *c, int page) {
+    return c->safe.alert || c->safe.sos || c->safe.hint ||
+           (!c->day.ringing && !c->calls.state && page >= BT_SETTINGS && page <= BT_UNLOCK);
+}
+
 const char *bt_screen_name(bt_core *core) {
     bt_view v = *bt_top(&core->stack);
+    if (bt_priority(core, v.screen)) return bt_safe_name(core, v.screen);
     if (core->day.ringing) return bt_day_name(core, v.screen);
     if (core->calls.state || v.screen >= BT_LOG) return bt_call_name(core, v);
     if (v.screen >= BT_CLOCK) return bt_day_name(core, v.screen);
@@ -78,6 +84,11 @@ void bt_render(bt_core *core) {
     bt_ui *ui = &core->ui;
     bt_view v = *bt_top(&core->stack);
     bt_view old = core->painted;
+    if (bt_priority(core, v.screen)) {
+        core->painted.screen = -1;
+        bt_safe_draw(core, v);
+        return;
+    }
     if (core->day.ringing || (!core->calls.state && v.screen >= BT_CLOCK && v.screen < BT_LOG)) {
         core->painted.screen = -1;
         bt_clear_screen(ui);
@@ -132,6 +143,10 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
     bt_stack *s = &core->stack;
     bt_view *v = bt_top(s);
     const bt_port *p = core->port;
+    if (bt_safe_key(core, v, key, action, ms)) {
+        core->redraw = true;
+        return;
+    }
     if (core->day.ringing || (!core->calls.state && v->screen >= BT_CLOCK && v->screen < BT_LOG)) {
         bt_day_key(core, key, action, ms);
         core->redraw = true;
@@ -168,7 +183,8 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
         else return;
     } else if (key == BT_KEY_SOFT_RIGHT) bt_pop(s);
     else if (v->screen == BT_ABOUT) {
-        if (key == BT_KEY_DOWN || key == BT_KEY_UP)
+        if (key == BT_KEY_SOFT_LEFT) bt_push(s, BT_LICENCES, 0);
+        else if (key == BT_KEY_DOWN || key == BT_KEY_UP)
             v->focus = bt_move(v->focus, key == BT_KEY_DOWN ? 1 : -1, 4);
         else if (key == BT_KEY_CENTRE || (key >= BT_KEY_1 && key <= BT_KEY_4)) {
             if (key != BT_KEY_CENTRE) v->focus = key - BT_KEY_1;
@@ -177,10 +193,10 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
     } else if (v->screen == BT_MENU || v->screen == BT_OPTIONS) {
         if (key == BT_KEY_CENTRE || (key >= BT_KEY_1 && key <= BT_KEY_9)) {
             if (key != BT_KEY_CENTRE) v->focus = key - BT_KEY_1;
-            if (v->focus == 8) bt_push(s, BT_ABOUT, 0);
+            if (v->focus == 8) bt_push(s, BT_SETTINGS, 0);
             else if (v->focus == 0) bt_push(s, BT_LOG, 0);
-            else if (v->focus == 1) bt_push(s, BT_INBOX, 0);
-            else if (v->focus == 4) bt_push(s, BT_MONEY, 0);
+            else if (v->focus == 1) bt_safe_open(core, BT_INBOX);
+            else if (v->focus == 4) bt_safe_open(core, BT_MONEY);
             else if (v->focus >= 5) bt_day_open(core, v->focus == 5 ? BT_AUDIO :
                                                 v->focus == 6 ? BT_CLOCK : BT_TOOLS);
             else if (v->focus == 2) {

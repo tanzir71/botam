@@ -5,7 +5,8 @@
   "heading": "Start at Home",
   "steps": [
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
-   "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact, 5 for Money or 9 for About.",
+   "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact, 5 for Money or 9 for Settings. In Settings, press 1 for About.",
+   "Hold 5 for three seconds to try SOS. Press the right softkey to cancel. The drill cannot call or text anyone. Press the centre key to stop an alarm or dismiss a storm warning.",
    "In Messages, press the left softkey, then 1 to write to Amma. Try 4 twice for h, pause, then press 4 three times for i. Use * for symbols.",
    "Press # for বাংলা. Type 2 6 4 for আমি, then 0 for a space. Use the arrows to choose a word. Press the left softkey, then 1 for Spell it.",
    "Press the red key to end a call. Press it again to return Home.",
@@ -58,12 +59,12 @@
    {
     "text": "The alarm rings at 5:15",
     "scenario": "alarm",
-    "ready": false
+    "ready": true
    },
    {
     "text": "A storm warning arrives",
     "scenario": "storm",
-    "ready": false
+    "ready": true
    }
   ]
  },
@@ -179,7 +180,7 @@
     "ready": true
    },
    {
-    "press": "Centre, then 9",
+    "press": "Centre, 9, then 1",
     "happens": "About shows the name you chose",
     "why": "A maker can see its own model on the screen",
     "ready": true

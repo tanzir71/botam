@@ -66,7 +66,7 @@ def bt_tokens():
     lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
     for key, word in words.items():
         if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.",
-                           "msg.", "hint.", "write.", "money.", "day.", "sos.")):
+                           "msg.", "hint.", "write.", "money.", "day.", "sos.", "safe.", "look.")):
             text = word.format(name=words["demo.caller"], n=2, sim=words["demo.carrier"],
                                provider=words["msg.provider"])
             define("str_" + key, json.dumps(text, ensure_ascii=False))
@@ -78,6 +78,11 @@ def bt_tokens():
     chars = list(dict.fromkeys(marks + "".join(bn["romans"])))
     lines.append("static const char *const bt_alphabet[] = {" +
                  ", ".join(json.dumps(c, ensure_ascii=False) for c in chars) + "};")
+    pairs = json.loads((ROOT / "data/themes.json").read_text(encoding="utf8"))["themes"]
+    lines.append("static const unsigned bt_pairs[][2] = {" + ",".join(
+        "{0x%s,0x%s}" % (p["ink"][1:], p["mark"][1:]) for p in pairs) + "};")
+    lines.append("static const char *const bt_pair_names[] = {" +
+                 ",".join(json.dumps(p["name"]["en"]) for p in pairs) + "};")
     (OUT / "words.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

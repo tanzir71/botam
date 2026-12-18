@@ -268,6 +268,50 @@ static int bt_check_clock(bt_sim *s) {
     return 0;
 }
 
+static void bt_hold_key(bt_sim *s, bt_key key, unsigned ms) {
+    bt_sim_step(s, s->clock+10, key, 0);
+    bt_sim_step(s, s->clock+ms, key, 1);
+}
+
+static int bt_check_safety(bt_sim *s) {
+    bt_core *c = s->core;
+    bt_hold_key(s, BT_KEY_5, 1500);
+    if (c->safe.sos || c->safe.hint) return 1;
+    bt_sim_step(s, s->clock+10, BT_KEY_5, 0);
+    bt_sim_step(s, s->clock+1000, 0, 0);
+    if (!c->safe.hint) return 1;
+    bt_sim_step(s, s->clock+2000, BT_KEY_5, 1);
+    if (c->safe.sos != 1 || c->safe.seconds != 3) return 1;
+    bt_sim_demo(s, 2);
+    bt_sim_step(s, s->clock+4000, 0, 0);
+    if (strcmp(bt_sim_title(s), BT_STR_SAFE_ALERT)) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_SOFT_RIGHT);
+    if (c->safe.sos || c->calls.state || c->stack.depth) return 1;
+    if (bt_sim_ring(s, 0) != BT_OK) return 1;
+    bt_sim_step(s, s->clock, 0, 0);
+    bt_sim_demo(s, 2);
+    bt_press(s, BT_KEY_CALL);
+    if (!c->safe.alert || s->call != BT_CALL_INCOMING) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (c->safe.alert || s->call != BT_CALL_INCOMING) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_hold_key(s, BT_KEY_5, 3100);
+    if (c->safe.sos || s->call != BT_CALL_ACTIVE) return 1;
+    bt_press(s, BT_KEY_END);
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_2);
+    bt_press(s, BT_KEY_HASH);
+    if (!c->safe.alert) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_compose(c, 0);
+    bt_hold_key(s, BT_KEY_5, 3100);
+    if (c->safe.sos) return 1;
+    bt_press(s, BT_KEY_END);
+    puts("SOS hold and cancel, typing and call exclusions, storm priority and recall: OK");
+    return 0;
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -303,6 +347,7 @@ int main(void) {
         if (bt_check_money(s)) return 1;
         if (bt_check_typing(s)) return 1;
         if (bt_check_clock(s)) return 1;
+        if (bt_check_safety(s)) return 1;
         bt_sim_close(s);
     }
     return 0;

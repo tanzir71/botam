@@ -78,11 +78,12 @@ uint32_t bt_msg_tick(bt_core *core, uint64_t now, uint32_t next) {
     return next;
 }
 
-static void bt_inbox(bt_ui *ui, int focus) {
+static void bt_inbox(bt_ui *ui, int focus, bool alert) {
     const bt_layout *l = &ui->l;
     char pos[24];
     snprintf(pos, sizeof(pos), BT_STR_MSG_AT, focus+1, BT_MESSAGES);
-    bt_page_title(ui, BT_STR_MENU_MESSAGES, l->small ? BT_STR_DEMO_CLOCK : pos);
+    bt_page_title(ui, BT_STR_MENU_MESSAGES, alert ? BT_STR_SAFE_RECALL :
+                  l->small ? BT_STR_DEMO_CLOCK : pos);
     int count = l->list/l->row_two, first = focus < count ? 0 : focus-count+1;
     for (int i = first; i < first+count && i < BT_MESSAGES; ++i) {
         int y = l->status + l->title + (i-first)*l->row_two;
@@ -167,6 +168,7 @@ static void bt_reader(bt_core *core, int index) {
     y += l->gap/2;
     bt_style style = l->small ? (scam ? l->meta : (bt_style)BT_SMALL_TYPE_BODY)
                              : (bt_style)BT_MAIN_TYPE_READER;
+    if (core->safe.value[BT_SIZE_VIEW] && !scam) style.px += 2;
     int lines = bt_wrap(ui, y, bottom-hint, body, style, BT_TEXT_PRIMARY, m->scroll, true);
     int visible = (bottom-hint-y)/(style.px+l->gap/2);
     m->max_scroll = lines > visible ? lines-visible : 0;
@@ -192,7 +194,7 @@ void bt_msg_draw(bt_core *core, bt_view v) {
     bool menu = v.screen == BT_MSG_OPTIONS;
     bt_view page = menu ? core->stack.views[core->stack.depth-1] : v;
     int i = page.focus;
-    if (page.screen == BT_INBOX) bt_inbox(ui, i);
+    if (page.screen == BT_INBOX) bt_inbox(ui, i, core->safe.saved);
     else bt_reader(core, i);
     if (menu) {
         const char *items[] = {BT_STR_MSG_NEW, BT_STR_MSG_SHOW, BT_STR_KEY_REPLY};

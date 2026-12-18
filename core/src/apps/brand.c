@@ -124,5 +124,6 @@ void bt_about(bt_core *core, bt_view v) {
         int y = l->status + l->title + (i - first)*l->row_two;
         bt_pair_row(ui, y, l->row_two, i+1, labels[i], detail[i], icons[i], i == v.focus);
     }
-    bt_softkeys(ui, NULL, BT_STR_KEY_OPEN, BT_STR_KEY_BACK);
+    bt_softkeys(ui, l->small ? BT_STR_KEY_MORE : BT_STR_SAFE_LICENCES,
+                BT_STR_KEY_OPEN, BT_STR_KEY_BACK);
 }

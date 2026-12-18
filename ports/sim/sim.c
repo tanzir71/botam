@@ -191,6 +191,19 @@ uint32_t bt_sim_step(bt_sim *s, unsigned ms, int key, int up) {
 }
 
 uint16_t *bt_sim_pixels(bt_sim *sim) { return sim->screen; }
+int bt_sim_demo(bt_sim *s, int kind) {
+    bt_core *c = s->core;
+    if (kind == 1) {
+        if (!c->day.ringing) {
+            c->day.ringing = 1;
+            c->day.show_time = 315;
+        }
+    } else if (kind == 2) c->safe.alert = c->safe.saved = true;
+    else return -1;
+    memset(c->keys.held, 0, sizeof(c->keys.held));
+    c->redraw = true;
+    return 0;
+}
 int bt_sim_scam(bt_sim *s) {
     if (s->call && s->call != BT_CALL_ENDED) return -1;
     if (s->core->messages.blocked) return -2;

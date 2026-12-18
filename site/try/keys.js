@@ -177,10 +177,12 @@ async function bt_preview() {
         // Home is already available. Replace the first frame at the next paint.
         replay(true);
         for (const button of root.querySelectorAll("[data-event]")) {
-            if (!["missed-call", "unknown", "scam-text"].includes(button.dataset.event)) continue;
+            const demo = ["alarm", "storm"].indexOf(button.dataset.event) + 1;
+            if (!demo && !["missed-call", "unknown", "scam-text"].includes(button.dataset.event)) continue;
             button.onclick = () => {
                 step();
-                const result = button.dataset.event === "scam-text" ? wasm._bt_sim_scam(sim) :
+                const result = demo ? wasm._bt_sim_demo(sim, demo) :
+                    button.dataset.event === "scam-text" ? wasm._bt_sim_scam(sim) :
                     wasm._bt_sim_ring(sim, Number(button.dataset.event === "unknown"));
                 note.textContent = result ? (result === -1 ? config.busy : config.blocked) : "";
                 step();

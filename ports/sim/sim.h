@@ -38,5 +38,6 @@ uint8_t *bt_sim_logo(bt_sim *s);
 void bt_sim_start(bt_sim *s, int minute, int year, int month, int day, int elapsed);
 int bt_sim_ring(bt_sim *s, int unknown);
 int bt_sim_scam(bt_sim *s);
+int bt_sim_demo(bt_sim *s, int kind);
 uint8_t *bt_sim_words(bt_sim *s);
 int bt_sim_install(bt_sim *s, size_t len);

@@ -267,12 +267,12 @@ static void bt_dial_screen(bt_ui *ui, const bt_calls *c, int focus) {
     bt_softkeys(ui, NULL, BT_STR_KEY_CALL, BT_STR_KEY_CLEAR);
 }
 
-static void bt_warning(bt_ui *ui) {
+static void bt_warning(bt_ui *ui, bool detail) {
     const bt_layout *l = &ui->l;
     int h = l->small ? l->sub.px*4 : l->row_two;
     bt_rect(&ui->canvas, 0, l->status, l->w, h, ui->color[BT_BG_NOTICE]);
     bt_lines(ui, l->status+2, l->small ? l->meta : l->sub,
-             l->small ? BT_STR_CALL_FIRST_SHORT : BT_STR_CALL_FIRST, BT_TEXT_PRIMARY);
+             l->small || !detail ? BT_STR_CALL_FIRST_SHORT : BT_STR_CALL_FIRST, BT_TEXT_PRIMARY);
     int y = l->status + h + (l->small ? l->gap : l->home_row);
     y = bt_lines(ui, y, l->name, BT_STR_DEMO_STRANGER, BT_TEXT_PRIMARY);
     if (!l->small) y = bt_lines(ui, y, l->sub, BT_STR_CALL_CALLING_SIM, BT_TEXT_SECONDARY);
@@ -355,7 +355,7 @@ void bt_call_draw(bt_core *core, bt_view v) {
     bt_ui *ui = &core->ui;
     if (core->calls.state == BT_CALL_INCOMING && core->calls.person == 3) {
         bt_status(ui, false, BT_STR_DEMO_CARRIER, BT_STR_DEMO_CLOCK);
-        bt_warning(ui);
+        bt_warning(ui, core->safe.value[BT_GUARD_VIEW]);
     } else if (core->calls.state) bt_stage(core);
     else if (v.screen == BT_OFFLINE) {
         bt_message(ui, BT_STR_DEMO_OFFLINE, BT_STR_DEMO_LIMIT);
