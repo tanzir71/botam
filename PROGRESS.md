@@ -4,12 +4,41 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
+| 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |
 | 2026-12-18 | Day 1 · W01–W08 | [Website live](https://tanzir71.github.io/botam/) on GitHub Pages from public `main`. Overview has a day line and 16 design chapters. Hardware checks four answers locally. Port it shows real template results. Road reads the project status. Four share downloads, previews, sitemap and 404 included. | | | [Checks, screenshots and limitations](#day-1-checks). Untested on hardware. No posts. |
 | 2026-12-18 | Website pages and a plan by day | Four more pages drawn at two widths: Hardware, Port it, Try it, Road. Every word, size, font and picture for them is in `data/site/` and `design/site/`. The plan is cut into 17 days, website first, straight to `main`, with light tests. New: day files, `RESUME.md`, road to production, launch kit, issue forms, "Check yours" logic with 81 cases, a privacy check | | | The website is drawn, not built. The GitHub workflow has not run yet. Nothing has run on a phone |
 | 2026-12-18 | Modes, routines, sound typing, languages, landing page | Rules and test cases for modes, routines, the sky clock and Bangla by sound. New mark and start screen. 16 languages drawn, 14 as drafts. Landing page as a case study for makers, with every screen. Cards T008, T018, T019 and T028 are new. The old T028 is now T029 | | | No study of automatic features on button phones was found, so people must test them. Typing figures are a best case by computer. Nothing has run on a phone |
 | 2026-12-18 | Open to makers | Port template, port tests, layout and theme rules, product file, licences and maker guide added. Contract: `struct_size`, `BT_E_NOT_FOUND` and three optional keys added before any build | | | Template and tests build with GCC and Clang. 13 broken ports, 13 caught. Nothing has run on a phone |
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
+
+## Day 2 checks
+
+Started at 20:18:36 +06:00. The [deployment](https://github.com/tanzir71/botam/actions/runs/50317588906)
+served the development page and its 984,206-byte WebAssembly file with HTTP 200.
+The four public pages still match the build and the sitemap contains only those four.
+`try/` has `noindex`. The date in `status.json` was already 18 December. Keep `here`
+at `website` until the full public browser milestone is proved.
+
+- [Actions](https://github.com/tanzir71/botam/actions/runs/50317588864): 3,802 handover checks,
+  770 files with zero privacy findings, 81 hardware cases. The template suite passed 67,
+  skipped 8 and caught 13 of 13 broken ports. The simulator passed 43 at each size,
+  with SMS and USSD skipped. Its storage, call and alarm services are in-memory simulations.
+  The port has no network, hardware storage, logging or live emergency dial path.
+- Native and sanitizer runs passed all five tests. The C fixture runner matched 5 key,
+  8 layout and 6 theme cases. The two-row redraw test flushed 5,888 pixels. Latin and Bangla
+  use three compiled Anek weights. The text test released all arena allocations after shutdown.
+- Compared Home and Menu beside the four design PNGs and adjusted the clock, icons and labels.
+  Repeating Menu produced identical PNGs at each size. The native scenarios peaked at
+  316,416 and 194,480 arena bytes, including the framebuffer. The local WebAssembly file
+  was 982,802 bytes. No ARM cross-compiler was available for a phone code measurement.
+- Fixed a workflow YAML parse failure, a stale default-language pointer on arena replacement
+  found by AddressSanitizer, and touch clicks delivering an extra press. Desktop Chromium
+  and WebKit passed keyboard, pointer, emulated touch, hold and size-switch checks.
+- The [build guide](docs/build.md) covers the two targets and JSON key scenarios.
+  Home uses sample data. Apps show their names only. No real calls, messages, payments,
+  public simulator launch, extra scripts, SDL window or device tests. See the
+  [postponed checks](docs/10-tests.md). No posts.
 
 ## Day 1 checks
 
