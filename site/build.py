@@ -372,7 +372,7 @@ class Page:
 <main>{body}</main>{self.footer()}</body></html>"""
 
 
-CHAPTERS = read(DATA / "overview.json")["chapters"][:4]
+CHAPTERS = read(DATA / "overview.json")["chapters"][:8]
 
 
 def build():

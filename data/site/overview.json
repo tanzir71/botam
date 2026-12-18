@@ -354,7 +354,7 @@
    "id": "money",
    "type": "screens",
    "heading": "Money and scams",
-   "line": "It works through the bKash menu, with no app. The PIN is never saved.",
+   "line": "A design for using the bKash menu without an app. Untested on a live network.",
    "items": [
     {
      "name": "One place",
@@ -373,7 +373,7 @@
     },
     {
      "name": "The PIN",
-     "text": "It goes to bKash only. It is not saved or read aloud.",
+     "text": "The design calls for a private reply to the provider. Never save or read a PIN aloud.",
      "screen": "money-session-pin"
     },
     {
@@ -393,7 +393,7 @@
     },
     {
      "name": "The guard",
-     "text": "Each rule can be switched. Emergency numbers always ring.",
+     "text": "Review the warning rules. Emergency calls must always go through.",
      "screen": "settings-guard"
     }
    ]
