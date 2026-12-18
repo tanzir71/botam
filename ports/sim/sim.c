@@ -141,6 +141,7 @@ bt_sim *bt_sim_open(int w, int h) {
         return NULL;
     }
     bt_core_step(s->core);
+    s->core->web.demo = true;
     return s;
 }
 

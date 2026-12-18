@@ -30,6 +30,7 @@ const char *bt_screen_name(bt_core *core) {
     if (bt_priority(core, v.screen)) return bt_safe_name(core, v.screen);
     if (core->day.ringing) return bt_day_name(core, v.screen);
     if (core->calls.state || v.screen >= BT_LOG) return bt_call_name(core, v);
+    if (v.screen >= BT_WEB) return bt_web_name(core, v);
     if (v.screen >= BT_CLOCK) return bt_day_name(core, v.screen);
     if (v.screen >= BT_QUIET) return bt_flow_name(core, v);
     if (v.screen >= BT_INBOX && v.screen <= BT_SENT) return bt_msg_name(core, v);
@@ -98,7 +99,13 @@ void bt_render(bt_core *core) {
         bt_safe_draw(core, v);
         return;
     }
-    if (core->day.ringing || (!core->calls.state && v.screen >= BT_CLOCK && v.screen < BT_LOG)) {
+    if (!core->day.ringing && !core->calls.state && v.screen >= BT_WEB && v.screen < BT_LOG) {
+        core->painted.screen = -1;
+        bt_clear_screen(ui);
+        bt_web_draw(core, v);
+        return;
+    }
+    if (core->day.ringing || (!core->calls.state && v.screen >= BT_CLOCK && v.screen < BT_WEB)) {
         core->painted.screen = -1;
         bt_clear_screen(ui);
         bt_day_draw(core, v);
@@ -160,7 +167,12 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
         core->redraw = true;
         return;
     }
-    if (core->day.ringing || (!core->calls.state && v->screen >= BT_CLOCK && v->screen < BT_LOG)) {
+    if (!core->day.ringing && !core->calls.state && v->screen >= BT_WEB && v->screen < BT_LOG) {
+        bt_web_key(core, v, key, action, ms);
+        core->redraw = true;
+        return;
+    }
+    if (core->day.ringing || (!core->calls.state && v->screen >= BT_CLOCK && v->screen < BT_WEB)) {
         bt_day_key(core, key, action, ms);
         core->redraw = true;
         return;
@@ -217,6 +229,7 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
             if (v->focus == 8) bt_push(s, BT_SETTINGS, 0);
             else if (v->focus == 0) bt_push(s, BT_LOG, 0);
             else if (v->focus == 1) bt_safe_open(core, BT_INBOX);
+            else if (v->focus == 3) bt_push(s, BT_WEB, 0);
             else if (v->focus == 4) bt_safe_open(core, BT_MONEY);
             else if (v->focus >= 5) bt_day_open(core, v->focus == 5 ? BT_AUDIO :
                                                 v->focus == 6 ? BT_CLOCK : BT_TOOLS);

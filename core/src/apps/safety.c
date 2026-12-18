@@ -167,7 +167,7 @@ static bool bt_five(bt_core *c) {
 bool bt_safe_key(bt_core *c, bt_view *v, bt_key key, bt_action action, uint64_t ms) {
     bt_safe *s = &c->safe;
     int page = v->screen;
-    bool typing = page == BT_WRITE || page == BT_FORM || page == BT_PIN ||
+    bool typing = page == BT_WRITE || page == BT_FORM || page == BT_PIN || page == BT_ADDRESS ||
                   page == BT_NOTES || page == BT_SAVE_NAME || page == BT_CALC || page == BT_DIAL;
     bool ok = key == BT_KEY_CENTRE && action == BT_PRESS;
     bool back = action == BT_PRESS && (key == BT_KEY_SOFT_RIGHT || key == BT_KEY_END);

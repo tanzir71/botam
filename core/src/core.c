@@ -64,6 +64,7 @@ uint32_t bt_core_step(bt_core *core) {
     next = bt_day_tick(core, p->sys.now_ms(p->ctx), next);
     next = bt_safe_tick(core, p->sys.now_ms(p->ctx), next);
     next = bt_flow_tick(core, p->sys.now_ms(p->ctx), next);
+    next = bt_web_tick(core, p->sys.now_ms(p->ctx), next);
     if (core->calls.state == BT_CALL_ACTIVE) {
         uint32_t second = 1000 - (p->sys.now_ms(p->ctx) - core->calls.since) % 1000;
         if (second < next) next = second;

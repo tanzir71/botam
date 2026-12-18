@@ -67,9 +67,9 @@ def bt_tokens():
     for key, word in words.items():
         if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.",
                            "msg.", "hint.", "write.", "money.", "day.", "sos.", "safe.", "look.",
-                           "flow.", "quiet.", "modes.", "reply.", "routines.", "next.")):
+                           "flow.", "quiet.", "modes.", "reply.", "routines.", "next.", "web.")):
             text = word.format(name=words["demo.caller"], n=2, sim=words["demo.carrier"],
-                               provider=words["msg.provider"], mode="%s", end="%s", time="4:30")
+                               provider=words["msg.provider"], mode="%s", end="%s", time="4:30", kb=0)
             define("str_" + key, json.dumps(text, ensure_ascii=False))
     latin = json.loads((ROOT / "data/keymaps/latin.json").read_text(encoding="utf-8"))
     lines.append("static const char *const bt_latin[] = {" +

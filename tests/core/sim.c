@@ -376,6 +376,46 @@ static int bt_check_modes(bt_sim *s) {
     return 0;
 }
 
+static int bt_check_web(bt_sim *s) {
+    bt_core *c = s->core;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_4);
+    bt_press(s, BT_KEY_1);
+    if (bt_top(&c->stack)->screen != BT_SERVER || c->web.chosen) return 1;
+    bt_press(s, BT_KEY_1);
+    if (bt_top(&c->stack)->screen != BT_PAIR) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (bt_top(&c->stack)->screen != BT_LOADING) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (c->web.due || bt_top(&c->stack)->screen != BT_WEB) return 1;
+    bt_press(s, BT_KEY_1);
+    bt_sim_step(s, s->clock+900, 0, 0);
+    bt_view *v = bt_top(&c->stack);
+    if (v->screen != BT_PAGE) return 1;
+    bt_press(s, BT_KEY_RIGHT);
+    bt_press(s, BT_KEY_DOWN);
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_DOWN);
+    if (v->focus != 3 || !c->web.text || (c->ui.l.small && !c->web.scroll)) return 1;
+    bt_press(s, BT_KEY_LEFT);
+    bt_press(s, BT_KEY_UP);
+    if (v->focus != 1) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    if (bt_top(&c->stack)->screen != BT_LINK) return 1;
+    bt_press(s, BT_KEY_SOFT_RIGHT);
+    bt_press(s, BT_KEY_SOFT_RIGHT);
+    bt_press(s, BT_KEY_2);
+    bt_press(s, BT_KEY_STAR);
+    bt_press(s, BT_KEY_HASH);
+    if (strlen(c->web.address.text) != 8) return 1;
+    bt_press(s, BT_KEY_CENTRE);
+    bt_sim_step(s, s->clock+900, 0, 0);
+    if (*c->web.address.text || bt_top(&c->stack)->screen != BT_WEB_ERROR) return 1;
+    bt_press(s, BT_KEY_END);
+    puts("Offline Web: choice, pair, stop, four arrows, link, text, shortcuts and error OK");
+    return 0;
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -413,6 +453,7 @@ int main(void) {
         if (bt_check_clock(s)) return 1;
         if (bt_check_safety(s)) return 1;
         if (bt_check_modes(s)) return 1;
+        if (bt_check_web(s)) return 1;
         bt_sim_close(s);
     }
     return 0;

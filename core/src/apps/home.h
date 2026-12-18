@@ -14,7 +14,8 @@ enum bt_screen {
     BT_NEXT, BT_AFTER, BT_SAY, BT_REMIND_AT, BT_VOICE_AT, BT_MORNING_VIEW, BT_MEANING,
     BT_CLOCK, BT_ALARM_EDIT, BT_REMINDER, BT_TIMER, BT_PRAYERS, BT_AUDIO, BT_RADIO,
     BT_CARD, BT_TOOLS, BT_VOICE, BT_CALC, BT_NOTES, BT_HOTSPOT, BT_SAVE_NAME,
-    BT_LOG, BT_CONTACT, BT_DIAL, BT_OFFLINE
+    BT_WEB, BT_SERVER, BT_PAIR, BT_ADDRESS, BT_LOADING, BT_PAGE, BT_LINK, BT_WEB_ERROR,
+    BT_LOG, BT_CONTACT, BT_DIAL, BT_OFFLINE, BT_SCREENS
 };
 typedef struct {
     char digits[BT_MAX_NUMBER + 1];
@@ -53,6 +54,12 @@ typedef struct {
     int offer_page;
     bool enabled[11], paused, alternate, arrived, asked, home;
 } bt_flow;
+typedef struct {
+    bt_draft address;
+    uint64_t due;
+    bool demo, chosen, text, unpinned, failed;
+    int scroll;
+} bt_web;
 struct bt_core {
     const bt_port *port;
     bt_arena arena;
@@ -67,11 +74,16 @@ struct bt_core {
     bt_day day;
     bt_safe safe;
     bt_flow flow;
+    bt_web web;
     bool torch, redraw;
     bt_event queue[32];
     unsigned count;
 };
 const char *bt_screen_name(bt_core *core);
+const char *bt_web_name(bt_core *c, bt_view v);
+void bt_web_draw(bt_core *c, bt_view v);
+void bt_web_key(bt_core *c, bt_view *v, bt_key key, bt_action action, uint64_t ms);
+uint32_t bt_web_tick(bt_core *c, uint64_t now, uint32_t next);
 void bt_flow_draw(bt_core *c, bt_view v);
 const char *bt_flow_name(bt_core *c, bt_view v);
 void bt_flow_key(bt_core *c, bt_view *v, bt_key key, bt_action action, uint64_t ms);
