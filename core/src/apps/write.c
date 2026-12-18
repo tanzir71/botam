@@ -11,7 +11,7 @@ bool bt_append(bt_draft *d, const char *s) {
     return !d->full;
 }
 
-static void bt_letter(bt_draft *d, int digit, uint64_t ms) {
+void bt_letter(bt_draft *d, int digit, uint64_t ms) {
     const char *letters = bt_latin[digit];
     bool cycle = d->commit > ms && d->digit == digit;
     d->tap = cycle ? (d->tap+1) % strlen(letters) : 0;

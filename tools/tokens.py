@@ -66,7 +66,7 @@ def bt_tokens():
     lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
     for key, word in words.items():
         if key.startswith(("key.", "home.", "menu.", "demo.", "about.", "call.",
-                           "msg.", "hint.", "write.", "money.")):
+                           "msg.", "hint.", "write.", "money.", "day.", "sos.")):
             text = word.format(name=words["demo.caller"], n=2, sim=words["demo.carrier"],
                                provider=words["msg.provider"])
             define("str_" + key, json.dumps(text, ensure_ascii=False))

@@ -247,6 +247,27 @@ static int bt_check_typing(bt_sim *s) {
     return bt_walk(s, m->dictionary);
 }
 
+static int bt_check_clock(bt_sim *s) {
+    bt_day *d = &s->core->day;
+    bt_press(s, BT_KEY_END);
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_7);
+    bt_press(s, BT_KEY_3);
+    bt_press(s, BT_KEY_LEFT);
+    bt_press(s, BT_KEY_CENTRE);
+    if (!d->due[2] || d->minute[2] != 9) return 1;
+    bt_sim_step(s, d->due[2], 0, 0);
+    if (d->ringing != 3) return 1;
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    if (d->ringing || d->due[2] != s->clock+600000) return 1;
+    bt_sim_step(s, d->due[2], 0, 0);
+    bt_press(s, BT_KEY_CENTRE);
+    if (d->ringing || d->due[2]) return 1;
+    bt_press(s, BT_KEY_END);
+    puts("Timer edit, expiry, snooze and stop: OK");
+    return 0;
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -281,6 +302,7 @@ int main(void) {
         if (bt_check_messages(s)) return 1;
         if (bt_check_money(s)) return 1;
         if (bt_check_typing(s)) return 1;
+        if (bt_check_clock(s)) return 1;
         bt_sim_close(s);
     }
     return 0;

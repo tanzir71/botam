@@ -23,6 +23,7 @@ add_library(botam STATIC core/src/core.c core/src/sun.c core/src/apps/home.c
             core/src/apps/brand.c core/src/apps/calls.c
             core/src/apps/messages.c core/src/apps/write.c core/src/apps/money.c
             core/src/apps/bangla.c
+            core/src/apps/day.c
             core/src/text/arena.c core/src/text/text.c core/src/text/phonetic.c core/src/gfx/gfx.c
             core/src/ui/layout.c core/src/ui/keys.c core/src/ui/theme.c core/src/ui/parts.c)
 target_link_libraries(botam PUBLIC bt_fonts m)

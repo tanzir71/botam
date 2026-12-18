@@ -22,7 +22,9 @@ static bt_icon bt_symbol(int index, int size) {
 
 const char *bt_screen_name(bt_core *core) {
     bt_view v = *bt_top(&core->stack);
+    if (core->day.ringing) return bt_day_name(core, v.screen);
     if (core->calls.state || v.screen >= BT_LOG) return bt_call_name(core, v);
+    if (v.screen >= BT_CLOCK) return bt_day_name(core, v.screen);
     if (v.screen >= BT_INBOX && v.screen <= BT_SENT) return bt_msg_name(core, v);
     if (v.screen >= BT_MONEY && v.screen <= BT_FINISHED) return bt_money_name(v);
     switch (v.screen) {
@@ -76,6 +78,12 @@ void bt_render(bt_core *core) {
     bt_ui *ui = &core->ui;
     bt_view v = *bt_top(&core->stack);
     bt_view old = core->painted;
+    if (core->day.ringing || (!core->calls.state && v.screen >= BT_CLOCK && v.screen < BT_LOG)) {
+        core->painted.screen = -1;
+        bt_clear_screen(ui);
+        bt_day_draw(core, v);
+        return;
+    }
     if (core->calls.state || v.screen >= BT_LOG) {
         core->painted.screen = -1;
         bt_clear_screen(ui);
@@ -124,6 +132,11 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
     bt_stack *s = &core->stack;
     bt_view *v = bt_top(s);
     const bt_port *p = core->port;
+    if (core->day.ringing || (!core->calls.state && v->screen >= BT_CLOCK && v->screen < BT_LOG)) {
+        bt_day_key(core, key, action, ms);
+        core->redraw = true;
+        return;
+    }
     if (core->calls.state || v->screen >= BT_LOG ||
         (v->screen == BT_HOME && action == BT_PRESS &&
          (key == BT_KEY_CALL || key == BT_KEY_SOFT_RIGHT ||
@@ -168,6 +181,8 @@ void bt_handle(void *ctx, uint64_t ms, bt_action action, bt_key key) {
             else if (v->focus == 0) bt_push(s, BT_LOG, 0);
             else if (v->focus == 1) bt_push(s, BT_INBOX, 0);
             else if (v->focus == 4) bt_push(s, BT_MONEY, 0);
+            else if (v->focus >= 5) bt_day_open(core, v->focus == 5 ? BT_AUDIO :
+                                                v->focus == 6 ? BT_CLOCK : BT_TOOLS);
             else if (v->focus == 2) {
                 core->calls.contact = 0;
                 bt_push(s, BT_CONTACT, 0);

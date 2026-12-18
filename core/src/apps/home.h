@@ -7,6 +7,8 @@ enum bt_screen {
     BT_HOME, BT_MENU, BT_OPTIONS, BT_PREVIEW, BT_LIGHT_STATE, BT_ABOUT, BT_DETAIL,
     BT_INBOX, BT_READER, BT_MSG_OPTIONS, BT_WRITE, BT_WRITE_OPTIONS, BT_SENT,
     BT_MONEY, BT_FORM, BT_CONFIRM, BT_PIN, BT_CHANGED, BT_LEDGER, BT_FINISHED,
+    BT_CLOCK, BT_ALARM_EDIT, BT_REMINDER, BT_TIMER, BT_PRAYERS, BT_AUDIO, BT_RADIO,
+    BT_CARD, BT_TOOLS, BT_VOICE, BT_CALC, BT_NOTES, BT_HOTSPOT,
     BT_LOG, BT_CONTACT, BT_DIAL, BT_OFFLINE
 };
 typedef struct {
@@ -28,6 +30,13 @@ typedef struct {
     int dots, note;
     bool replace[2], invalid, confirmed;
 } bt_money;
+typedef struct {
+    int minute[3], edit, station, track, ringing, show_time;
+    uint64_t due[3], now;
+    bool playing[2], hotspot, voice;
+    int a, b, op;
+    bt_draft note;
+} bt_day;
 struct bt_core {
     const bt_port *port;
     bt_arena arena;
@@ -39,11 +48,20 @@ struct bt_core {
     bt_calls calls;
     bt_messages messages;
     bt_money money;
+    bt_day day;
     bool torch, redraw;
     bt_event queue[32];
     unsigned count;
 };
 const char *bt_screen_name(bt_core *core);
+const char *bt_day_name(bt_core *c, int screen);
+void bt_day_draw(bt_core *c, bt_view v);
+void bt_day_key(bt_core *c, bt_key key, bt_action action, uint64_t ms);
+uint32_t bt_day_tick(bt_core *c, uint64_t now, uint32_t next);
+void bt_day_open(bt_core *c, int screen);
+void bt_time_text(char out[16], int minute);
+void bt_readout(bt_ui *ui, const char *value, const char *hint);
+void bt_letter(bt_draft *d, int digit, uint64_t ms);
 const char *bt_money_name(bt_view v);
 void bt_money_draw(bt_core *core, bt_view v);
 void bt_money_key(bt_core *core, bt_action action, bt_key key);
