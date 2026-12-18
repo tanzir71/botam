@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Build the static site. Use --serve to preview the project path on localhost."""
 import argparse
+import hashlib
 from datetime import date
 from html import escape as esc
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -500,10 +501,12 @@ def bt_preview(site, pages, status, required):
     for suffix in ("js", "css"):
         shutil.copyfile(SITE / "try" / f"keys.{suffix}", out / f"keys.{suffix}")
     shutil.copyfile(SITE / "try/maker.js", out / "maker.js")
+    for name in ("bn.words", "bn-credit.txt"):
+        shutil.copyfile(ROOT / "build" / name, out / name)
     shutil.copyfile(ART / "link-previews/try.png", OUT / "img/previews/try.png")
     notices = [ROOT / "NOTICE", ROOT / "LICENSE", ROOT / "build/deps/HarfBuzz-COPYING",
                ROOT / "build/deps/HarfBuzz-COPYING.unicode", ROOT / "build/stb-LICENSE",
-               ROOT / "build/Anek-OFL.txt", ROOT / "design/icons/LICENSE"]
+               ROOT / "build/Anek-OFL.txt", ROOT / "design/icons/LICENSE", out / "bn-credit.txt"]
     write("try/licences.txt", "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
     bodies = read(ART / "phone-keys.json")
     phones = {}
@@ -517,6 +520,8 @@ def bt_preview(site, pages, status, required):
         buttons += f'<button data-size="{esc(size)}">{esc(size.replace("x", " × "))}</button>'
     maker = data["maker"]
     config = dict(phones=phones, names=dev["key_names"], error=dev["error"],
+                  missingWords=dev["missing_words"],
+                  wordHash=hashlib.sha256((out / "bn.words").read_bytes()).hexdigest(),
                   maker=maker if maker["ready"] else None,
                   logo=(ROOT / "design/logo/mark-one-colour.svg").read_text(encoding="utf-8"))
     panel = ""

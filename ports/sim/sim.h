@@ -11,6 +11,7 @@ typedef struct {
 typedef struct {
     bt_port port;
     bt_core *core;
+    uint8_t *words;
     void *heap;
     uint16_t *screen;
     uint64_t clock;
@@ -37,3 +38,5 @@ uint8_t *bt_sim_logo(bt_sim *s);
 void bt_sim_start(bt_sim *s, int minute, int year, int month, int day, int elapsed);
 int bt_sim_ring(bt_sim *s, int unknown);
 int bt_sim_scam(bt_sim *s);
+uint8_t *bt_sim_words(bt_sim *s);
+int bt_sim_install(bt_sim *s, size_t len);

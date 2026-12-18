@@ -10,6 +10,15 @@ int main(int argc, char **argv) {
     int w = atoi(argv[1]), h = atoi(argv[2]);
     bt_sim *s = bt_sim_open(w, h);
     if (!s) return 1;
+    FILE *pack = fopen("build/bn.words", "rb");
+    if (pack) {
+        uint8_t *bytes = bt_sim_words(s);
+        if (bytes) {
+            size_t n = fread(bytes, 1, BT_PACK_MAX, pack);
+            if (fgetc(pack) == EOF && !ferror(pack)) bt_sim_install(s, n);
+        }
+        fclose(pack);
+    }
     char action[8], name[24];
     unsigned ms;
     int rc;

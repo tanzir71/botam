@@ -3,6 +3,7 @@
 import json
 import math
 from pathlib import Path
+from sounds import bt_tables
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/deps"
@@ -58,6 +59,7 @@ def bt_tokens():
         lines.append(f"    {round(y * 10000000)},")
     lines.append("};")
     OUT.mkdir(parents=True, exist_ok=True)
+    bt_tables(OUT)
     (OUT / "tokens.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
     source = ROOT / "data/strings/en.json"
     words = json.loads(source.read_text(encoding="utf-8"))["strings"]
@@ -71,6 +73,11 @@ def bt_tokens():
     latin = json.loads((ROOT / "data/keymaps/latin.json").read_text(encoding="utf-8"))
     lines.append("static const char *const bt_latin[] = {" +
                  ", ".join(json.dumps(latin["keys"][str(i)]) for i in range(10)) + "};")
+    bn = json.loads((ROOT / "data/keymaps/bn.json").read_text(encoding="utf8"))
+    marks = bn["marks"] + "".join(bn["signs"]) + "়"
+    chars = list(dict.fromkeys(marks + "".join(bn["romans"])))
+    lines.append("static const char *const bt_alphabet[] = {" +
+                 ", ".join(json.dumps(c, ensure_ascii=False) for c in chars) + "};")
     (OUT / "words.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

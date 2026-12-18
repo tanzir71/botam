@@ -4,6 +4,8 @@
 #include "apps/home.h"
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
+#include "words.h"
 
 static void bt_press(bt_sim *s, bt_key key) {
     bt_sim_step(s, s->clock+10, key, 0);
@@ -158,6 +160,93 @@ static int bt_check_money(bt_sim *s) {
     return 0;
 }
 
+/* Walk the manual letter picker with the pack disconnected from the editor. */
+static int bt_walk(bt_sim *s, bt_dictionary reference) {
+    bt_core *c = s->core;
+    bt_draft *d = &c->messages.drafts[0];
+    c->messages.dictionary = (bt_dictionary){0};
+    size_t at = 0;
+    for (int i = 0; i < 50; ++i) {
+        char word[BT_WORD_MAX];
+        at = bt_unpack(reference, at, word);
+        if (!at) return 1;
+        bt_write_key(c, 0, BT_HOLD, BT_KEY_SOFT_RIGHT);
+        for (const char *p = word; *p; p += 3) {
+            bt_write_key(c, 0, BT_PRESS, BT_KEY_STAR);
+            size_t k = 0;
+            while (k < sizeof(bt_alphabet)/sizeof(*bt_alphabet) &&
+                   strncmp(bt_alphabet[k], p, 3)) ++k;
+            if (k == sizeof(bt_alphabet)/sizeof(*bt_alphabet)) return 1;
+            for (size_t j = 0; j < k/5; ++j) bt_write_key(c, 0, BT_PRESS, BT_KEY_DOWN);
+            for (size_t j = 0; j < k%5; ++j) bt_write_key(c, 0, BT_PRESS, BT_KEY_RIGHT);
+            bt_write_key(c, 0, BT_PRESS, BT_KEY_CENTRE);
+        }
+        if (strcmp(d->text, word)) return 1;
+    }
+    puts("Spell it: 50 common words entered without dictionary via manual keys");
+    return 0;
+}
+
+static int bt_check_typing(bt_sim *s) {
+    bt_messages *m = &s->core->messages;
+    bt_draft *d = &m->drafts[0];
+    uint8_t *words = bt_sim_words(s);
+    if (!words) return 1;
+    FILE *f = fopen("build/bn.words", "rb");
+    if (!f) return 1;
+    size_t len = fread(words, 1, BT_PACK_MAX, f);
+    fclose(f);
+    if (!len || bt_sim_install(s, len-1) == BT_OK || bt_sim_install(s, len)) return 1;
+    bt_press(s, BT_KEY_END);
+    bt_press(s, BT_KEY_CENTRE);
+    bt_press(s, BT_KEY_2);
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_1);
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_3);
+    bt_press(s, BT_KEY_HASH);
+    const bt_key seq[] = {
+        '2','6','4','0','2','2','7','3',BT_KEY_RIGHT,BT_KEY_RIGHT,BT_KEY_RIGHT,'1','0',
+        '8','2','9',BT_KEY_RIGHT,BT_KEY_RIGHT,BT_KEY_CENTRE,'0',
+        '7','6','8','2','4','2','2',BT_KEY_CENTRE
+    };
+    clock_t worst = 0;
+    for (size_t i = 0; i < sizeof(seq)/sizeof(*seq); ++i) {
+        if (i == 13) {
+            bt_sim_step(s, s->clock+10, BT_KEY_8, 0);
+            bt_sim_step(s, s->clock+700, BT_KEY_8, 1);
+        }
+        clock_t start = clock();
+        bt_press(s, seq[i]);
+        clock_t elapsed = clock()-start;
+        if (elapsed > worst) worst = elapsed;
+    }
+    if (strcmp(d->text, "আমি বাসে। ৮টায় পৌঁছাব")) return 1;
+    printf("Bangla sentence by keypad: OK; slowest key %.2f ms CPU, pack %zu bytes\n",
+           1000.0*worst/CLOCKS_PER_SEC, len);
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_1);
+    bt_press(s, BT_KEY_3);
+    bt_press(s, BT_KEY_4);
+    bt_press(s, BT_KEY_4);
+    bt_press(s, BT_KEY_RIGHT);
+    bt_press(s, BT_KEY_CENTRE);
+    if (m->learned.count != 1 || strcmp(m->learned.words[0], "ঢ")) return 1;
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_1);
+    bt_press(s, BT_KEY_3);
+    bt_press(s, BT_KEY_4);
+    if (!d->choices.count || strcmp(d->choices.words[0], "ঢ")) return 1;
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_4);
+    if (m->learned.count) return 1;
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_3);
+    bt_press(s, BT_KEY_SOFT_LEFT);
+    bt_press(s, BT_KEY_1);
+    return bt_walk(s, m->dictionary);
+}
+
 static void bt_report(void *ctx, bt_check_result result, const char *what) {
     int *counts = ctx;
     ++counts[result];
@@ -191,6 +280,7 @@ int main(void) {
         if (s->core->painted.screen != BT_HOME || bt_check_calls(s)) return 1;
         if (bt_check_messages(s)) return 1;
         if (bt_check_money(s)) return 1;
+        if (bt_check_typing(s)) return 1;
         bt_sim_close(s);
     }
     return 0;

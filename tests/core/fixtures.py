@@ -6,6 +6,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from sounds import bt_map, bt_tokens, bt_encode
 
 
 def bt_cases(name):
@@ -14,7 +16,7 @@ def bt_cases(name):
 
 
 def bt_query(*args):
-    return subprocess.check_output([sys.argv[1], *map(str, args)], text=True).splitlines()
+    return subprocess.check_output([sys.argv[1], *map(str, args)], encoding="utf8").splitlines()
 
 
 def bt_test():
@@ -60,6 +62,15 @@ def bt_test():
         result = bt_query("tints", case["ink"][1:], case["mark"][1:])
         assert dict(zip(skies, result, strict=True)) == case["want"], (case, result)
     print(f"sky: {sum(map(len, cases.values()))} cases passed in C")
+    data = json.loads((ROOT / "tests/fixtures/phonetic.json").read_text(encoding="utf8"))
+    tokens = bt_tokens(bt_map("bn"))
+    pack = b"".join(bt_encode(w, tokens) for w in data["words"]).hex()
+    for kind in ("spell", "choices", "one_press"):
+        for case in data[kind]:
+            result = bt_query(kind, case.get("latin", case.get("digits")), pack)
+            want = [case["spell"]] if kind == "spell" else case.get("choices", case.get("words"))
+            assert result == want, (kind, case, result)
+        print(f"phonetic {kind}: {len(data[kind])} cases passed in C")
 
 
 if __name__ == "__main__":

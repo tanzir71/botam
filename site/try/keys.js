@@ -21,6 +21,13 @@ async function bt_preview() {
         const keyCode = wasm.cwrap("bt_sim_key", "number", ["string"]);
         const title = wasm.cwrap("bt_sim_title", "string", ["number"]);
         const note = root.querySelector("#event-note");
+        let words;
+        function install() {
+            const ptr = wasm._bt_sim_words(sim);
+            if (!ptr || words.length > 120000) return false;
+            wasm.HEAPU8.set(words, ptr);
+            return wasm._bt_sim_install(sim, words.length) === 0;
+        }
 
         function draw() {
             const pixels = wasm._bt_sim_pixels(sim) >>> 1;
@@ -86,6 +93,7 @@ async function bt_preview() {
             const [w, h] = size.split("x").map(Number);
             sim = wasm._bt_sim_open(w, h);
             if (!sim) throw Error(config.error);
+            if (words && !install()) note.textContent = config.missingWords;
             start = performance.now();
             const body = config.phones[size];
             const [width, height] = body.size;
@@ -152,6 +160,16 @@ async function bt_preview() {
             step();
         }
         resize(sizes[0].dataset.size);
+        fetch("bn.words?v=" + config.wordHash.slice(0, 12)).then(async response => {
+            if (!response.ok) throw Error();
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            if (bytes.length > 120000) throw Error();
+            const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+            if (Array.from(hash, b => b.toString(16).padStart(2, "0")).join("") !== config.wordHash)
+                throw Error();
+            words = bytes;
+            if (!install()) throw Error();
+        }).catch(() => { note.textContent = config.missingWords; });
         if (config.maker) {
             maker = bt_maker(root, config, wasm, () => sim, resize, step, replay);
             maker.apply();

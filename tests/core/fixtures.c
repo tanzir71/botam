@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #include "ui/ui.h"
+#include "text/phonetic.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,7 +17,22 @@ static void bt_report(void *ctx, uint64_t ms, bt_action action, bt_key key) {
 
 int main(int argc, char **argv) {
     if (argc < 2) return 1;
-    if (!strcmp(argv[1], "keys")) {
+    if (argc == 4 && !strcmp(argv[1], "spell")) {
+        char word[BT_WORD_MAX];
+        bt_spell(word, argv[2], 0);
+        puts(word);
+    } else if (argc == 4 && (!strcmp(argv[1], "choices") || !strcmp(argv[1], "one_press"))) {
+        bt_dictionary dict;
+        bt_choices out;
+        uint8_t data[1024];
+        size_t n = strlen(argv[3])/2;
+        if (n > sizeof(data)) return 1;
+        for (size_t i = 0; i < n; ++i)
+            if (sscanf(argv[3]+2*i, "%2hhx", &data[i]) != 1) return 1;
+        if (!bt_dictionary_load(&dict, data, n)) return 1;
+        bt_suggest(&out, argv[2], !strcmp(argv[1], "one_press"), dict);
+        for (int i = 0; i < out.count; ++i) puts(out.words[i]);
+    } else if (!strcmp(argv[1], "keys")) {
         bt_keys keys = {.emit = bt_report};
         for (int i = 2; i + 2 < argc; i += 3) {
             bt_key key = argv[i + 2][0];

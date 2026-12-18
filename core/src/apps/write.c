@@ -4,7 +4,7 @@
 #include "icons.h"
 #include <string.h>
 
-static bool bt_append(bt_draft *d, const char *s) {
+bool bt_append(bt_draft *d, const char *s) {
     size_t n = strlen(d->text);
     d->full = n + strlen(s) >= sizeof(d->text);
     if (!d->full) strcpy(d->text+n, s);
@@ -57,13 +57,13 @@ static void bt_editor(bt_ui *ui, const char *text, int bottom) {
 static void bt_letters(bt_ui *ui, bt_draft *d, int y, int h) {
     const bt_layout *l = &ui->l;
     int w = l->w - 2*l->edge;
-    const char *label = d->numbers ? BT_STR_MSG_NUMBER : BT_STR_MSG_LETTERS;
+    const char *label = BT_STR_MSG_LETTERS;
     if (d->symbols) label = BT_STR_MSG_SYMBOLS;
     bt_rect(&ui->canvas, 0, y, l->w, h, ui->color[BT_BG_RAISED]);
     bt_label(ui, l->edge, y, w, l->status, l->meta, d->full ? BT_STR_MSG_FULL : label,
              BT_LEFT, BT_TEXT_SECONDARY);
     bt_label(ui, l->edge, y, w, l->status, l->meta,
-             d->numbers ? BT_STR_MSG_ABC : BT_STR_MSG_MODE, BT_RIGHT, BT_TEXT_SECONDARY);
+              BT_STR_WRITE_BN, BT_RIGHT, BT_TEXT_SECONDARY);
     y += l->status;
     h -= l->status;
     const char *s = d->symbols ? BT_STR_MSG_CHARS : d->commit ? bt_latin[d->digit] : NULL;
@@ -92,18 +92,23 @@ void bt_write_draw(bt_core *core) {
     const char *to[] = {BT_STR_MSG_TO, BT_STR_MSG_TO_RAHIM, BT_STR_MSG_TO_SAIMA};
     int i = core->messages.recipient;
     bt_draft *d = &core->messages.drafts[i];
-    bt_page_title(ui, to[i], l->small ? BT_STR_DEMO_CLOCK : NULL);
+    bt_page_title(ui, d->spell ? BT_STR_WRITE_SPELL : to[i], l->small ? BT_STR_DEMO_CLOCK : NULL);
     int h = l->status + l->home_row, y = l->h-l->softkey-h;
-    bt_editor(ui, d->text, y);
-    bt_letters(ui, d, y, h);
+    char preview[sizeof(d->text)+BT_WORD_MAX];
+    strcpy(preview, d->text);
+    if (d->choices.count) strcat(preview, d->choices.words[d->selected]);
+    bt_editor(ui, preview, y);
+    if (d->bangla) bt_strip(ui, d, y, h);
+    else bt_letters(ui, d, y, h);
     if (v.screen == BT_WRITE_OPTIONS) {
-        const char *items[] = {BT_STR_MSG_CLOSE, BT_STR_MSG_SYMBOLS, BT_STR_KEY_CLEAR};
-        bt_options(ui, items, 3, v.focus);
+        const char *items[] = {d->spell ? BT_STR_WRITE_WORDS : BT_STR_WRITE_SPELL,
+                               BT_STR_MSG_CLOSE, BT_STR_KEY_CLEAR, BT_STR_WRITE_FORGET};
+        bt_options(ui, items, 4, v.focus);
         bt_softkeys(ui, NULL, BT_STR_KEY_SELECT, BT_STR_KEY_CLOSE);
     } else if (d->symbols) bt_softkeys(ui, NULL, BT_STR_KEY_SELECT, BT_STR_KEY_CLOSE);
     else bt_softkeys(ui, l->small ? BT_STR_KEY_MORE : BT_STR_KEY_OPTIONS,
-                     *d->text ? BT_STR_KEY_SEND : NULL,
-                     *d->text ? BT_STR_KEY_DELETE : BT_STR_KEY_BACK);
+                     *d->input ? BT_STR_KEY_DONE : *d->text ? BT_STR_KEY_SEND : NULL,
+                     *d->text || *d->input ? BT_STR_KEY_DELETE : BT_STR_KEY_BACK);
 }
 
 void bt_write_key(bt_core *core, uint64_t ms, bt_action action, bt_key key) {
@@ -113,15 +118,34 @@ void bt_write_key(bt_core *core, uint64_t ms, bt_action action, bt_key key) {
     if (v->screen == BT_WRITE_OPTIONS) {
         if (action != BT_PRESS && action != BT_REPEAT) return;
         if (key == BT_KEY_SOFT_RIGHT) { bt_pop(s); return; }
-        int which = bt_choice(v, key, 3, action);
+        int which = bt_choice(v, key, 4, action);
         if (which < 0) return;
         bt_pop(s);
-        if (!which) bt_pop(s);
-        else if (which == 1) { d->symbols = true; d->tap = 0; }
-        else *d = (bt_draft){0};
+        if (!which) {
+            if (d->choices.count && !bt_accept(&core->messages, d, "")) return;
+            d->input[0] = 0;
+            d->bangla = true;
+            d->spell = !d->spell;
+        } else if (which == 1) bt_pop(s);
+        else if (which == 2) *d = (bt_draft){.bangla = d->bangla, .spell = d->spell};
+        else {
+            core->messages.learned = (bt_choices){0};
+            for (int i = 0; i < 3; ++i) {
+                bt_draft *draft = &core->messages.drafts[i];
+                if (draft->bangla && !draft->spell) {
+                    draft->selected = 0;
+                    bt_suggest(&draft->choices, draft->input, true, core->messages.dictionary);
+                }
+            }
+        }
         return;
     }
-    if (d->symbols) {
+    if (action == BT_HOLD && key == BT_KEY_SOFT_RIGHT) {
+        *d = (bt_draft){.bangla = d->bangla, .spell = d->spell};
+        return;
+    }
+    if (d->bangla && bt_bangla_key(&core->messages, d, ms, action, key)) return;
+    if (!d->bangla && d->symbols) {
         if (action != BT_PRESS && action != BT_REPEAT) return;
         if (key == BT_KEY_LEFT || key == BT_KEY_RIGHT)
             d->tap = bt_move(d->tap, key == BT_KEY_LEFT ? -1 : 1, strlen(BT_STR_MSG_CHARS));
@@ -133,13 +157,15 @@ void bt_write_key(bt_core *core, uint64_t ms, bt_action action, bt_key key) {
         }
         return;
     }
-    if (action == BT_HOLD && key == BT_KEY_SOFT_RIGHT) {
-        *d = (bt_draft){0};
+    if (action == BT_HOLD && key >= BT_KEY_0 && key <= BT_KEY_9) {
+        d->commit = 0;
+        char digit[] = {(char)key, 0};
+        bt_append(d, digit);
         return;
     }
     if (action != BT_PRESS) return;
     d->full = false;
-    if (key >= BT_KEY_0 && key <= BT_KEY_9 && !d->numbers) {
+    if (key >= BT_KEY_0 && key <= BT_KEY_9) {
         bt_letter(d, key-BT_KEY_0, ms);
         return;
     }
@@ -150,9 +176,8 @@ void bt_write_key(bt_core *core, uint64_t ms, bt_action action, bt_key key) {
         else bt_pop(s);
     } else if (key == BT_KEY_CENTRE && *d->text) bt_push(s, BT_SENT, 0);
     else if (key == BT_KEY_STAR) { d->symbols = true; d->tap = 0; }
-    else if (key == BT_KEY_HASH) d->numbers = !d->numbers;
-    else if (key >= BT_KEY_0 && key <= BT_KEY_9) {
-        char digit[] = {(char)key, 0};
-        bt_append(d, digit);
+    else if (key == BT_KEY_HASH) {
+        d->bangla = !d->bangla;
+        d->spell = false;
     }
 }

@@ -195,7 +195,8 @@ void bt_money_draw(bt_core *core, bt_view v) {
     char amount[24];
     snprintf(amount, sizeof(amount), BT_STR_MONEY_TK, m->amount);
     const char *title = bt_money_name(v);
-    if (v.screen == BT_PIN || (v.screen == BT_CONFIRM && l->small)) title = BT_STR_MONEY_PRETEND;
+    if (v.screen == BT_PIN) title = BT_STR_MONEY_PRETEND;
+    if (v.screen == BT_CONFIRM && l->small) title = BT_STR_MONEY_REVIEW;
     bt_page_title(ui, title, NULL);
     if (v.screen == BT_MONEY) {
         const uint8_t *icons[] = {bt_icon_hand_coins_22, bt_icon_wallet_22,

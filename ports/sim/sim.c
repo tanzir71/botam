@@ -144,10 +144,26 @@ bt_sim *bt_sim_open(int w, int h) {
     return s;
 }
 
+uint8_t *bt_sim_words(bt_sim *s) {
+    if (!s->words) s->words = malloc(BT_PACK_MAX);
+    return s->words;
+}
+
+int bt_sim_install(bt_sim *s, size_t len) {
+    bt_dictionary *d = &s->core->messages.dictionary;
+    if (!bt_dictionary_load(d, s->words, len)) return BT_E_INVALID;
+    size_t count = 0;
+    for (size_t i = 0; i < len; ++i) count += s->words[i] >> 7;
+    if (count == 20000) return BT_OK;
+    *d = (bt_dictionary){0};
+    return BT_E_INVALID;
+}
+
 void bt_sim_close(bt_sim *s) {
     if (!s) return;
     if (s->core) bt_core_shutdown(s->core);
     free(s->core);
+    free(s->words);
     free(s->heap);
     free(s->screen);
     free(s);

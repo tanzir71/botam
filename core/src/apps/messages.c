@@ -28,7 +28,9 @@ const char *bt_msg_name(bt_core *core, bt_view v) {
         if (m->reading) return BT_STR_MSG_PREVIEW;
         if (v.focus == BT_SCAM) return m->blocked ? BT_STR_MSG_BLOCKED : BT_STR_MSG_SCAM;
         return BT_STR_DEMO_MESSAGE;
-    case BT_WRITE: return BT_STR_MSG_NEW;
+    case BT_WRITE:
+        if (m->drafts[m->recipient].spell) return BT_STR_WRITE_SPELL;
+        return m->drafts[m->recipient].bangla ? BT_STR_WRITE_LANGUAGE : BT_STR_MSG_NEW;
     case BT_SENT: return BT_STR_MSG_UNSENT;
     default: return BT_STR_KEY_OPTIONS;
     }
@@ -163,7 +165,8 @@ static void bt_reader(bt_core *core, int index) {
     if (m->hint_until) hint = l->small ? BT_SMALL_HINT_TEACH : BT_MAIN_HINT_TEACH;
     bt_hint(ui, m, index, bottom-hint, hint);
     y += l->gap/2;
-    bt_style style = l->small ? (scam ? l->meta : l->sub) : l->row;
+    bt_style style = l->small ? (scam ? l->meta : (bt_style)BT_SMALL_TYPE_BODY)
+                             : (bt_style)BT_MAIN_TYPE_READER;
     int lines = bt_wrap(ui, y, bottom-hint, body, style, BT_TEXT_PRIMARY, m->scroll, true);
     int visible = (bottom-hint-y)/(style.px+l->gap/2);
     m->max_scroll = lines > visible ? lines-visible : 0;

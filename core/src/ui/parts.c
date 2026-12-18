@@ -2,6 +2,7 @@
 #include "parts.h"
 #include "icons.h"
 #include "words.h"
+#include <stdio.h>
 #include <string.h>
 
 void bt_palette(bt_ui *ui, const bt_theme *theme, bool night) {
@@ -241,6 +242,12 @@ void bt_options(bt_ui *ui, const char *const *items, int count, int focus) {
             l->w, 2, ui->color[BT_LINE_HAIR]);
     for (int i = 0; i < visible; ++i) {
         int y = l->h - l->softkey - (visible - i) * l->home_row;
-        bt_row(ui, y, items[first + i], NULL, (bt_icon){0}, false, first + i == focus);
+        char row[128];
+        const char *label = items[first+i];
+        if (count > 1 && count <= 4) {
+            snprintf(row, sizeof(row), "%d  %s", i+1, label);
+            label = row;
+        }
+        bt_row(ui, y, label, NULL, (bt_icon){0}, false, first+i == focus);
     }
 }

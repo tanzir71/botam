@@ -7,17 +7,19 @@
    "Press the centre key to open the menu. Use the arrows to move between tiles.",
    "In the menu, press 1 for Calls, 2 for Messages, 3 for a contact, 5 for Money or 9 for About.",
    "In Messages, press the left softkey, then 1 to write to Amma. Try 4 twice for h, pause, then press 4 three times for i. Use * for symbols.",
+   "Press # for বাংলা. Type 2 6 4 for আমি, then 0 for a space. Use the arrows to choose a word. Press the left softkey, then 1 for Spell it.",
    "Press the red key to end a call. Press it again to return Home."
   ],
   "size": "Screen size",
   "screen_label": "Botam screen",
   "loading": "Loading the phone…",
+  "missing_words": "The word list could not load. In বাংলা, use the left softkey, then 1 for Spell it.",
   "error": "The phone could not start. Reload the page in a browser with WebAssembly.",
   "key_names": {
    "up": "Up", "down": "Down", "left": "Left", "right": "Right", "centre": "Centre",
    "soft_left": "Left softkey", "soft_right": "Right softkey", "call": "Call", "end": "End"
   },
-  "licences": "Software and font licences"
+  "licences": "Software, font and word list licences"
  },
  "open_note": "The page and its links stay hidden until this is true. Set it on the day the phone runs in the browser.",
  "title": "Press the keys",
@@ -201,9 +203,9 @@
    },
    {
     "press": "a m i, in a new message",
-    "happens": "আমি, from the sounds",
-    "why": "People already write Bangla this way",
-    "ready": false
+    "happens": "Press # for বাংলা, then 2 6 4. The first choice is আমি. Press 0 to take it and add a space.",
+    "why": "To add বাসে, press 2 2 7 3, then Right three times and the centre key.",
+    "ready": true
    },
    {
     "press": "Hold *",
@@ -219,7 +221,7 @@
   "items": [
    [
     "Real",
-    "The C code draws the screens, handles key presses and checks your colours."
+    "The C code draws the screens, checks colours and handles English and Bangla typing. The Bangla suggestions use a separate 20,000-word list."
    ],
    [
     "Pretend",
