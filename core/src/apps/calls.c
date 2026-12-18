@@ -47,6 +47,9 @@ void bt_call_update(bt_core *core, const bt_event *event) {
                      event->at_ms >= c->since+20000 && !core->stack.depth;
         if (c->person >= 0) {
             c->recent = c->person;
+            /* A new most-recent call can change the order of search results. */
+            for (unsigned i = 0; i <= core->stack.depth; ++i)
+                if (core->stack.views[i].screen == BT_DIAL) core->stack.views[i].focus = 0;
             c->missed = c->state == BT_CALL_INCOMING;
             if (c->missed && core->flow.mode) ++core->flow.missed;
         }
@@ -101,6 +104,56 @@ static int bt_person(const bt_calls *c, int row) {
     return row <= c->recent ? row-1 : row;
 }
 
+enum { BT_CONTACT_COUNT = sizeof(bt_people) / sizeof(bt_people[0]) };
+
+/* The sample directory keeps Latin search spellings even in Bangla. Match
+ * each word from its start, then look inside the unformatted number. */
+static int bt_dial_rank(const char *name, const char *number, const char *query) {
+    int rank = 0;
+    for (const char *word = name; *word; rank = 1) {
+        const char *q = query;
+        while (*word && *word != ' ') {
+            unsigned char ch = (unsigned char)*word++;
+            if (ch >= 'A' && ch <= 'Z') ch += 'a' - 'A';
+            if (ch >= 128) continue;
+            int key = 1;
+            while (key <= 9 && !strchr(bt_latin[key], ch)) ++key;
+            if (key > 9) continue;
+            if (*q != '0' + key) break;
+            if (!*++q) return rank;
+        }
+        while (*word && *word != ' ') ++word;
+        while (*word == ' ') ++word;
+    }
+    char digits[BT_MAX_NUMBER+1];
+    size_t n = 0;
+    for (; *number && n < BT_MAX_NUMBER; ++number)
+        if (*number >= '0' && *number <= '9') digits[n++] = *number;
+    digits[n] = 0;
+    return strstr(digits, query) ? 2 : -1;
+}
+
+static int bt_matches(const bt_core *core, int *matches) {
+    const bt_calls *calls = &core->calls;
+    if (!calls->digits[0]) return 0;
+    int count = 0, ranks[BT_CONTACT_COUNT];
+    for (int row = 0; row < BT_CONTACT_COUNT; ++row) {
+        int id = bt_person(calls, row);
+        const char *name = id == 3 ? core->day.name.text : bt_people[id];
+        int rank = bt_dial_rank(name, bt_numbers[id], calls->digits);
+        if (rank < 0) continue;
+        int at = count++;
+        while (at && ranks[at-1] > rank) {
+            matches[at] = matches[at-1];
+            ranks[at] = ranks[at-1];
+            --at;
+        }
+        matches[at] = id;
+        ranks[at] = rank;
+    }
+    return count;
+}
+
 static bool bt_place(bt_core *core, int person) {
     const bt_port *p = core->port;
     bt_calls *c = &core->calls;
@@ -133,17 +186,24 @@ bool bt_call_key(bt_core *core, bt_key key) {
     }
     if (v->screen == BT_DIAL) {
         size_t n = strlen(c->digits);
+        int matches[BT_CONTACT_COUNT];
+        int count = bt_matches(core, matches);
         if (digit && n < BT_MAX_NUMBER) {
             c->digits[n] = (char)key;
             c->digits[n+1] = 0;
             v->focus = 0;
         } else if (key == BT_KEY_SOFT_RIGHT && n) {
             c->digits[n-1] = 0;
+            v->focus = 0;
             if (n == 1) bt_pop(stack);
         } else if (key == BT_KEY_UP || key == BT_KEY_DOWN) {
-            v->focus = bt_move(v->focus, key == BT_KEY_UP ? -1 : 1, 4);
+            v->focus = bt_move(v->focus, key == BT_KEY_UP ? -1 : 1, count+1);
+        } else if (key == BT_KEY_SOFT_LEFT && v->focus > 0 && v->focus <= count) {
+            c->contact = matches[v->focus-1];
+            return bt_push(stack, BT_CONTACT, 0);
         } else if (key == BT_KEY_CENTRE || key == BT_KEY_CALL) {
-            return bt_place(core, v->focus ? v->focus-1 : -1);
+            if (v->focus > count) return false;
+            return bt_place(core, v->focus ? matches[v->focus-1] : -1);
         } else return false;
         return true;
     }
@@ -257,7 +317,9 @@ static int bt_lines(bt_ui *ui, int y, bt_style style, const char *text, int colo
     return y;
 }
 
-static void bt_dial_screen(bt_ui *ui, const bt_calls *c, int focus) {
+static void bt_dial_screen(bt_core *core, int focus) {
+    bt_ui *ui = &core->ui;
+    const bt_calls *c = &core->calls;
     const bt_layout *l = &ui->l;
     bt_status(ui, false, l->small ? BT_STR_DEMO_DIAL : BT_STR_DEMO_CARRIER, BT_STR_DEMO_CLOCK);
     bt_style style = l->amount;
@@ -265,17 +327,22 @@ static void bt_dial_screen(bt_ui *ui, const bt_calls *c, int focus) {
            bt_width(ui->canvas.text, style, c->digits) > l->w-2*l->edge) --style.px;
     int y = bt_lines(ui, l->status + l->gap, style, c->digits, BT_TEXT_PRIMARY);
     if (y < l->status + l->field) y = l->status + l->field;
-    for (int i = 0; i < 3; ++i) {
-        if (l->small) {
-            bt_row(ui, y, bt_people[i], NULL, (bt_icon){0}, false, focus == i+1);
-            y += l->home_row;
-        } else {
-            bt_pair_row(ui, y, l->row_two, 0, bt_people[i], bt_numbers[i], bt_icon_user_22,
-                        focus == i+1);
-            y += l->row_two;
-        }
+    int matches[BT_CONTACT_COUNT];
+    int count = bt_matches(core, matches);
+    int height = l->small ? l->home_row : l->row_two;
+    int visible = (l->h - l->softkey - y) / height;
+    int first = focus > visible ? focus - visible : 0;
+    for (int i = first; i < count && i < first+visible; ++i) {
+        int id = matches[i];
+        const char *name = id == 3 && *core->day.name.text ? core->day.name.text : bt_people[id];
+        if (l->small)
+            bt_row(ui, y, focus == i+1 ? bt_numbers[id] : name, NULL, (bt_icon){0},
+                   false, focus == i+1);
+        else
+            bt_pair_row(ui, y, height, 0, name, bt_numbers[id], bt_icon_user_22, focus == i+1);
+        y += height;
     }
-    bt_softkeys(ui, NULL, BT_STR_KEY_CALL, BT_STR_KEY_CLEAR);
+    bt_softkeys(ui, focus ? BT_STR_KEY_OPEN : NULL, BT_STR_KEY_CALL, BT_STR_KEY_CLEAR);
 }
 
 static void bt_warning(bt_ui *ui, bool detail) {
@@ -371,6 +438,6 @@ void bt_call_draw(bt_core *core, bt_view v) {
     else if (v.screen == BT_OFFLINE) {
         bt_message(ui, BT_STR_DEMO_OFFLINE, BT_STR_DEMO_LIMIT);
         bt_softkeys(ui, NULL, NULL, BT_STR_KEY_BACK);
-    } else if (v.screen == BT_DIAL) bt_dial_screen(ui, &core->calls, v.focus);
+    } else if (v.screen == BT_DIAL) bt_dial_screen(core, v.focus);
     else bt_list(core, v);
 }
