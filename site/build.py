@@ -78,16 +78,30 @@ def bt_stops(status):
     return resolved, current
 
 
+def bt_localize(value, strings):
+    if isinstance(value, dict):
+        return {k: v if k in ("id", "word", "to", "scenario", "when", "lang", "type")
+                else bt_localize(v, strings) for k, v in value.items()}
+    if isinstance(value, list):
+        return [bt_localize(v, strings) for v in value]
+    return strings.get(value, value)
+
+
 class Page:
-    def __init__(self, key, pages, status):
+    def __init__(self, key, pages, status, bn=None):
         self.key = key
         self.pages = pages
-        self.site = read(DATA / "site.json")
+        self.bn = bn
+        self.lang = "bn" if bn else "en"
+        self.prefix = "bn/" if bn else ""
+        self.strings = bn["strings"] if bn else {}
+        self.site = bt_localize(read(DATA / "site.json"), self.strings)
         self.meta = self.site["pages"][key]
-        self.data = read(DATA / f"{key}.json")
-        self.status = status
-        self.stops, self.current = bt_stops(status)
-        self.base = "../" if self.meta["to"] else ""
+        self.data = bt_localize(read(DATA / f"{key}.json"), self.strings)
+        self.status = bt_localize(status, self.strings)
+        self.stops, self.current = bt_stops(self.status)
+        self.relative = "../" if self.meta["to"] else ""
+        self.base = self.relative + ("../" if bn else "")
 
     def url(self, to):
         if to.startswith("repo:"):
@@ -104,7 +118,7 @@ class Page:
             return self.site["private_contact"]
         if to.startswith("https:") or to.startswith("#"):
             return to
-        return self.base + to or "./"
+        return self.relative + to or "./"
 
     def link(self, item, attrs=""):
         label, to = item
@@ -122,6 +136,12 @@ class Page:
     def header(self):
         links = ""
         for item in self.site["nav"]:
+            if item["id"] == "bn":
+                if self.bn:
+                    links += f'<a href="{self.base}{self.meta["to"]}">{esc(self.bn["return"])}</a>'
+                elif read(DATA / "bn.json")["reviewed"] is True:
+                    links += self.link((item["label"], "bn/" + self.meta["to"]))
+                continue
             if item["id"] not in (*self.pages, "github"):
                 continue
             current = ' aria-current="page"' if self.key == item["id"] else ""
@@ -147,7 +167,8 @@ class Page:
             if items:
                 cols += f'<div><strong>{esc(title)}</strong>{items}</div>'
         stamp = date.fromisoformat(self.status["updated"])
-        worked = footer["worked"].format(date=f"{stamp.day} {stamp:%B %Y}")
+        month = self.bn["months"][stamp.month-1] if self.bn else stamp.strftime("%B")
+        worked = footer["worked"].format(date=f"{stamp.day} {month} {stamp.year}")
         return f"""<footer><div class="wrap"><div class="foot">
             <div>{self.logo("light")}<p>{esc(footer["line"])}</p></div>
             <div class="cols">{cols}</div></div>
@@ -180,12 +201,12 @@ class Page:
         for i, m in enumerate(moments):
             minute = 60 * m["at"][0] + m["at"][1]
             times += (f'<button disabled data-minute="{minute}" data-sky-name="{m["sky"]}" '
-                      f'data-screen="img/screens/{m["screen"]}.png" data-text="{esc(m["text"])}" '
+                      f'data-screen="{self.base}img/screens/{m["screen"]}.png" data-text="{esc(m["text"])}" '
                       f'aria-pressed="{str(i == 3).lower()}">{esc(m["time"])}</button>')
         extra = (f'<div class="day" role="group" aria-label="{esc(day["label"])}">'
                  f'<div>{times}</div><p aria-live="polite">{esc(moment["text"])}</p></div>')
         body = ""
-        for i, chapter in enumerate(CHAPTERS):
+        for i, chapter in enumerate(self.data["chapters"]):
             if chapter["type"] == "screens":
                 content = self.screens(chapter)
                 if "night" in chapter:
@@ -227,8 +248,8 @@ class Page:
     def river(self, block):
         desktop = Path(block["photo"]).stem
         phone = Path(block["photo_phone"]).stem
-        scene = (f'<picture><source media="(max-width:719px)" srcset="img/photos/{phone}.webp">'
-                 f'<img loading="lazy" src="img/photos/{desktop}.webp" alt=""></picture>')
+        scene = (f'<picture><source media="(max-width:719px)" srcset="{self.base}img/photos/{phone}.webp">'
+                 f'<img loading="lazy" src="{self.base}img/photos/{desktop}.webp" alt=""></picture>')
         pics = "".join(self.image(f"screens/{s}.png", i["name"] + ". " + i["text"])
                        for s, i in zip(block["screens"], block["items"]))
         labels = "".join(f'<div><h3>{esc(i["name"])}</h3><p>{esc(i["text"])}</p></div>'
@@ -313,7 +334,7 @@ class Page:
         return "".join(f'<p><strong>{esc(k)}</strong>{esc(v)}</p>' for k, v in rows)
 
     def checker(self):
-        fit = read(DATA / "fit.json")
+        fit = bt_localize(read(DATA / "fit.json"), self.strings)
         groups = ""
         for q in fit["questions"]:
             choices = ""
@@ -428,7 +449,7 @@ class Page:
         ])
 
     def metadata(self):
-        url = self.site["url"] + self.meta["to"]
+        url = self.site["url"] + self.prefix + self.meta["to"]
         image = self.site["url"] + "img/previews/" + self.meta["image"]
         properties = {
             "title": self.meta["title"], "description": self.meta["description"],
@@ -449,7 +470,7 @@ class Page:
             f'<link rel="preload" href="{self.base}fonts/anek-bangla-latin-{weight}-normal.woff2" '
             'as="font" type="font/woff2" crossorigin>' for weight in (400, 600))
         return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="{self.lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(self.meta["title"])}</title>{self.metadata()}{preload}
 <link rel="stylesheet" href="{self.base}site.css">
@@ -484,9 +505,9 @@ def index_site(site, pages):
 </section></main></body></html>""")
 
 
-def bt_preview(site, pages, status, required):
+def bt_preview(site, pages, status, required, bn=None):
     folder = ROOT / "build/wasm"
-    page = Page("try", pages, status)
+    page = Page("try", pages, status, bn)
     data = page.data
     dev = data["development"]
     if not data["open"] and not dev["ready"]:
@@ -494,8 +515,8 @@ def bt_preview(site, pages, status, required):
     if not (folder / "phone.wasm").is_file() and not (required or data["open"]):
         print("Development page omitted: build the WebAssembly target first")
         return
-    out = OUT / "try"
-    out.mkdir()
+    out = OUT / page.prefix / "try"
+    out.mkdir(parents=True)
     for suffix in ("js", "wasm"):
         shutil.copyfile(folder / f"phone.{suffix}", out / f"phone.{suffix}")
     for suffix in ("js", "css"):
@@ -508,7 +529,7 @@ def bt_preview(site, pages, status, required):
                ROOT / "build/deps/HarfBuzz-COPYING.unicode", ROOT / "build/stb-LICENSE",
                ROOT / "build/Anek-OFL.txt", ROOT / "design/icons/LICENSE", out / "bn-credit.txt"]
     notices.extend(sorted((ROOT / "build").glob("notosans*-OFL.txt")))
-    write("try/licences.txt", "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
+    write(page.prefix+"try/licences.txt", "\n\n".join(p.read_text(encoding="utf-8") for p in notices))
     bodies = read(ART / "phone-keys.json")
     phones = {}
     buttons = ""
@@ -516,7 +537,7 @@ def bt_preview(site, pages, status, required):
         size = f"{w}x{h}"
         name = data["sizes"]["body"].get(size, data["sizes"]["body"]["240x320"])
         svg = (ART / name).read_text(encoding="utf-8")
-        write("try/" + name, svg.replace('fill="#07323B"', 'fill="none"', 1))
+        write(page.prefix+"try/" + name, svg.replace('fill="#07323B"', 'fill="none"', 1))
         phones[size] = dict(bodies[name], image=name)
         buttons += f'<button data-size="{esc(size)}">{esc(size.replace("x", " × "))}</button>'
     maker = data["maker"]
@@ -560,13 +581,13 @@ def bt_preview(site, pages, status, required):
     robots = "" if data["open"] else '<meta name="robots" content="noindex">'
     steps = "".join(f"<p>{esc(step)}</p>" for step in dev["steps"])
     keyboard = "".join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in data["keyboard"]["rows"])
-    write("try/index.html", f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+    write(page.prefix+"try/index.html", f"""<!doctype html>
+<html lang="{page.lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}
 <title>{esc(page.meta["title"])}</title>{page.metadata()}
-<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="keys.css">
-<script defer src="../site.js"></script><script defer src="phone.js"></script>
+<link rel="stylesheet" href="{page.base}site.css"><link rel="stylesheet" href="keys.css">
+<script defer src="{page.base}site.js"></script><script defer src="phone.js"></script>
 <script defer src="maker.js"></script><script defer src="keys.js"></script></head>
 <body class="try"><div class="hero" data-sky="{esc(page.meta["sky"])}">
 <div class="wrap">{page.header()}<div class="intro">
@@ -589,7 +610,7 @@ def bt_pages():
     return pages
 
 
-def build(require_try=False):
+def build(require_try=False, preview_bn=False):
     if OUT.exists():
         shutil.rmtree(OUT)
     assets()
@@ -606,6 +627,14 @@ def build(require_try=False):
         write(page.meta["to"] + "index.html", page.render())
     index_site(site, pages)
     bt_preview(site, pages, status, require_try)
+    bn = read(DATA / "bn.json")
+    if preview_bn or bn["reviewed"] is True:
+        for key in pages:
+            if key != "try":
+                page = Page(key, pages, status, bn)
+                write(page.prefix + page.meta["to"] + "index.html", page.render())
+        bt_preview(site, pages, status, require_try, bn)
+        print("Bangla:", ", ".join(pages))
     print("Built:", ", ".join(pages))
 
 
@@ -623,8 +652,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serve", action="store_true")
     parser.add_argument("--require-try", action="store_true")
+    parser.add_argument("--preview-bn", action="store_true", help="Local Bangla review build")
     args = parser.parse_args()
-    build(args.require_try)
+    if args.preview_bn:
+        OUT = ROOT / "build/review"
+    build(args.require_try, args.preview_bn)
     if args.serve:
-        print("http://localhost:8000/botam/", flush=True)
+        print("http://localhost:8000/botam/" + ("bn/" if args.preview_bn else ""), flush=True)
         ThreadingHTTPServer(("localhost", 8000), Preview).serve_forever()

@@ -69,6 +69,14 @@ Run `python3 tools/fonts.py` again after changing the draft scripts. It
 checks the downloads and subsets Anek and Noto for the simulator. Run
 `build/sim/walk` after the native build to repeat the layout checks.
 
+## Bangla website review
+
+For local website review run `python3 site/build.py --preview-bn --serve`
+and open `http://localhost:8000/botam/bn/`. This writes `build/review/`,
+separate from the Pages output. Only the owner can approve `data/site/bn.json`
+after reading it and `data/strings/bn.json`. The regular build leaves out
+the Bangla pages and navigation until `reviewed` is true.
+
 ## Quiet and routines
 
 Hold # at Home, then Enter. Starting at 10:42, Home shows Silent to 11:42.
