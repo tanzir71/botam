@@ -4,7 +4,7 @@
 |---|---|
 | Milestone | M5 Lens |
 | Live at the end | The server and the protocol, tested on this computer |
-| Needs from the owner | Nothing. This day and the next need no phone, and can run any time after Day 9 |
+| Needs from the owner | Nothing. This day and the next need no phone, and can run any time after Day 10 |
 | Cards | T050, T051 |
 
 The server sees everything a person reads, so safety comes before speed here.

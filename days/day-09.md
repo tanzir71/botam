@@ -1,34 +1,38 @@
-# Day 9: It acts, inside its budget
+# Day 9: It remembers, wakes and speaks
 
 | | |
 |---|---|
 | Milestone | M2 Smart features |
-| Live at the end | Modes, routines and next steps for real, and a table of memory and code size |
+| Live at the end | The ledger, alarms that survive, read aloud and SOS logic |
 | Needs from the owner | Nothing |
-| Cards | T028, T029 |
+| Cards | T024, T025, T026, T027 |
 
-The end of what can be done with no hardware. If the project pauses for long, this is the best place.
+The parts people rely on. An alarm that fails once is worse than a feature that is missing.
 
 ## Order
 
-1. **T028.** Modes, routines, next steps. `routines.json` first. Push.
-2. **T029.** The phone build in an ARM emulator, a table by module, and cuts if it is over. Put the figures on Hardware and Port it. Push.
-3. Read the maker guide against what was built, and correct it.
+1. **T024.** Ledger from payment texts. Push.
+2. **T025.** Alarms, reminders, prayer times. Push.
+3. **T026.** Read aloud. In the browser it may use the browser's own voice, marked as such. "Hold *" goes live. Push.
+4. **T027.** SOS and alerts. Push.
 
 ## Light checks
 
-- Checker, port tests, `routines.json`
-- 1,000 random event orders: no mode without an end, no silenced alarm, at most ten automatic texts a day
-- No stored routine can record, answer, share a place or touch money because of someone else
-- Two phones that text back never write to each other for ever
+- Checker, port tests, `ledger.json`
+- Rebuild the Nokia target and repeat the memory, code and symbol checks. Keep unsupported services disabled.
+- The next alarm is set after a restart, a clock change and with storage full
+- Read aloud never speaks a PIN field
+- Prayer times for Dhaka on two dates against a named table
 
 ## Not today
 
-- 10,000 random orders, speed tuning
+- Karachi and Jakarta tables, recorded Bangla clips
 
 ## If time runs short, drop in this order
 
-1. Extra colour pairs, then the sky clock, then Regular weight, as T029 says. Never modes with an end
+1. Totals in the ledger
+2. Hijri date settings
+3. Prayer times. Keep alarms and reminders
 
 ## End of the day
 

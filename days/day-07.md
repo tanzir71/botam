@@ -1,37 +1,36 @@
-# Day 7: It thinks: people, scams and money
+# Day 7: Build Botam for a Nokia
 
 | | |
 |---|---|
-| Milestone | M2 Smart features |
-| Live at the end | Finding a name by digits, the real scam rules and the real money engine |
-| Needs from the owner | Nothing |
-| Cards | T020, T021, T022, T023 |
-
-Today the pretend data starts to go through real logic. `tools/reference/botam_ref.py` is the specification, and its test cases are the proof.
+| Milestone | M3 In the hand, first build |
+| Live at the end | A reproducible ARM build of the Botam core for one Nokia, the handheld port source and a local test guide. Mark it “untested on hardware” until the owner tests it. |
+| Needs from the owner | Nothing to begin. For a device test: confirm the exact TA number and use a phone you own. Keep its files local. |
+| Cards | T030, T031 |
 
 ## Order
 
-1. **T020.** Storage, on the port's `store`, with the browser's own storage behind it. Push.
-2. **T021.** Smart dial. "7 2 4" goes live.
-3. **T022.** Guard, with its reasons in both languages. Push.
-4. **T023.** The money engine against a pretend provider that can change its menu. Push.
+1. **T030.** Read [the handheld notes](../docs/05-ports.md#handheld-port-a-real-nokia-no-calls) and [the cards](../tasks/M3.md). Start with the Nokia 110 4G TA-1543, 128×160, unless the owner identifies another supported model. Verify the exact revision, available RAM loading method and licences against upstream sources. Record a short buying and recovery note. Do not wait for a purchase to start coding.
+2. **T031.** Start `ports/handheld/` and a separate cross-build target. Link the real C core, startup code, memory layout, display flush, clock, backlight and keypad into an ARM program for RAM. Keep simulator fonts and drafts out. First interaction: Home → Menu → Home. Use the existing port contract. Unsupported services stay disabled. Document the build command, toolchain, memory map, local inputs and output. Push the build and tests.
+3. Run the owner-independent checks below. If model files or documented hardware details are missing, finish the cross-build and test the adapters with host fixtures where possible. Report exactly what still prevents a runnable image. Never substitute a simulator executable for a Nokia build.
+4. **Owner only:** check the phone, run the temporary demo if supported, verify keys and return to normal. Stop if the phone refuses loading. No unlocking, flash writes, firmware replacement, SIM or network tests.
 
 ## Light checks
 
-- Checker, port tests, `dial.json`, `call_guard.json`, `sms_guard.json`, `ussd.json`
-- The PIN test again, now on the real engine
-- 1,000 random menu changes, none of them answered by guess
-- A power cut while saving, at ten places
+- Checker, privacy scan, port tests, native and sanitizer suites, WebAssembly build and the two-size walk.
+- Keep output short: summarize required checks, inspect failure details only, and skip optional sweeps.
+- Inspect the linked architecture, entry point, map and symbols. Fail on flash or protected-storage writers. Keep device files, dumps and binaries out of Git.
+- Check 768 KB code and 4 MB heap including the framebuffer on this first build and every later phone build. Distinguish measured peaks from static bounds. Record any missing measurements.
+- Keep the site at `browser`. Record the owner test separately from build results.
 
 ## Not today
 
-- 10,000 random runs, every power-cut place, 2,000 stored messages
+Smart features start on Day 8. No ESP32, second device, permanent installation, calls, sound or sleep.
 
 ## If time runs short, drop in this order
 
-1. vCard import and export
-2. "Not a scam" memory across restarts
+1. USB scenario playback.
+2. Extra documentation and videos. Keep the build, safety checks, limitations and recovery instructions.
 
 ## End of the day
 
-Follow "Ending a day" in [AGENTS.md](../AGENTS.md). Then stop. Do not begin the next day.
+Follow “Ending a day” in [AGENTS.md](../AGENTS.md). Then stop. Do not begin the next day.

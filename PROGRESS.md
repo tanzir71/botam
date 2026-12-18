@@ -16,6 +16,16 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 | 2026-12-18 | Scope change | Android dropped, button phones only. Contract trimmed before any build: local browser calls removed from `port.h` | | | Figma has a full 128x160 set |
 | 2026-12-18 | Handover | Contracts checked | | | Text proof: 284 KB of code on x86-64, see `spike/text-proof/README.md` |
 
+## Day 6 checks
+
+Started 18 December 2026, finished 19 December in Dhaka.
+
+- T013: tested the offline Padma Bridge sample at all five browser sizes, including four-way link navigation, text only, address shortcuts, unsupported addresses and return after a call, storm or alarm. No browser service, network traffic or real pairing.
+- T016/T017: 79 screen IDs plus overlays at 240×320 and 128×160, English and Bangla, regular and large, day and night. The walk checks missing glyphs, label bounds and overlapping text pixels. It caught an extra About row and high Thai marks. Fixed those and missing accented letters. The browser switched through 16 languages at both sizes. The 14 drafts cover Home, Menu and their softkeys only. A draft Urdu product was rejected.
+- Native tests, PIN and event safety checks, 13 broken ports, WebAssembly and sanitizers. An overlapping rebuild left executables unavailable for one sanitizer run; a separate run passed. The local browser also exercised the existing 55 states at all five sizes.
+- W09: five local Bangla pages at 390 and 1440 pixels, with 670 translation entries. The default build omits them. Owner review of the website and interface is pending. No hardware, participant testing, full mixed-script validation or golden images. See [deferred checks](docs/10-tests.md).
+- Owner changed priority: Day 7 starts the RAM-only Nokia build, provisionally TA-1543. Days 8–10 retain the smart features in dependency order. No phone build was attempted on Day 6.
+
 ## Day 5 checks
 
 Started at 21:35:51 +06:00. `status.json` was already dated 18 December.

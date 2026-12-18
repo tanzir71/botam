@@ -6,6 +6,12 @@ The aim is a few of the right people: someone at a phone maker or design house, 
 
 ## Order
 
+Day 6 demo for the owner: [open the simulator](https://tanzir71.github.io/botam/try/).
+Press Enter, 4, 1 and choose a sample server. The Padma Bridge page is offline.
+For Bangla press Esc, Enter, 9, 3, 2, Esc. Fourteen other languages preview
+Home and Menu only. Keep the Bangla site out of announcements pending review.
+The next build targets a Nokia in RAM. Untested on hardware.
+
 | When | What can be shown | Where |
 |---|---|---|
 | Day 1, website live | Pictures, the Hardware page, one question | The owner's own accounts: LinkedIn, X, Facebook, and Bangladeshi electronics and developer groups he already belongs to |

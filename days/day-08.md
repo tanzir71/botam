@@ -1,37 +1,37 @@
-# Day 8: It remembers, wakes and speaks
+# Day 8: It thinks: people, scams and money
 
 | | |
 |---|---|
 | Milestone | M2 Smart features |
-| Live at the end | The ledger, alarms that survive, read aloud and SOS logic |
+| Live at the end | Finding a name by digits, the real scam rules and the real money engine |
 | Needs from the owner | Nothing |
-| Cards | T024, T025, T026, T027 |
+| Cards | T020, T021, T022, T023 |
 
-The parts people rely on. An alarm that fails once is worse than a feature that is missing.
+Today the pretend data starts to go through real logic. `tools/reference/botam_ref.py` is the specification, and its test cases are the proof.
 
 ## Order
 
-1. **T024.** Ledger from payment texts. Push.
-2. **T025.** Alarms, reminders, prayer times. Push.
-3. **T026.** Read aloud. In the browser it may use the browser's own voice, marked as such. "Hold *" goes live. Push.
-4. **T027.** SOS and alerts. Push.
+1. **T020.** Storage, on the port's `store`, with the browser's own storage behind it. Push.
+2. **T021.** Smart dial. "7 2 4" goes live.
+3. **T022.** Guard, with its reasons in both languages. Push.
+4. **T023.** The money engine against a pretend provider that can change its menu. Push.
 
 ## Light checks
 
-- Checker, port tests, `ledger.json`
-- The next alarm is set after a restart, a clock change and with storage full
-- Read aloud never speaks a PIN field
-- Prayer times for Dhaka on two dates against a named table
+- Checker, port tests, `dial.json`, `call_guard.json`, `sms_guard.json`, `ussd.json`
+- Keep the Nokia target building. Repeat the code, memory and symbol checks. Storage on the handheld stays in RAM.
+- The PIN test again, now on the real engine
+- 1,000 random menu changes, none of them answered by guess
+- A power cut while saving, at ten places
 
 ## Not today
 
-- Karachi and Jakarta tables, recorded Bangla clips
+- 10,000 random runs, every power-cut place, 2,000 stored messages
 
 ## If time runs short, drop in this order
 
-1. Totals in the ledger
-2. Hijri date settings
-3. Prayer times. Keep alarms and reminders
+1. vCard import and export
+2. "Not a scam" memory across restarts
 
 ## End of the day
 

@@ -14,15 +14,15 @@ Where we are: [RESUME.md](RESUME.md). What was done: [PROGRESS.md](PROGRESS.md).
 | [4](days/day-04.md) | **M1 Every screen** | Messages, money, Bangla by sound | |
 | [5](days/day-05.md) | M1 | Alarms, SOS, quiet modes, routines | |
 | [6](days/day-06.md) | M1 | Web screens, 16 languages, the site in Bangla | An hour of the owner's reading |
-| [7](days/day-07.md) | **M2 Smart features** | Smart dial, scam rules, the money engine | |
-| [8](days/day-08.md) | M2 | Ledger, alarms that survive, read aloud, SOS | |
-| [9](days/day-09.md) | M2 | Routines for real, and the memory table | |
-| [10](days/day-10.md) | **M3 In the hand** | A hobby board and the Nokia port, ready to flash | A board or a phone to say it works |
+| [7](days/day-07.md) | **M3 First Nokia build** | Cross-compile Botam for a Nokia 110 4G TA-1543. RAM-only Home, Menu, screen and keys | Owner's exact phone and local maps for physical verification |
+| [8](days/day-08.md) | **M2 Smart features** | Storage, smart dial, scam rules, the money engine | |
+| [9](days/day-09.md) | M2 | Ledger, alarms that survive, read aloud, SOS | |
+| [10](days/day-10.md) | M2 | Routines and full memory table. Optional hobby board after Nokia checks | Owner decision for the board |
 | [11](days/day-11.md) | M3 | Eight people, and a film of a real phone | A Nokia and eight people |
 | [12](days/day-12.md) | **M4 Calls** | Licence answer, first light on a board | Quectel's answer, a board |
 | [13](days/day-13.md) | M4 | The first call, text and USSD menu | The board and a SIM |
 | [14](days/day-14.md) | M4 | Alarms from sleep, sound, overnight current | The board, overnight |
-| [15](days/day-15.md) | **M5 Lens** | Web server and protocol. Any time after Day 9 | |
+| [15](days/day-15.md) | **M5 Lens** | Web server and protocol. Any time after Day 10 | |
 | [16](days/day-16.md) | M5 | Reading a real page through your own server | |
 | [17](days/day-17.md) | **M6 Open to any maker** | Version 1.0 | Someone outside who ports it |
 
@@ -32,7 +32,8 @@ The cards are in [tasks/](tasks). A day file says which cards, in which order, a
 
 ## Good places to pause
 
-After **Day 1** the project can be found and judged. After **Day 3** it can be tried. After **Day 9** everything that needs no hardware is done. After **Day 11** there is a film of a real phone. Any other day is safe too, only less tidy to explain.
+After **Day 3** the project can be tried online. **Day 7** starts the Nokia build.
+**Day 10** checks the full feature set against the phone budget. **Day 11** needs an owner-tested device.
 
 ## If a maker writes
 

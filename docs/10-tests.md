@@ -36,13 +36,14 @@ Day 17 runs all of this in full. Add a line here whenever a day leaves something
 | Draft recovery and learned words after restart | Storage tests | Day 11 | Day 4 keeps drafts and learned words in memory only. No secrets or number fields are learned |
 | Hindi and French input, 2,000-word Bangla walk | Keypad tests and native readers | Day 17, before enabling more languages | Day 4 covers English, 38 phonetic cases and the first 50 Bangla words without a dictionary. Review the filtered subtitle list for remaining names and offensive suggestions |
 | Real SMS, Guard decisions, ledger and provider sessions | Reference fixtures and device tests | As each engine opens, before connecting a network | The scam event and ledger are fixed samples. The PIN privacy test runs now. Check actual provider prompts, echo mismatches, secret replies and timeouts before enabling a real port |
-| Smart dial and complete call decisions | C fixtures and simulator | Day 7 | Day 3 uses fixed suggestions and two sample callers. Check ranking, emergency exceptions, hidden numbers and blocked callers against the reference |
+| Smart dial and complete call decisions | C fixtures and simulator | Day 8 | Day 3 uses fixed suggestions and two sample callers. Check ranking, emergency exceptions, hidden numbers and blocked callers against the reference |
 | Sound, vibration and persistence | Port and device checks | Before enabling them | Day 3 only changes the simulated call controls and keeps choices in memory |
 | Physical mobile browsers and the optional SDL desktop window | Device check and native build | Day 17, or earlier on request | Press, hold and release work on real devices. Desktop touch emulation is a separate check |
 | Long list timing, clipping across all primitives and extended row contents | Native part tests | Day 17 | Under 5 ms for a focus move on 1,000 rows. No split glyphs or missing digits |
 | Compiler matrix and deliberate CI failures | Actions | Day 17 | Show a warning, bad fixture and oversized phone build each fail. Keep size output in the job log; no automatic comments |
 | Golden images and complete language walks | T016 and T017 | Day 17 | Day 6 walks English and Bangla at both primary sizes, both text sizes, day and night. Compare with the approved designs and check other languages after review |
-| Budget | `tools/size_check.py` on the ARM build | Day 9, then on every phone build | 768 KB of code, 4 MB of heap at peak |
+| Budget | ARM map and peak heap checks | Day 7 and every phone build; full scenarios Day 10 | 768 KB of code, 4 MB of heap at peak |
+| Nokia device verification | Owner's phone and T031 | As soon as the Day 7 build and exact phone are available | Verify startup, recovery, backlight, every key, 100 presses each and latency. Test USB scenarios separately. |
 | Languages: Home and Menu in all 16 at both sizes | The same walk | Before any product turns one on | No cut word. Right to left mirrors rows, not softkeys |
 | Other sizes: 128x128, 176x220, 240x240, 320x240 | The same walk | Before a maker uses one | No cut digit, no overlap, focus always visible |
 | Products: every `products/` folder, Home, Menu and About | The same walk | Day 17 | Right name and colours, each text pair at least 4.5 to 1 |

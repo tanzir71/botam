@@ -1,35 +1,37 @@
-# Day 10: In the hand
+# Day 10: Routines and the full phone budget
 
 | | |
 |---|---|
-| Milestone | M3 In the hand |
-| Live at the end | A file to flash for a hobby board, and the Nokia port, both marked "not tried" until someone has |
-| Needs from the owner | A hobby board or a Nokia from the buying note, if he wants to try them. The code can be written without either |
-| Cards | T030, T031, T034 |
+| Milestone | M2 Smart features |
+| Live at the end | Modes, routines and next steps for real, and a table of memory and code size |
+| Needs from the owner | Nothing |
+| Cards | T028, T029, T034 |
 
-People who build hardware are most likely to care about this day, because they can hold the result. Writing it needs no hardware. Saying that it works does.
+Keep the Day 7 Nokia build working with the new logic. Device tests remain owner-only.
 
 ## Order
 
-1. **T034.** The hobby board, if the owner kept D33. Wiring, parts, one command to flash, built in Actions. Push.
-2. **T030.** The buying note for the Nokia.
-3. **T031.** The Nokia port, with a test that proves no flash writing code is linked in. Push.
-4. If a board or phone is here, the owner runs the steps marked **phone** or **board**, and films them.
+1. **T028.** Modes, routines, next steps. `routines.json` first. Push.
+2. **T029.** The phone build in an ARM emulator, a table by module, and cuts if it is over. Put the figures on Hardware and Port it. Push.
+3. Read the maker guide against what was built, and correct it.
+4. **T034.** Only if the owner wants the ESP32-S3 and time remains after the Nokia checks. Follow the card for wiring, parts and the Actions build. Only the owner tests a board.
 
 ## Light checks
 
-- Checker, port tests on both ports
-- No `*.bin` in the commit, checked by `tools/check_public.py`
-- The symbol list of the Nokia build has no flash writing
+- Checker, port tests, `routines.json`
+- Rebuild the handheld target. Check the symbol list and both budgets. Run the board port tests if built.
+- 1,000 random event orders: no mode without an end, no silenced alarm, at most ten automatic texts a day
+- No stored routine can record, answer, share a place or touch money because of someone else
+- Two phones that text back never write to each other for ever
 
 ## Not today
 
-- A second board, sound, sleep
+- 10,000 random orders, speed tuning
 
 ## If time runs short, drop in this order
 
-1. Storage on the hobby board
-2. The Nokia port. Keep the buying note
+1. The optional board. Keep the Nokia build and budget checks.
+2. If over budget, follow T029's cut order. Keep every mode's end time.
 
 ## End of the day
 
