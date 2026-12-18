@@ -110,6 +110,14 @@ uint32_t bt_handheld_step(bt_core *core, const bt_port *port) {
 }
 
 #ifndef BT_HOST_TEST
+/* libm uses newlib's errno accessor. In this single-threaded runtime a single
+ * slot suffices. Linking newlib's reentrancy state also imports its stdio,
+ * which has an incompatible FILE layout with the USB runtime. */
+int *__errno(void) {
+    static int value;
+    return &value;
+}
+
 /* Limit the entire startup/runtime allocator, including the arena and LCD
  * buffer. The linker supplies the same limit inspected by the build. */
 extern char __bt_heap_limit[];

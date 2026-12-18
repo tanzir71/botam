@@ -79,7 +79,8 @@ def bt_check():
                re.findall(r"^([0-9a-f]+) (\w) (\S+)$", names, re.M)}
     forbidden = re.compile(r"flash|nand|nor_write|sdio|sfc_|imei|calibrat|modem|nvram|"
                            r"nv_?(write|erase)|write_?nv|efuse|bt_preview|bt_languages|"
-                           r"bt_font_([3-9]|\d\d)|bt_sim_|_sbrk", re.I)
+                           r"bt_font_([3-9]|\d\d)|bt_sim_|_sbrk|_impure_ptr|_fclose_r|"
+                           r"_fflush_r", re.I)
     bad = [line for line in names.splitlines() if forbidden.search(line)]
     if bad or inspect("nm", "-u").strip():
         raise ValueError(f"Unexpected symbols: {bad}")
