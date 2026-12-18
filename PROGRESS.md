@@ -4,7 +4,7 @@ Newest entry first. One entry for each day, with what failed as well as what wor
 
 | Date | Task | Result | Code, KB | Heap, KB | Notes |
 |---|---|---|---|---|---|
-| 2026-12-18 | Day 3 · T007, T008, T010 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay, About and simulated calls. | ARM unmeasured | 319 KiB native call scenario | [Day 3 checks](#day-3-checks). Untested on hardware. |
+| 2026-12-18 | Day 3 · T007, T008, T010, T064 | [Try it](https://tanzir71.github.io/botam/try/) in the site menu. Five sizes, colours, name, SVG, product file, start replay, About and simulated calls. Five maker contacts and unsent drafts. | ARM unmeasured | 319 KiB native call scenario | [Day 3 checks](#day-3-checks). Untested on hardware. |
 | 2026-12-18 | Day 2 · T001–T006 | [Development preview](https://tanzir71.github.io/botam/try/): the C core draws Home and Menu at 240×320 and 128×160 in a browser and in the headless simulator. | ARM unmeasured | 309 KiB peak in the native Menu scenario | [Checks and limits](#day-2-checks). Untested on hardware. |
 | 2026-12-18 | Day 1 · W01–W08 | [Website live](https://tanzir71.github.io/botam/) on GitHub Pages from public `main`. Overview has a day line and 16 design chapters. Hardware checks four answers locally. Port it shows real template results. Road reads the project status. Four share downloads, previews, sitemap and 404 included. | | | [Checks, screenshots and limitations](#day-1-checks). Untested on hardware. No posts. |
 | 2026-12-18 | Website pages and a plan by day | Four more pages drawn at two widths: Hardware, Port it, Try it, Road. Every word, size, font and picture for them is in `data/site/` and `design/site/`. The plan is cut into 17 days, website first, straight to `main`, with light tests. New: day files, `RESUME.md`, road to production, launch kit, issue forms, "Check yours" logic with 81 cases, a privacy check | | | The website is drawn, not built. The GitHub workflow has not run yet. Nothing has run on a phone |
@@ -32,6 +32,24 @@ seconds. Tested answer, silence, rejection, speaker, mute, blocking, ending and
 restoring an interrupted dial field. No audio, vibration, messaging, money,
 smart name matching or storage between visits. The sample emergency path refuses
 a connection. No real calls or device tests.
+
+- [Calls deployment](https://github.com/tanzir71/botam/actions/runs/50321211297):
+  614,767 bytes transferred on the first live Try it view at 1440 and 390 px.
+  All five public pages matched the build. Read Try it and Road against the
+  working controls. Inactive tips and events stayed hidden. Verified the
+  eight-second hang-up, return to the same dial pixels and a long touch on 0.
+- [Check](https://github.com/tanzir71/botam/actions/runs/50321211136): 3,901 handover
+  checks, 779 files with zero privacy findings, 81 hardware cases, 13 of 13 broken
+  ports caught. Simulator: 43 passed and 2 skipped per size. Native and sanitizer
+  suites: 5 of 5 each. The native call scenario peaked at 326,832 and 203,568 arena
+  bytes. Actions built 1,011,553 bytes of WebAssembly. No ARM measurement.
+- Early local runs started before the tool installation or link finished. They
+  failed on missing tools and a temporarily non-executable test. Both suites
+  passed after the build completed. The first live call check still saw the
+  previous deployment; repeated successfully after Pages published `d889365`.
+- [Maker list, letter and Show HN](docs/16-launch.md#show-hn): checked five
+  company channels and linked model evidence. The owner decides whether to send.
+  Nothing posted or sent. No replies. [Deferred checks](docs/10-tests.md).
 
 ## Day 2 checks
 
