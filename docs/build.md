@@ -1,7 +1,8 @@
 # Building the simulator
 
 On Debian 12 or Ubuntu 24.04 install `cmake ninja-build g++ emscripten
-python3-fonttools ca-certificates`. From the checkout:
+python3-fonttools python3-cairosvg python3-pil libxcb1-dev ca-certificates`.
+The Python packages are build tools only. From the checkout:
 
 ```
 python3 tools/fonts.py

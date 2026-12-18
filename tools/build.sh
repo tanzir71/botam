@@ -7,6 +7,8 @@ case "${1:-sim}" in
     *) exit 2 ;;
 esac
 target=${1:-sim}
+python3 tools/tokens.py
+python3 tools/icons.py
 cmake --preset "$target"
 cmake --build --preset "$target" --parallel 3
 if [ "$target" = wasm ]; then

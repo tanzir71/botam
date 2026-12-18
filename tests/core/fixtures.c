@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include "ui/ui.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static const char *const bt_arrows[] = {"up", "down", "left", "right"};
+
+static void bt_report(void *ctx, uint64_t ms, bt_action action, bt_key key) {
+    (void)ctx;
+    static const char *const names[] = {"press", "repeat", "hold", "sos"};
+    char digit[2] = {(char)key, 0};
+    printf("%llu %s %s\n", (unsigned long long)ms, names[action],
+           key >= BT_KEY_UP ? bt_arrows[key - BT_KEY_UP] : digit);
+}
+
+int main(int argc, char **argv) {
+    if (argc < 2) return 1;
+    if (!strcmp(argv[1], "keys")) {
+        bt_keys keys = {.emit = bt_report};
+        for (int i = 2; i + 2 < argc; i += 3) {
+            bt_key key = argv[i + 2][0];
+            for (int j = 0; j < 4; ++j) {
+                if (!strcmp(bt_arrows[j], argv[i + 2])) key = BT_KEY_UP + j;
+            }
+            bt_input(&keys, strtoull(argv[i], NULL, 10), key,
+                     !strcmp(argv[i + 1], "down") ? BT_KEY_ACTION_DOWN : BT_KEY_ACTION_UP);
+        }
+    } else if (argc == 4 && !strcmp(argv[1], "layout")) {
+        bt_layout l;
+        if (!bt_layout_init(&l, atoi(argv[2]), atoi(argv[3]))) return 1;
+        printf("%d %d %d %d %d %d %d %d %d %d %d\n", l.small, l.body, l.list, l.row_one,
+               l.row_two, l.tw, l.th, l.tile_icon, l.tile_label, l.home_rows, l.home_clock);
+    } else if (argc == 4 && !strcmp(argv[1], "theme")) {
+        bt_theme t;
+        int rc = bt_derive(&t, strtoul(argv[2], NULL, 16), strtoul(argv[3], NULL, 16));
+        if (rc) printf("%d\n", rc);
+        else for (int i = 0; i < BT_COLORS; ++i) {
+            printf("#%06X #%06X\n", t.rgb[i][0], t.rgb[i][1]);
+        }
+    } else return 1;
+    return 0;
+}

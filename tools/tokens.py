@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Generate C constants from the phone design, including integer luminances."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "build/deps"
+
+
+def bt_symbol(key):
+    return "BT_" + key.replace("/", "_").replace("-", "_").replace(".", "_").upper()
+
+
+def bt_tokens():
+    data = json.loads((ROOT / "design/tokens.json").read_text(encoding="utf-8"))
+    lines = ["/* SPDX-License-Identifier: Apache-2.0 */", "#pragma once"]
+
+    def define(key, value):
+        lines.append(f"#define {bt_symbol(key)} {value}")
+
+    for key, ms in data["timing"].items():
+        define(key, ms)
+    for key, color in data["sky"].items():
+        define("sky_" + key, color.replace("#", "0x"))
+    for key, colors in data["color"].items():
+        for mode, color in colors.items():
+            define(mode + "_" + key, color.replace("#", "0x"))
+    for form, size in (("main", "240x320"), ("small", "128x160")):
+        for key, value in data["layout_" + size].items():
+            if isinstance(value, int):
+                define(form + "_" + key, value)
+        styles = data["type"]["styles"] if form == "main" else data["type_small_128"]
+        for key, value in styles.items():
+            face = ["Regular", "Medium", "SemiBold"].index(value["weight"])
+            define(form + "_type_" + key, f"{{{face}, {value['size']}}}")
+    lines.append("enum bt_color {")
+    for key in data["color"]:
+        lines.append("    " + bt_symbol(key) + ",")
+    lines.append("    BT_COLORS\n};")
+    lines.append("static const unsigned bt_default[BT_COLORS][2] = {")
+    for key in data["color"]:
+        lines.append(f"    {{{bt_symbol('day_'+key)}, {bt_symbol('night_'+key)}}},")
+    lines.append("};")
+    lines.append("static const unsigned bt_linear[256] = {")
+    for i in range(256):
+        x = i / 255
+        y = x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4
+        lines.append(f"    {round(y * 10000000)},")
+    lines.append("};")
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "tokens.h").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    bt_tokens()
